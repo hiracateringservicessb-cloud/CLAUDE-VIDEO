@@ -85,6 +85,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 
 - Remotion: komposisi `HiraLogoReveal` → `cd remotion && npm run render:hira`
 - HyperFrames: `hyperframes-hira/` → `npx hyperframes render --fps=25 -o renders/hira-logo-reveal-hyperframes.mp4`
+- **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
 
 ## Output yang dirender
@@ -93,6 +94,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - `remotion/out/hex-tunnel-loop.gif` — satu loop 1.44 s
 - `hyperframes/renders/hex-tunnel-hyperframes.mp4` — 14.4 s, 1080², 25 fps
 - `remotion/out/hira-logo-reveal.mp4`, `hyperframes-hira/renders/hira-logo-reveal-hyperframes.mp4` — versi Hira, 6 s
+- `remotion/out/hira-logo-reveal-9x16.mp4`, `hyperframes-hira-916/renders/hira-logo-reveal-9x16-hyperframes.mp4` — versi Hira 9:16
 - `analysis/side-by-side.mp4` — asal vs rekreasi, sisi ke sisi
 
 ## Ulang analisis

@@ -7,7 +7,7 @@
     "dev:threejs": "npm run build:threejs && npx serve threejs",
     "build:hyperframes": "esbuild hyperframes/src/three-global.js --bundle --minify --format=iife --outfile=hyperframes/assets/three.min.js && esbuild hyperframes/src/entry.js --bundle --minify --format=iife --outfile=hyperframes/assets/hex-tunnel.js",
     "build": "npm run build:threejs && npm run build:hyperframes && npm run build:hyperframes-hira",
-    "build:hyperframes-hira": "esbuild hyperframes/src/hira-entry.js --bundle --minify --format=iife --outfile=hyperframes-hira/assets/hira-reveal.js && cp hyperframes/assets/three.min.js hyperframes/assets/gsap.min.js hyperframes-hira/assets/"
+    "build:hyperframes-hira": "esbuild hyperframes/src/hira-entry.js --bundle --minify --format=iife --outfile=hyperframes-hira/assets/hira-reveal.js && cp hyperframes/assets/three.min.js hyperframes/assets/gsap.min.js hyperframes-hira/assets/ && cp hyperframes-hira/assets/* hyperframes-hira-916/assets/"
   },
   "devDependencies": {
     "esbuild": "^0.25.0",

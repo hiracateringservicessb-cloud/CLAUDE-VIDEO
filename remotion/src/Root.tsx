@@ -25,6 +25,15 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1080}
       />
+      {/* Hira, vertical 9:16 for Reels / TikTok / Shorts */}
+      <Composition
+        id="HiraLogoReveal916"
+        component={HiraLogoReveal}
+        durationInFrames={REVEAL_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1920}
+      />
       {/* Hira brand version: tunnel in Hira colours + logo reveal, 6 s */}
       <Composition
         id="HiraLogoReveal"
