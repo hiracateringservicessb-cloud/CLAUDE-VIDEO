@@ -110,3 +110,58 @@ mkdir -p ref && ffmpeg -i ref.gif -vsync 0 ref/f%02d.png
 ```bash
 node analysis/scripts/capture-threejs.mjs mine 540 && python3 analysis/scripts/compare.py ref mine
 ```
+
+---
+
+# Carry-On Monster — rekreasi pin 638174209743200938
+
+Rekreasi karusel 5 slaid daripada
+[pin 638174209743200938](https://www.pinterest.com/pin/638174209743200938/):
+sebuah bagasi kabin kuning berkilat melompat dan bertukar menjadi monster truck
+(tayar gergasi, cat nyala hot-rod, ekzos chrome berapi), kemudian membuat donut
+dan berlari di terminal lapangan terbang. Saiznya 3:4 (1080×1440) pada 30 fps,
+sama seperti video asal. Semua model, set dan tekstur dijana secara prosedural
+dalam kod, tanpa sebarang aset imej.
+
+**Analisis frame-by-frame: [`analysis-carryon/ANALYSIS.md`](analysis-carryon/ANALYSIS.md)**
+
+```
+shared/carryon/        ← SATU core Three.js (frame → adegan penuh)
+  vehicle.js           ← bagasi + morf monster truck
+  sets.js              ← cyclorama studio, terminal, lantai pantulan, env map
+  textures.js          ← tekstur kanvas (nyala, tayar, jubin, poster, papan tanda...)
+  timeline.js          ← masa setiap frame / kamera / lampu (diukur dari rujukan)
+carryon-threejs/       ← pemain realtime
+remotion/src/CarryOn.tsx ← komposisi Remotion
+hyperframes-carryon/   ← projek HyperFrames
+analysis-carryon/      ← analisis, skrip, helaian rujukan & perbandingan
+```
+
+Komposisi yang tersedia: `studioReveal` (slaid 1, 181 f), `hero` (slaid 2–3,
+120 f), `donuts` (slaid 4, 356 f), `airportRun` (slaid 5, 475 f), dan `full`
+(semuanya disambung, 954 f, 31.8 s).
+
+```bash
+npm run build:carryon
+```
+
+```bash
+npx serve carryon-threejs
+```
+
+Selepas itu buka `?comp=donuts` untuk satu slaid, atau `?comp=hero&frame=40` untuk satu frame statik.
+
+```bash
+cd remotion && npm run render:carryon
+```
+
+Komposisi Remotion: `CarryOnFull`, `CarryOnStudioReveal`, `CarryOnHero`,
+`CarryOnDonuts`, `CarryOnAirportRun`, `CarryOnFull916` (9:16). Prop `brand`
+menukar perkataan pada tayar dan poster.
+
+```bash
+cd hyperframes-carryon && npx hyperframes render --fps=30 --quality=delivery -o renders/carry-on-monster-hyperframes.mp4
+```
+
+Jenama asal (logo bagasi, tulisan tayar, poster dan syarikat penerbangan)
+sengaja tidak disalin. Perkataan `HIRA` digunakan secara lalai dan boleh ditukar.

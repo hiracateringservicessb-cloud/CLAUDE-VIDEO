@@ -1,0 +1,85 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-composition-variables='[
+    {"id":"brand","type":"string","label":"Jenama (tayar + poster)","default":"HIRA"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1440" />
+    <title>Carry-On Monster — HyperFrames</title>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+    <script src="assets/carry-on.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1440px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; background: #000; }
+      #stage { position: absolute; inset: 0; width: 1080px; height: 1440px; display: block; }
+      #vignette {
+        position: absolute; inset: 0; pointer-events: none;
+        background: radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.18) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <!--
+      The whole 5-slide carousel back to back (hard cuts, like swiping the pin):
+        0.00-6.03  slide 1  studio reveal (suitcase -> monster truck)
+        6.03-10.03 slides 2-3 hero turntable
+       10.03-15.97 slide 4  donuts round the wet-floor sign (2 orbits)
+       15.97-31.80 slide 5  airport run (6 shots)
+      Render at 30 fps to match the source frame grid exactly.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="31.8"
+      data-width="1080"
+      data-height="1440"
+      data-fps="30"
+    >
+      <canvas
+        id="stage"
+        class="clip"
+        data-layout-allow-overflow
+        data-start="0"
+        data-duration="31.8"
+        data-track-index="0"
+        data-track-kind="graphics"
+        width="1080"
+        height="1440"
+      ></canvas>
+      <div id="vignette" class="clip" data-start="0" data-duration="31.8" data-track-index="1"></div>
+    </div>
+    <script>
+      (function () {
+        const { THREE, createCarryOn, FPS } = window.CarryOn;
+        const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        const canvas = document.getElementById("stage");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1);
+        renderer.setSize(1080, 1440, false);
+        const core = createCarryOn(THREE, { aspect: 1080 / 1440, brand: vars.brand || "HIRA" });
+        core.attach(renderer);
+
+        // Pure function of time: HyperFrames seeks frames in any order.
+        function renderAt(t) {
+          core.update("full", Math.round(t * FPS));
+          renderer.render(core.scene, core.camera);
+        }
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+
+        // Root timeline: the canvas follows hf-seek; this gives the runtime a
+        // paused clock of the full length.
+        const tl = gsap.timeline({ paused: true });
+        tl.set({}, {}, 31.8);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

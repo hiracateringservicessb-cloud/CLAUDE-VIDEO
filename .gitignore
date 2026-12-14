@@ -6,3 +6,8 @@ threejs/dist/
 .DS_Store
 /hyperframes-hira/.hyperframes/
 /hyperframes-hira-916/.hyperframes/
+/hyperframes-carryon/.hyperframes/
+carryon-threejs/dist/
+remotion/out/test-still.png
+hyperframes-carryon/renders/work-*/
+hyperframes-carryon/renders/.*transaction*/

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carry-On Monster — Three.js</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #0b0b0c; overflow: hidden; font: 12px system-ui, sans-serif; color: #aaa; }
+    #stage { display: grid; place-items: center; height: 100%; }
+    canvas { box-shadow: 0 10px 60px #0008; }
+    #ui { position: fixed; left: 10px; bottom: 8px; display: flex; gap: 8px; align-items: center; }
+    #ui select, #ui button { background: #1c1c1f; color: #ddd; border: 1px solid #333; border-radius: 6px; padding: 4px 8px; }
+  </style>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="ui">
+    <select id="comp">
+      <option value="full">Semua slaid (karusel penuh)</option>
+      <option value="studioReveal">Slaid 1 — studio reveal</option>
+      <option value="hero">Slaid 2-3 — hero</option>
+      <option value="donuts">Slaid 4 — donut</option>
+      <option value="airportRun">Slaid 5 — larian lapangan terbang</option>
+    </select>
+    <button id="play">⏸</button>
+    <span id="frame"></span>
+  </div>
+  <script type="module" src="./dist/main.js"></script>
+</body>
+</html>

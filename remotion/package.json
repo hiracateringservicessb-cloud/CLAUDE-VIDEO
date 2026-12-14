@@ -8,6 +8,8 @@
     "render:loop": "remotion render HexTunnelLoop out/hex-tunnel-loop.mp4 --gl=swangle",
     "render:hira": "remotion render HiraLogoReveal out/hira-logo-reveal.mp4 --gl=swangle --crf=16",
     "render:hira916": "remotion render HiraLogoReveal916 out/hira-logo-reveal-9x16.mp4 --gl=swangle --crf=16",
+    "render:carryon": "remotion render CarryOnFull out/carry-on-monster.mp4 --gl=swangle --crf=16",
+    "render:carryon916": "remotion render CarryOnFull916 out/carry-on-monster-9x16.mp4 --gl=swangle --crf=16",
     "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle"
   },
   "dependencies": {
