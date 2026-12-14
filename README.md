@@ -75,11 +75,24 @@ npx hyperframes render --fps=25 --quality=delivery -o renders/hex-tunnel-hyperfr
 Warna boleh diubah melalui pemboleh ubah komposisi (`hotColor`, `flashColor`,
 `accentA`, `accentB`).
 
+## Versi jenama Hira (logo reveal, 6 s)
+
+Terowong yang sama dalam warna Hira (cincin panas kuning, aksen hijau/lime),
+kemudian logo Hira terbang keluar dari titik lenyap pada frame 64, kilat
+pada rentak (frame 76), melantun dan mendap, kilauan melintas (frame 100-120),
+terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
+`shared/hiraReveal.js`.
+
+- Remotion: komposisi `HiraLogoReveal` → `cd remotion && npm run render:hira`
+- HyperFrames: `hyperframes-hira/` → `npx hyperframes render --fps=25 -o renders/hira-logo-reveal-hyperframes.mp4`
+- Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
+
 ## Output yang dirender
 
 - `remotion/out/hex-tunnel-remotion.mp4` — 14.4 s, 1080², 25 fps
 - `remotion/out/hex-tunnel-loop.gif` — satu loop 1.44 s
 - `hyperframes/renders/hex-tunnel-hyperframes.mp4` — 14.4 s, 1080², 25 fps
+- `remotion/out/hira-logo-reveal.mp4`, `hyperframes-hira/renders/hira-logo-reveal-hyperframes.mp4` — versi Hira, 6 s
 - `analysis/side-by-side.mp4` — asal vs rekreasi, sisi ke sisi
 
 ## Ulang analisis

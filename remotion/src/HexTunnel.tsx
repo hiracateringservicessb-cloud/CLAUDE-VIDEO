@@ -12,7 +12,10 @@ type Tunnel = {
 };
 
 /** Mounts the shared tunnel scene and makes its camera the R3F default. */
-const TunnelScene: React.FC<{ tunnel: Tunnel }> = ({ tunnel }) => {
+const TunnelScene: React.FC<{ tunnel: Tunnel; timeAt?: (frame: number) => number }> = ({
+  tunnel,
+  timeAt,
+}) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const set = useThree((s) => s.set);
@@ -25,14 +28,24 @@ const TunnelScene: React.FC<{ tunnel: Tunnel }> = ({ tunnel }) => {
   }, [tunnel, set, size.width, size.height]);
 
   // Pure function of time: every frame is computed from `frame` alone.
-  tunnel.update(frame / fps);
+  tunnel.update(timeAt ? timeAt(frame) : frame / fps);
 
   return <primitive object={tunnel.scene} />;
 };
 
-export const HexTunnel: React.FC = () => {
+export type HexTunnelProps = {
+  /** colour overrides, e.g. { red: "#ffd200" } */
+  palette?: Record<string, string>;
+  /** frame -> tunnel time in seconds (default: frame / fps) */
+  timeAt?: (frame: number) => number;
+};
+
+export const HexTunnel: React.FC<HexTunnelProps> = ({ palette, timeAt }) => {
   const { width, height } = useVideoConfig();
-  const tunnel = useMemo<Tunnel>(() => createHexTunnel(THREE, { aspect: width / height }), [width, height]);
+  const tunnel = useMemo<Tunnel>(
+    () => createHexTunnel(THREE, { aspect: width / height, palette }),
+    [width, height, palette]
+  );
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#000" }}>
@@ -42,7 +55,7 @@ export const HexTunnel: React.FC = () => {
         gl={{ antialias: true }}
         onCreated={({ gl }) => gl.setClearColor(0x000000, 1)}
       >
-        <TunnelScene tunnel={tunnel} />
+        <TunnelScene tunnel={tunnel} timeAt={timeAt} />
       </ThreeCanvas>
     </AbsoluteFill>
   );

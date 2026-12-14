@@ -4,3 +4,4 @@ hyperframes/.hyperframes/
 hyperframes/node_modules/
 threejs/dist/
 .DS_Store
+/hyperframes-hira/.hyperframes/

@@ -1,5 +1,7 @@
 import { Composition } from "remotion";
 import { HexTunnel } from "./HexTunnel";
+import { HiraLogoReveal } from "./HiraLogoReveal";
+import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
 import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
 
 export const RemotionRoot: React.FC = () => {
@@ -19,6 +21,15 @@ export const RemotionRoot: React.FC = () => {
         id="HexTunnel"
         component={HexTunnel}
         durationInFrames={LOOP_FRAMES * 10}
+        fps={FPS}
+        width={1080}
+        height={1080}
+      />
+      {/* Hira brand version: tunnel in Hira colours + logo reveal, 6 s */}
+      <Composition
+        id="HiraLogoReveal"
+        component={HiraLogoReveal}
+        durationInFrames={REVEAL_FRAMES}
         fps={FPS}
         width={1080}
         height={1080}
