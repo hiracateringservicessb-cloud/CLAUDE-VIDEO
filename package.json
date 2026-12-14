@@ -1,0 +1,17 @@
+{
+  "name": "hex-kaleido-tunnel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:threejs": "esbuild threejs/main.js --bundle --format=esm --outfile=threejs/dist/main.js",
+    "dev:threejs": "npm run build:threejs && npx serve threejs",
+    "build:hyperframes": "esbuild hyperframes/src/three-global.js --bundle --minify --format=iife --outfile=hyperframes/assets/three.min.js && esbuild hyperframes/src/entry.js --bundle --minify --format=iife --outfile=hyperframes/assets/hex-tunnel.js",
+    "build": "npm run build:threejs && npm run build:hyperframes"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "gsap": "^3.15.0",
+    "hyperframes": "^0.10.43",
+    "three": "0.187.0"
+  }
+}

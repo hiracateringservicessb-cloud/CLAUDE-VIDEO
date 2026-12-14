@@ -1,0 +1,6 @@
+node_modules/
+remotion/out/*.png
+hyperframes/.hyperframes/
+hyperframes/node_modules/
+threejs/dist/
+.DS_Store

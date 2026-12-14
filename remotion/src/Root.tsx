@@ -1,0 +1,28 @@
+import { Composition } from "remotion";
+import { HexTunnel } from "./HexTunnel";
+import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
+
+export const RemotionRoot: React.FC = () => {
+  return (
+    <>
+      {/* One seamless loop: 36 frames @ 25 fps = 1.44 s (same as the GIF) */}
+      <Composition
+        id="HexTunnelLoop"
+        component={HexTunnel}
+        durationInFrames={LOOP_FRAMES}
+        fps={FPS}
+        width={1080}
+        height={1080}
+      />
+      {/* 10 loops back to back: 360 frames = 14.4 s */}
+      <Composition
+        id="HexTunnel"
+        component={HexTunnel}
+        durationInFrames={LOOP_FRAMES * 10}
+        fps={FPS}
+        width={1080}
+        height={1080}
+      />
+    </>
+  );
+};

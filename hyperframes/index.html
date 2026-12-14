@@ -1,0 +1,88 @@
+<!doctype html>
+<html
+  lang="ms"
+  data-composition-variables='[
+    {"id":"hotColor","type":"color","label":"Merah (cincin panas)","default":"#ff0000"},
+    {"id":"flashColor","type":"color","label":"Oren (kilat nyala)","default":"#ff8a1f"},
+    {"id":"accentA","type":"color","label":"Aksen beat 0-1 (cyan)","default":"#00ffff"},
+    {"id":"accentB","type":"color","label":"Aksen beat 2-3 (lavender)","default":"#edb8f7"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1080" />
+    <title>Hex Kaleido Tunnel — HyperFrames</title>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+    <script src="assets/hex-tunnel.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; background: #000; }
+      #tunnel-bg { position: absolute; inset: 0; background: #000; }
+      #tunnel { position: absolute; inset: 0; width: 1080px; height: 1080px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!--
+      14.4 s = 10 seamless loops of the 36-frame / 1.44 s source GIF.
+      Render at 25 fps to match the source frame grid exactly.
+    -->
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="14.4"
+      data-width="1080"
+      data-height="1080"
+      data-fps="25"
+    >
+      <div id="tunnel-bg"></div>
+      <canvas
+        id="tunnel"
+        class="clip"
+        data-layout-allow-overflow
+        data-start="0"
+        data-duration="14.4"
+        data-track-index="0"
+        data-track-kind="graphics"
+        width="1080"
+        height="1080"
+      ></canvas>
+    </div>
+    <script>
+      (function () {
+        const { THREE, createHexTunnel } = window.HexTunnel;
+        const vars = (window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {};
+        const canvas = document.getElementById("tunnel");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1);
+        renderer.setSize(1080, 1080, false);
+        const tunnel = createHexTunnel(THREE, {
+          aspect: 1,
+          palette: {
+            red: vars.hotColor || "#ff0000",
+            orange: vars.flashColor || "#ff8a1f",
+            cyan: vars.accentA || "#00ffff",
+            lavender: vars.accentB || "#edb8f7",
+          },
+        });
+
+        // Pure function of time: HyperFrames seeks frames in any order.
+        function renderAt(t) {
+          tunnel.update(t);
+          renderer.render(tunnel.scene, tunnel.camera);
+        }
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+
+        // Root timeline: drives nothing itself (the canvas follows hf-seek)
+        // but gives the runtime a paused clock of the full length.
+        const tl = gsap.timeline({ paused: true });
+        tl.set({}, {}, 14.4);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
