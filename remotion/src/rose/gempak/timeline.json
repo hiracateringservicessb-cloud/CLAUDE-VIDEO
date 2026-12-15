@@ -1,0 +1,12 @@
+{
+  "fps": 30,
+  "bpm": 120,
+  "frames": 600,
+  "cuts": [0, 60, 180, 300, 390, 525, 600],
+  "hook": { "words": [0, 15], "count": [30, 52] },
+  "menu": { "head": 62, "items": 75, "step": 7.5, "extras": 150 },
+  "pakej": { "head": 182, "items": 195, "step": 15, "done": 285 },
+  "percuma": { "head": 300, "items": 330, "step": 7.5 },
+  "harga": { "head": 390, "cards": [405, 435, 465], "count": 18 },
+  "cta": { "head": 525, "phones": 540, "brand": 555 }
+}

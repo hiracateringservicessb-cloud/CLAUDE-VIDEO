@@ -14,7 +14,8 @@
     "render:rose500": "bash ../scripts/render-rose.sh 500",
     "render:rose1000": "bash ../scripts/render-rose.sh 1000",
     "render:rose-host": "bash ../scripts/render-rose-host.sh",
-    "render:rose-semua": "bash ../scripts/render-rose-semua.sh"
+    "render:rose-semua": "bash ../scripts/render-rose-semua.sh",
+    "render:rose-gempak": "npx remotion render RoseGempak out/rose-gempak-semua-pakej.mp4 --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

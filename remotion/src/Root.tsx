@@ -1,6 +1,7 @@
 import { Composition, Folder } from "remotion";
 import { RosePremium, RosePremiumProps } from "./rose/RosePremium";
 import { ALL_DURATION, RosePremiumAll, RosePremiumAllProps } from "./rose/RosePremiumAll";
+import { GEMPAK_FRAMES, RoseGempak, RoseGempakProps } from "./rose/RoseGempak";
 import { RoseHost, RoseHostProps, calculateRoseHostMetadata } from "./rose/RoseHost";
 import { DURATION as ROSE_DURATION, FPS as ROSE_FPS } from "./rose/theme";
 import { HexTunnel } from "./HexTunnel";
@@ -94,6 +95,16 @@ export const RemotionRoot: React.FC = () => {
           width={1080}
           height={1920}
           defaultProps={{ paxVariant: "all", showSafeZone: false, withMusic: true } as RoseHostProps}
+        />
+        {/* High-energy 20 s cut: beat-synced, slam type, count-up prices, SFX */}
+        <Composition
+          id="RoseGempak"
+          component={RoseGempak}
+          durationInFrames={GEMPAK_FRAMES}
+          fps={ROSE_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{ showSafeZone: false, withAudio: true } as RoseGempakProps}
         />
         <Composition
           id="RosePremium-semua"
