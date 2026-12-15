@@ -11,3 +11,5 @@ hyperframes-pakej-rose/renders/pakej-rose-silent.mp4
 audio/pakej-rose/mix_raw.wav
 remotion/public/pakej-rose-mix.wav
 hyperframes-pakej-rose/assets/pakej-rose-mix.wav
+hyperframes-pakej-rose/renders/work-*/
+hyperframes-pakej-rose/renders/.*
