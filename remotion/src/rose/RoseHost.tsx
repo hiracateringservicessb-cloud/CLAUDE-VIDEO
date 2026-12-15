@@ -1,7 +1,7 @@
 import React from "react";
 import { AbsoluteFill, Audio, CalculateMetadataFunction, interpolate, random, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { useAudioData, visualizeAudio } from "@remotion/media-utils";
-import { FIXED, PaxVariant, ROSE_VARIANTS } from "./data";
+import { ALL_VARIANT, FIXED, HostVariant, ROSE_VARIANTS } from "./data";
 import { C, EASE_IN_OUT, EASE_OUT, SANS } from "./theme";
 import { loadRoseFonts } from "./ui/fonts";
 import { Petals, SafeZoneGuide } from "./ui/motion";
@@ -9,11 +9,11 @@ import { Defs, Room } from "./ui/illus";
 import { HostFigure, POSES, Pose } from "./host/HostFigure";
 import { Captions } from "./host/Captions";
 import { HostBokeh, SectionVisual } from "./host/HostCards";
-import { HostTiming, TIMINGS, gestureKeys, hostDurationFrames, sectionRanges } from "./host/timing";
+import { HostTiming, TIMINGS, cueFrames, gestureKeys, hostDurationFrames, sectionRanges } from "./host/timing";
 
 loadRoseFonts();
 
-export type RoseHostProps = { paxVariant: PaxVariant; showSafeZone?: boolean; withMusic?: boolean };
+export type RoseHostProps = { paxVariant: HostVariant; showSafeZone?: boolean; withMusic?: boolean };
 
 export const calculateRoseHostMetadata: CalculateMetadataFunction<RoseHostProps> = ({ props }) => ({
   durationInFrames: hostDurationFrames(TIMINGS[props.paxVariant] ?? TIMINGS["300"], 30),
@@ -123,8 +123,10 @@ export const RoseHost: React.FC<RoseHostProps> = ({ paxVariant, showSafeZone = f
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
   const sec = frame / fps;
-  const v = ROSE_VARIANTS[paxVariant] ?? ROSE_VARIANTS["300"];
+  const all = paxVariant === "all";
+  const v = all ? ALL_VARIANT : ROSE_VARIANTS[paxVariant] ?? ROSE_VARIANTS["300"];
   const t = TIMINGS[paxVariant] ?? TIMINGS["300"];
+  const cues = all ? cueFrames(t, fps) : undefined;
   const ranges = sectionRanges(t, durationInFrames / fps);
   const voice = t.audio ? staticFile(t.audio) : null;
   const music = staticFile(`rose/audio/rose-theme-host-${paxVariant}.mp3`);
@@ -147,7 +149,7 @@ export const RoseHost: React.FC<RoseHostProps> = ({ paxVariant, showSafeZone = f
         const lf = Math.round((sec - r.start) * fps);
         return (
           <AbsoluteFill key={r.id} style={{ opacity: fadeIn * fadeOut, transform: `translateY(${(1 - fadeIn) * 30}px)` }}>
-            <SectionVisual id={r.id} lf={lf} v={v} />
+            <SectionVisual id={r.id} lf={lf} v={v} all={all} cues={cues} />
           </AbsoluteFill>
         );
       })}

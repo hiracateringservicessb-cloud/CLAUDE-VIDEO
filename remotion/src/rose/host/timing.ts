@@ -1,7 +1,8 @@
 import t300 from "../voice/rose-host-300.json";
 import t500 from "../voice/rose-host-500.json";
 import t1000 from "../voice/rose-host-1000.json";
-import { PaxVariant } from "../data";
+import tAll from "../voice/rose-host-all.json";
+import { HostVariant } from "../data";
 import { Pose } from "./HostFigure";
 
 export type Word = { w: string; start: number; end: number };
@@ -16,10 +17,27 @@ export type HostTiming = {
   phrases: Phrase[];
 };
 
-export const TIMINGS: Record<PaxVariant, HostTiming> = {
+export const TIMINGS: Record<HostVariant, HostTiming> = {
   "300": t300 as HostTiming,
   "500": t500 as HostTiming,
   "1000": t1000 as HostTiming,
+  all: tAll as HostTiming,
+};
+
+/** Spoken cues for the combined cut, as frames local to their section. */
+export const cueFrames = (t: HostTiming, fps: number) => {
+  const local = (section: string, at?: number) => (at === undefined ? undefined : Math.round((at - (section === "hook" ? 0 : t.sections[section] - 0.2)) * fps));
+  const words = (section: string) => t.phrases.filter((p) => p.section === section).flatMap((p) => p.words);
+  const hook = words("hook");
+  const harga = t.phrases.filter((p) => p.section === "harga");
+  const ratus = hook.filter((w) => w.w.toLowerCase().startsWith("ratus"));
+  return {
+    pax300: local("hook", ratus[0] ? ratus[0].start - 0.35 : undefined),
+    pax500: local("hook", hook.find((w) => w.w.toLowerCase().startsWith("lima"))?.start),
+    pax1000: local("hook", hook.find((w) => w.w.toLowerCase().startsWith("seribu"))?.start),
+    startPrice: local("harga", harga[1]?.start),
+    allPrices: local("harga", harga[2]?.start),
+  };
 };
 
 export const SECTION_ORDER = ["hook", "menu", "pakej", "percuma", "harga"] as const;

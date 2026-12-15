@@ -6,6 +6,7 @@ Usage:
   python3 scripts/compose-rose-music.py            -> remotion/public/rose/audio/rose-theme.wav (15 s ad)
   python3 scripts/compose-rose-music.py host 300   -> rose-theme-host-300.wav, chords on the host
                                                       version's section cuts (from its voice timing)
+  python3 scripts/compose-rose-music.py all        -> rose-theme-all.wav (22 s, all 3 packages in one ad)
 """
 import json
 import os
@@ -17,11 +18,15 @@ import numpy as np
 SR = 44100
 HOST = len(sys.argv) > 2 and sys.argv[1] == "host"
 PAX = sys.argv[2] if HOST else None
+ALL = len(sys.argv) > 1 and sys.argv[1] == "all"
 if HOST:
     _t = json.load(open(os.path.join(os.path.dirname(__file__), "..", "remotion", "src", "rose", "voice", f"rose-host-{PAX}.json"), encoding="utf-8"))
     _sec = _t["sections"]
     DUR = max(30.0, _t["speechEnd"] + 1.8)
     CUTS = [0.0, _sec["menu"] - 0.2, _sec["pakej"] - 0.2, _sec["percuma"] - 0.2, _sec["harga"] - 0.2, DUR]
+elif ALL:
+    DUR = 22.0
+    CUTS = [0.0, 3.0, 7.0, 11.0, 15.0, 22.0]
 else:
     DUR = 15.0
     CUTS = [0.0, 3.0, 7.0, 11.0, 13.3, 15.0]
@@ -120,7 +125,9 @@ for si, (a, b, pad, arp, bass) in enumerate(SECTIONS):
 
 # accent bells: opening, each scene cut, price reveal (f378 = 12.6 s)
 BELLS = [(0.10, 86, 0.8), (CUTS[1], 83, 0.5), (CUTS[2], 86, 0.5), (CUTS[3], 88, 0.5), (CUTS[4], 90, 0.55)]
-if not HOST:
+if ALL:
+    BELLS.append((15.9, 93, 0.6))  # price-table reveal in the 22 s ad
+elif not HOST:
     BELLS.append((12.6, 93, 0.6))  # price-card reveal in the 15 s ad
 for when, m, v in BELLS:
     add(bell(hz(m), 3.5, v), when, pan=0.2, gain=0.06)
@@ -169,7 +176,7 @@ out *= 10 ** (-1 / 20)
 
 dst = os.path.join(os.path.dirname(__file__), "..", "remotion", "public", "rose", "audio")
 os.makedirs(dst, exist_ok=True)
-path = os.path.join(dst, f"rose-theme-host-{PAX}.wav" if HOST else "rose-theme.wav")
+path = os.path.join(dst, f"rose-theme-host-{PAX}.wav" if HOST else ("rose-theme-all.wav" if ALL else "rose-theme.wav"))
 with wave.open(path, "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)

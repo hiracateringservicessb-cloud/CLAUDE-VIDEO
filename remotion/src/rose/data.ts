@@ -1,4 +1,7 @@
 export type PaxVariant = "300" | "500" | "1000";
+/** Presenter version also has a combined "all packages" cut. */
+export type HostVariant = PaxVariant | "all";
+export const PAX_ORDER: PaxVariant[] = ["300", "500", "1000"];
 
 export type RoseVariant = {
   pax: string;
@@ -39,6 +42,19 @@ export const ROSE_VARIANTS: Record<PaxVariant, RoseVariant> = {
     fileName: "rose-premium-1000pax.mp4",
   },
 };
+
+/** Pseudo-variant for the combined ad (all three packages in one video). */
+export const ALL_VARIANT: RoseVariant = {
+  pax: "300 · 500 · 1000",
+  hook: "PAKEJ ROSE 300 · 500 · 1000 PAX — Satu pakej, tiga saiz kenduri.",
+  tagline: "Satu pakej, tiga saiz kenduri.",
+  prices: ROSE_VARIANTS["300"].prices,
+  priceNeedsReview: false,
+  fileName: "rose-premium-semua-pakej.mp4",
+};
+
+/** Lowest price across all packages ("harga bermula"). */
+export const STARTING_PRICE = "RM12,300";
 
 export const FIXED = {
   brand: "HIRA CATERING",

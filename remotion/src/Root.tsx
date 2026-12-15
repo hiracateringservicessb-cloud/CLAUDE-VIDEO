@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { RosePremium, RosePremiumProps } from "./rose/RosePremium";
+import { ALL_DURATION, RosePremiumAll, RosePremiumAllProps } from "./rose/RosePremiumAll";
 import { RoseHost, RoseHostProps, calculateRoseHostMetadata } from "./rose/RoseHost";
 import { DURATION as ROSE_DURATION, FPS as ROSE_FPS } from "./rose/theme";
 import { HexTunnel } from "./HexTunnel";
@@ -83,6 +84,26 @@ export const RemotionRoot: React.FC = () => {
             defaultProps={{ paxVariant: p, showSafeZone: false, withMusic: true } as RoseHostProps}
           />
         ))}
+        {/* All three packages in one video */}
+        <Composition
+          id="RoseHost-semua"
+          component={RoseHost}
+          durationInFrames={900}
+          calculateMetadata={calculateRoseHostMetadata}
+          fps={ROSE_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{ paxVariant: "all", showSafeZone: false, withMusic: true } as RoseHostProps}
+        />
+        <Composition
+          id="RosePremium-semua"
+          component={RosePremiumAll}
+          durationInFrames={ALL_DURATION}
+          fps={ROSE_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{ showSafeZone: false, withMusic: true } as RosePremiumAllProps}
+        />
       </Folder>
     </>
   );

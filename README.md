@@ -148,3 +148,20 @@ cd remotion && npm run render:rose-host
 ```
 
 Hasil: `remotion/out/rose-host-300pax.mp4`, `rose-host-500pax.mp4`, `rose-host-1000pax.mp4`.
+
+## Pakej Rose — semua pakej dalam 1 video
+
+Dua versi gabungan (300 · 500 · 1000 pax):
+
+| Versi | Komposisi | Durasi | Fail |
+|---|---|---|---|
+| Visual premium + muzik | `RosePremium-semua` (`remotion/src/rose/RosePremiumAll.tsx`) | 22 s | `remotion/out/rose-premium-semua-pakej.mp4` |
+| Pengacara + suara | `RoseHost-semua` (`RoseHost`, `paxVariant: "all"`) | ±37.7 s | `remotion/out/rose-host-semua-pakej.mp4` |
+
+- Babak (visual): Hook 0–3 s · Menu 3–7 s · Pakej 7–11 s · Percuma 11–15 s · Jadual harga 3 × 3 + CTA 15–22 s.
+- Pengacara menyebut "harga bermula RM12,300"; jadual penuh 9 harga dipaparkan di skrin (`remotion/src/rose/ui/PriceTable.tsx`).
+- Skrip suara: varian `all` dalam `hostScript.json`; muzik: `compose-rose-music.py all` (22 s) dan `host all`.
+
+```bash
+cd remotion && npm run render:rose-semua
+```

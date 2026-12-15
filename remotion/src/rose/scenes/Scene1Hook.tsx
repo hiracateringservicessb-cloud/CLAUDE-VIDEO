@@ -11,7 +11,8 @@ export const Scene1Hook: React.FC<{ v: RoseVariant; len: number }> = ({ v, len }
   const f = useCurrentFrame();
   const zoom = useDrift(len, 1.0, 1.06);
   const drift = useDrift(len, 0, 1);
-  const paxSize = v.pax.length > 3 ? 140 : 156;
+  const multi = v.pax.includes("·"); // combined ad: "300 · 500 · 1000"
+  const paxSize = multi ? 98 : v.pax.length > 3 ? 140 : 156;
   return (
     <AbsoluteFill>
       {/* far: room + warm light */}
@@ -44,7 +45,7 @@ export const Scene1Hook: React.FC<{ v: RoseVariant; len: number }> = ({ v, len }
         <Reveal delay={24} rise={30} style={{ marginTop: 4 }}>
           <div style={{ fontFamily: SERIF, fontWeight: 400, fontSize: paxSize, lineHeight: 1, color: C.espresso, letterSpacing: "0.02em" }}>
             {v.pax}
-            <span style={{ fontFamily: SANS, fontSize: 40, fontWeight: 400, letterSpacing: "0.3em", color: C.goldDeep, marginLeft: 18, verticalAlign: "0.9em" }}>PAX</span>
+            <span style={{ fontFamily: SANS, fontSize: multi ? 30 : 40, fontWeight: 400, letterSpacing: "0.3em", color: C.goldDeep, marginLeft: 18, verticalAlign: multi ? "0.5em" : "0.9em" }}>PAX</span>
           </div>
         </Reveal>
         <Reveal delay={36} style={{ marginTop: 18 }}>

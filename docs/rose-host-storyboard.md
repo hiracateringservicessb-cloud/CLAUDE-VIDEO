@@ -72,3 +72,18 @@ Masa babak diselaraskan dengan suara sebenar selepas dijana: setiap potongan bab
 
 - Skrip di atas OK, atau ada ayat yang nak ditukar (contohnya buang "Assalamualaikum", atau tambah "Santapan Raja Sehari")?
 - Video 15 s yang sedia ada dikekalkan sebagai versi pendek.
+
+
+---
+
+## Versi gabungan — semua pakej (±37.7 s)
+
+Skrip `all` (hook memperkenalkan tiga pilihan; harga ringkas):
+
+> Assalamualaikum! Nak kenduri kahwin yang lengkap dan tanpa serabut? Pakej Rose dari Hira Catering ada tiga pilihan:
+> tiga ratus, lima ratus dan seribu pax. *(menu, pakej, percuma seperti versi 300 pax)*
+> Harga bermula dua belas ribu tiga ratus ringgit. Semua harga ada di skrin. Tempah slot anda sekarang!
+
+- Hook: "300 · 500 · 1000 PAX" muncul nombor demi nombor ikut suara.
+- Harga: jadual 3 × 3 (Rumah / Khemah / Dewan); sel RM12,300 dibulatkan rose ketika disebut; kilauan emas pada "Semua harga ada di skrin"; nombor telefon sebagai CTA.
+- Versi tanpa pengacara (22 s, muzik sahaja): `RosePremium-semua`.

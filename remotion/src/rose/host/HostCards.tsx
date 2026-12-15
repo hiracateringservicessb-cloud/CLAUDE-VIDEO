@@ -10,6 +10,7 @@ import { Bokeh, Ornament } from "../ui/motion";
 import { LineIcon } from "../ui/icons";
 import { Candle, Chafing, Couple, DetoxJar, Dome, Drapes, Pelamin, Plate, Server, Table, Viewfinder } from "../ui/illus";
 import { Layer, easeAt, labelStyle } from "../scenes/common";
+import { PriceTable } from "../ui/PriceTable";
 import { SectionId } from "./timing";
 
 const PRICE_GOLD = "#9C7A43";
@@ -256,10 +257,82 @@ const Harga: React.FC<{ lf: number; v: RoseVariant }> = ({ lf, v }) => {
   );
 };
 
-export const SectionVisual: React.FC<{ id: SectionId; lf: number; v: RoseVariant }> = ({ id, lf, v }) => {
+/** Section-local frames of spoken cues, used by the combined ("all") cut. */
+export type Cues = { pax300?: number; pax500?: number; pax1000?: number; startPrice?: number; allPrices?: number };
+
+const HookAll: React.FC<{ lf: number; v: RoseVariant; cues: Cues }> = ({ lf, v, cues }) => {
+  const zoom = interpolate(lf, [0, 280], [1, 1.05], { extrapolateRight: "clamp" });
+  const nums: [string, number][] = [
+    ["300", cues.pax300 ?? 30],
+    ["500", cues.pax500 ?? 42],
+    ["1000", cues.pax1000 ?? 54],
+  ];
+  return (
+    <AbsoluteFill>
+      <Layer scale={zoom} origin="50% 30%">
+        <Pelamin cx={540} top={392} w={380} base={700} />
+        <Couple x={532} y={714} s={0.48} veilSway={Math.sin(lf / 22) * 6} />
+      </Layer>
+      <AbsoluteFill style={{ top: 784, alignItems: "center", textAlign: "center" }}>
+        <In lf={lf} at={4}>
+          <div style={labelStyle(30)}>Pakej Rose</div>
+        </In>
+        <div style={{ marginTop: 8 }}>
+          <Ornament delay={2} width={260} />
+        </div>
+        <div style={{ display: "flex", alignItems: "baseline", fontFamily: SERIF, fontSize: 96, lineHeight: 1.05, color: C.espresso }}>
+          {nums.map(([n, at], i) => (
+            <In key={n} lf={lf} at={at - 4} rise={26} style={{ display: "flex", alignItems: "baseline" }}>
+              {i ? <span style={{ color: C.gold, fontSize: 60, margin: "0 22px" }}>·</span> : null}
+              {n}
+            </In>
+          ))}
+          <In lf={lf} at={nums[2][1] + 4}>
+            <span style={{ fontFamily: SANS, fontSize: 30, letterSpacing: "0.3em", color: C.goldDeep, marginLeft: 14 }}>PAX</span>
+          </In>
+        </div>
+        <In lf={lf} at={14}>
+          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 44, color: C.roseDeep, marginTop: 4 }}>{v.tagline}</div>
+        </In>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+const HargaAll: React.FC<{ lf: number; cues: Cues }> = ({ lf, cues }) => (
+  <AbsoluteFill>
+    <Layer scale={0.7} y={90} origin="50% 0%" filter="blur(3px)">
+      <Pelamin cx={540} top={430} w={620} base={1000} />
+    </Layer>
+    <Panel top={392} height={610} lf={lf}>
+      <div style={{ height: 44 }} />
+      <In lf={lf} at={2}>
+        <div style={labelStyle(26)}>Pakej Rose · Harga</div>
+      </In>
+      <div style={{ marginTop: 12, width: "100%" }}>
+        <Ornament delay={6} width={300} />
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <PriceTable lf={lf} at={8} width={690} priceSize={40} paxSize={50} startAt={cues.startPrice ?? 24} sheenAt={cues.allPrices ?? 80} />
+      </div>
+      <In lf={lf} at={(cues.allPrices ?? 80) + 10} style={{ marginTop: 30 }}>
+        <div style={labelStyle(22, C.goldDeep)}>Tempah slot sekarang</div>
+      </In>
+      <In lf={lf} at={(cues.allPrices ?? 80) + 16} style={{ marginTop: 14 }}>
+        <div style={{ fontFamily: SANS, fontSize: 38, color: C.espresso, letterSpacing: "0.04em", border: `1.5px solid ${C.gold}`, borderRadius: 999, padding: "12px 34px", background: "rgba(255,252,246,0.9)" }}>
+          {FIXED.phones[0]}
+          <span style={{ color: C.gold, margin: "0 18px" }}>|</span>
+          {FIXED.phones[1]}
+        </div>
+      </In>
+    </Panel>
+  </AbsoluteFill>
+);
+
+export const SectionVisual: React.FC<{ id: SectionId; lf: number; v: RoseVariant; all?: boolean; cues?: Cues }> = ({ id, lf, v, all = false, cues = {} }) => {
   switch (id) {
     case "hook":
-      return <Hook lf={lf} v={v} />;
+      return all ? <HookAll lf={lf} v={v} cues={cues} /> : <Hook lf={lf} v={v} />;
     case "menu":
       return <Menu lf={lf} />;
     case "pakej":
@@ -267,7 +340,7 @@ export const SectionVisual: React.FC<{ id: SectionId; lf: number; v: RoseVariant
     case "percuma":
       return <Percuma lf={lf} />;
     case "harga":
-      return <Harga lf={lf} v={v} />;
+      return all ? <HargaAll lf={lf} cues={cues} /> : <Harga lf={lf} v={v} />;
   }
 };
 

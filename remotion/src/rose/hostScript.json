@@ -323,6 +323,115 @@
      }
     ]
    }
+  ],
+  "all": [
+   {
+    "id": "hook",
+    "phrases": [
+     {
+      "say": "Assalamualaikum!",
+      "tag": "warmly"
+     },
+     {
+      "say": "Nak kenduri kahwin yang lengkap"
+     },
+     {
+      "say": "dan tanpa serabut?"
+     },
+     {
+      "say": "Pakej Rose dari Hira Catering"
+     },
+     {
+      "say": "ada tiga pilihan:"
+     },
+     {
+      "say": "tiga ratus, lima ratus",
+      "show": "300, 500"
+     },
+     {
+      "say": "dan seribu pax.",
+      "show": "dan 1000 pax."
+     }
+    ]
+   },
+   {
+    "id": "menu",
+    "phrases": [
+     {
+      "say": "Menu kenduri lengkap:"
+     },
+     {
+      "say": "nasi putih, ayam goreng berempah,"
+     },
+     {
+      "say": "daging gulai kawah"
+     },
+     {
+      "say": "dan banyak lagi."
+     },
+     {
+      "say": "Siap dengan tambahan"
+     },
+     {
+      "say": "sambal jawa dan bihun sup."
+     }
+    ]
+   },
+   {
+    "id": "pakej",
+    "phrases": [
+     {
+      "say": "Pelamin, baju pengantin,"
+     },
+     {
+      "say": "andaman, fotografi,"
+     },
+     {
+      "say": "PA sistem dan DJ,"
+     },
+     {
+      "say": "serta khemah atau dewan,"
+     },
+     {
+      "say": "semuanya dah termasuk."
+     }
+    ]
+   },
+   {
+    "id": "percuma",
+    "phrases": [
+     {
+      "say": "Percuma lagi:",
+      "tag": "happy"
+     },
+     {
+      "say": "food test, air detox,"
+     },
+     {
+      "say": "dua set dome dan pramusaji.",
+      "show": "2 set dome dan pramusaji."
+     }
+    ]
+   },
+   {
+    "id": "harga",
+    "phrases": [
+     {
+      "say": "Harga bermula",
+      "tag": "warmly"
+     },
+     {
+      "say": "dua belas ribu tiga ratus ringgit.",
+      "show": "RM12,300."
+     },
+     {
+      "say": "Semua harga ada di skrin."
+     },
+     {
+      "say": "Tempah slot anda sekarang!"
+     }
+    ]
+   }
   ]
  }
 }
