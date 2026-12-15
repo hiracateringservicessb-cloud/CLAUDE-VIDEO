@@ -20,7 +20,7 @@ export const GOLD_TEXT: React.CSSProperties = {
 };
 
 /** Font size that fits `text` into `width` px for heavy uppercase Jost. */
-export const fit = (text: string, width = 840, max = 200, k = 0.68) => Math.min(max, Math.floor(width / (text.length * k)));
+export const fit = (text: string, width = 820, max = 200, k = 0.8) => Math.min(max, Math.floor(width / (text.length * k)));
 
 /** 0→1 spring with overshoot, starting at absolute frame `at`. */
 export const useSpring = (at: number, stiff = 220, damping = 13) => {

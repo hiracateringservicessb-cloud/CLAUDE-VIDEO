@@ -165,3 +165,16 @@ Dua versi gabungan (300 · 500 · 1000 pax):
 ```bash
 cd remotion && npm run render:rose-semua
 ```
+
+## Pakej Rose — versi GEMPAK (20 s, semua pakej)
+
+Storyboard: [`docs/rose-gempak-storyboard.md`](docs/rose-gempak-storyboard.md). Komposisi `RoseGempak`
+(`remotion/src/rose/RoseGempak.tsx`): rentak 120 BPM, potongan whip ikut beat, tulisan hentak, harga
+"kira naik", konfeti, gegaran kamera, sound effect. Masa semua babak & bunyi: `remotion/src/rose/gempak/timeline.json`.
+
+```bash
+python3 scripts/compose-rose-gempak.py   # muzik + SFX -> remotion/public/rose/audio/rose-gempak.wav (tukar ke MP3 -14 LUFS)
+cd remotion && npm run render:rose-gempak
+```
+
+Hasil: `remotion/out/rose-gempak-semua-pakej.mp4`.

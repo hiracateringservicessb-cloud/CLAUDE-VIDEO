@@ -194,7 +194,7 @@ export const PakejScene: React.FC = () => {
       <div style={{ position: "absolute", top: 300, right: 100, fontFamily: HEAVY, fontWeight: 800, fontSize: 44, color: "#F4E2B8", opacity: shown ? 1 : 0 }}>
         {shown}/6
       </div>
-      <div style={{ position: "absolute", top: 560, left: 110, width: 860, display: "grid", gridTemplateColumns: "415px 415px", gap: 30 }}>
+      <div style={{ position: "absolute", top: 540, left: 130, width: 820, display: "grid", gridTemplateColumns: "400px 400px", gap: 20 }}>
         {FIXED.pakejItems.map((name, i) => {
           const at = items + i * step;
           const p = interpolate(f, [at, at + 14], [0, 1], clamp);
@@ -202,7 +202,7 @@ export const PakejScene: React.FC = () => {
             <Pop key={name} at={at} rotate={i % 2 ? 2 : -2}>
               <div
                 style={{
-                  height: 200,
+                  height: 220,
                   borderRadius: 26,
                   background: "rgba(255,251,243,0.97)",
                   boxShadow: "0 16px 36px rgba(90,40,40,0.22)",
@@ -318,6 +318,7 @@ const PriceCard: React.FC<{ pax: (typeof PAX_ORDER)[number]; at: number; side: n
         left: 110,
         width: 860,
         height: 280,
+        boxSizing: "border-box",
         transform: `translateX(${(1 - s) * side * 900}px) rotate(${(1 - s) * side * 6}deg)`,
         borderRadius: 30,
         background: "rgba(255,252,246,0.98)",

@@ -182,6 +182,9 @@ for b in range(beats):
     after_end = t0 >= end_hit + 4 * BEAT
     if after_end:
         continue
+    if in_break:
+        madd(kick(0.8), t0, 0.75)  # steady pulse keeps the build moving (no bass/clap)
+        madd(stab(notes, 0.2, 0.5), t0 + BEAT / 2, 0.8, pan=-0.2)
     if not in_break:
         madd(kick(), t0, 0.9)
         i = int(t0 * SR)
@@ -191,7 +194,11 @@ for b in range(beats):
         if b % 2 == 1:
             madd(clap(), t0, 0.7, pan=0.1)
     for h in range(2):
-        madd(hat(open_=(h == 1 and b % 4 == 3)), t0 + h * BEAT / 2, 0.5 if not in_break else 0.25, pan=-0.3)
+        madd(hat(open_=(h == 1 and b % 4 == 3)), t0 + h * BEAT / 2, 0.5, pan=-0.3)
+        if in_break:  # snare roll that speeds up into the price drop
+            k = (t0 - breakdown[0]) / (breakdown[1] - breakdown[0])
+            for r in range(1 + int(k * 4)):
+                madd(clap(), t0 + h * BEAT / 2 + r * BEAT / (2 * (1 + int(k * 4))), 0.25 + 0.4 * k)
     # bass on the off-beats (pumping)
     if not in_break:
         madd(bass(root, BEAT / 2 * 0.9), t0 + BEAT / 2, 1.0)
@@ -238,7 +245,7 @@ add(impact(), sec(F["head"]), 0.6)
 sparkle(sec(F["head"]) + 0.05, 9)
 for i in range(4):
     add(pop(840), sec(F["items"] + i * F["step"]), 0.35)
-add(riser(breakdown[1] - breakdown[0]), breakdown[0], 0.8)
+add(riser(breakdown[1] - breakdown[0]), breakdown[0], 1.4)
 
 add(impact(), sec(G["head"]), 0.65)
 for c in G["cards"]:
