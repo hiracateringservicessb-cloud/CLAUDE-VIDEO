@@ -1,4 +1,4 @@
-"""Compose the 20 s "gempak" Pakej Rose track: 120 BPM music + sound effects on the visual cues.
+"""Compose the "gempak" Pakej Rose track: music (BPM from the timeline) + sound effects on the visual cues.
 
 Everything is generated here (royalty-free). Cues come from
 remotion/src/rose/gempak/timeline.json, the same file the video reads, so every
@@ -179,7 +179,7 @@ for b in range(beats):
     bar = int(t0 // (4 * BEAT))
     notes, root = PROG[bar % 4]
     in_break = breakdown[0] <= t0 < breakdown[1]
-    after_end = t0 >= end_hit + 4 * BEAT
+    after_end = t0 >= DUR - 2 * BEAT  # groove carries through the final hold
     if after_end:
         continue
     if in_break:
@@ -215,9 +215,12 @@ music_R *= 0.55 + 0.45 * side
 L += music_L
 R += music_R
 
-# ending: big chord + bell, ring out
+# "Tempah": big chord + bell; last bar: final chord that rings out
 add(stab([50, 62, 66, 69, 74, 78], 2.5, 1.2), end_hit, 1.6)
 add(bell(hz(86), 3.0, 1.0), end_hit + 0.02, 0.5)
+add(stab([50, 62, 66, 69, 74, 78], 2.0, 1.0), DUR - 2 * BEAT, 1.3)
+add(bell(hz(93), 2.0, 0.8), DUR - 2 * BEAT + 0.02, 0.4)
+sparkle(DUR - 2 * BEAT, 6)
 
 # ---------------------------------------------------------------- SFX on cues
 H, M, P, F, G, CT = (TL[k] for k in ("hook", "menu", "pakej", "percuma", "harga", "cta"))
@@ -261,7 +264,7 @@ sparkle(sec(CT["brand"]), 6)
 out = np.stack([L, R], axis=1)[: int(SR * DUR)]
 out = band(out[:, 0], 30, None), band(out[:, 1], 30, None)
 out = np.stack(out, axis=1)
-fo = int(0.25 * SR)
+fo = int(0.6 * SR)
 out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out = np.tanh(out / np.max(np.abs(out)) * 1.6) / np.tanh(1.6)  # gentle glue / saturation
 out *= 10 ** (-1 / 20)

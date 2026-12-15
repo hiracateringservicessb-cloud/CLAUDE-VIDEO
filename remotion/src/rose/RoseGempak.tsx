@@ -1,5 +1,6 @@
 /**
- * "Gempak" cut of Pakej Rose — 20 s, 120 BPM, beat-synced cuts, slam typography,
+ * "Gempak" cut of Pakej Rose — premium pass, ±32 s: voice at natural speed with pauses
+ * between sections, gold-foil type, lens flares, gold dust, petals, art-deco frame,
  * count-up prices, sound effects. All three packages in one video.
  * Timing: src/rose/gempak/timeline.json (shared with scripts/compose-rose-gempak.py).
  */
@@ -7,7 +8,7 @@ import React from "react";
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { loadRoseFonts } from "./ui/fonts";
 import { SafeZoneGuide } from "./ui/motion";
-import { Flash, Grain, TL, clamp, pulseAt, shakeAt } from "./gempak/fx";
+import { DecoFrame, Flash, Grain, TL, Vignette, clamp, pulseAt, shakeAt } from "./gempak/fx";
 import { HargaScene, HookScene, MenuScene, PakejScene, PercumaScene } from "./gempak/scenes";
 
 loadRoseFonts();
@@ -16,23 +17,30 @@ export type RoseGempakProps = { showSafeZone?: boolean; withAudio?: boolean };
 export const GEMPAK_FRAMES = TL.frames;
 
 const SCENES = [HookScene, MenuScene, PakejScene, PercumaScene, HargaScene];
-const WHIP = 6; // frames of whip-in / whip-out at each cut
+const WHIP = 10; // frames of zoom-in at each cut
+const OUT = 6; // frames of zoom-out before each cut
 
 const Whip: React.FC<{ from: number; to: number; first: boolean; last: boolean; dir: number; children: React.ReactNode }> = ({ from, to, first, last, dir, children }) => {
   const f = useCurrentFrame();
-  const pin = first ? 1 : interpolate(f, [from, from + WHIP], [0, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 3 });
-  const pout = last ? 0 : interpolate(f, [to - 4, to], [0, 1], { ...clamp, easing: (t) => t * t });
-  const y = (1 - pin) * 520 * dir - pout * 520 * dir;
-  const blur = (1 - pin) * 26 + pout * 26;
-  const scale = 1 + (1 - pin) * 0.12 + pout * 0.08;
-  return <AbsoluteFill style={{ transform: `translateY(${y}px) scale(${scale})`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined }}>{children}</AbsoluteFill>;
+  const pin = first ? 1 : interpolate(f, [from, from + WHIP], [0, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 4 });
+  const pout = last ? 0 : interpolate(f, [to - OUT, to], [0, 1], { ...clamp, easing: (t) => t * t * t });
+  // zoom-through: the outgoing scene rushes toward the camera, the new one settles in from behind
+  const y = (1 - pin) * 160 * dir - pout * 120 * dir;
+  const blur = (1 - pin) * 18 + pout * 16;
+  const scale = 1 + (1 - pin) * 0.22 + pout * 0.3;
+  const rot = (1 - pin) * 2.5 * dir;
+  return (
+    <AbsoluteFill style={{ transform: `translateY(${y}px) scale(${scale}) rotate(${rot}deg)`, filter: blur > 0.3 ? `blur(${blur}px)` : undefined, opacity: first ? 1 : Math.min(1, 0.3 + pin) }}>
+      {children}
+    </AbsoluteFill>
+  );
 };
 
 export const RoseGempak: React.FC<RoseGempakProps> = ({ showSafeZone = false, withAudio = true }) => {
   const f = useCurrentFrame();
   const cuts = TL.cuts;
   const sh = shakeAt(f);
-  const pulse = 1 + 0.012 * pulseAt(f);
+  const pulse = 1 + 0.006 * pulseAt(f);
   return (
     <AbsoluteFill style={{ background: "#1E1714", overflow: "hidden", fontVariantNumeric: "lining-nums", fontFeatureSettings: '"lnum" 1' }}>
       <AbsoluteFill style={{ transform: `translate(${sh.x}px, ${sh.y}px) scale(${pulse})` }}>
@@ -47,8 +55,10 @@ export const RoseGempak: React.FC<RoseGempakProps> = ({ showSafeZone = false, wi
           );
         })}
       </AbsoluteFill>
+      <DecoFrame at={2} />
+      <Vignette strength={0.42} />
       <Flash />
-      <Grain />
+      <Grain opacity={0.06} />
       {withAudio ? (
         <>
           <Audio src={staticFile(TL.voice)} />

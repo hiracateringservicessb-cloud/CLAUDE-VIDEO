@@ -1,62 +1,62 @@
 {
   "fps": 30,
-  "bpm": 120,
-  "voice": "rose/voice/rose-gempak-voice.mp3",
-  "speechEnd": 653,
-  "frames": 713,
+  "bpm": 100,
+  "voice": "rose/voice/rose-gempak-voice-paced.mp3",
+  "speechEnd": 853,
+  "frames": 958,
   "hook": {
-    "kenduri": 2,
-    "price": 0,
-    "je": 104
+    "kenduri": 17,
+    "price": 4,
+    "je": 135
   },
   "menu": {
-    "head": 125,
-    "nine": 146,
-    "items": 152,
-    "step": 4.5,
-    "extras": 190
+    "head": 177,
+    "nine": 201,
+    "items": 207,
+    "step": 7,
+    "extras": 265
   },
   "pakej": {
     "items": [
-      244,
-      265,
-      292,
-      309,
-      336,
-      353
+      329,
+      353,
+      384,
+      403,
+      434,
+      454
     ],
-    "done": 386
+    "done": 492
   },
   "percuma": {
-    "head": 419,
+    "head": 548,
     "items": [
-      449,
-      471,
-      495,
-      522
+      582,
+      607,
+      635,
+      666
     ]
   },
   "harga": {
-    "head": 551,
+    "head": 717,
     "cards": [
-      554,
-      576,
-      600
+      724,
+      749,
+      777
     ],
-    "count": 14
+    "count": 20
   },
   "cta": {
-    "head": 627,
-    "sekarang": 634,
-    "phones": 644,
-    "brand": 658
+    "head": 823,
+    "sekarang": 832,
+    "phones": 842,
+    "brand": 856
   },
   "cuts": [
     0,
-    122,
-    241,
-    416,
-    551,
-    713
+    170,
+    322,
+    541,
+    717,
+    958
   ]
 }
