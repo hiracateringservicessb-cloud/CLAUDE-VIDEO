@@ -3,7 +3,7 @@
 Pakej Rose: procedural music bed + SFX, ducked under the voiceover.
 
 Everything is synthesized here (no samples, no licences needed):
-  music  120 BPM, D major, I-V-vi-IV: plucked "ukulele" arpeggio
+  music  104 BPM, D major, I-V-vi-IV: plucked "ukulele" arpeggio
          (Karplus-Strong), round bass, soft kick, clap, shaker, glockenspiel
          motif. It drops out for the sigh (babak 2) and lands on a final chord.
   sfx    pop, scribble, red-cross scratch, whoosh, sparkle, swish, tick,
@@ -62,7 +62,7 @@ def add(buf, x, t, gain=1.0):
 
 
 # ---------------- music ----------------
-BPM = 120
+BPM = 104
 BEAT = 60 / BPM
 BAR = 4 * BEAT
 CHORDS = [  # D, A, Bm, G (midi)
@@ -276,7 +276,7 @@ vo, vsr = sf.read(os.path.join(HERE, "vo.wav"))
 assert vsr == SR, vsr
 if vo.ndim > 1:
     vo = vo.mean(1)
-VO_OFFSET = 0.25
+VO_OFFSET = 0.35
 voice = np.zeros(N)
 add(voice, vo, VO_OFFSET)
 

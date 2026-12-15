@@ -88,7 +88,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
 
-## Pakej Rose — Hira Catering (9:16, 30.5 s, dengan suara)
+## Pakej Rose — Hira Catering (9:16, 46.5 s, dengan suara)
 
 Video doodle tanpa hos untuk **Pakej Rose (Pakej Perkahwinan Lengkap)**,
 mengikut `storyboard/pakej-rose/STORYBOARD.md` dan gaya yang diukur dalam
@@ -113,7 +113,7 @@ garis "boil", bulatan/pangkah merah, kad, bar CTA).
 - `remotion/out/hira-logo-reveal.mp4`, `hyperframes-hira/renders/hira-logo-reveal-hyperframes.mp4` — versi Hira, 6 s
 - `remotion/out/hira-logo-reveal-9x16.mp4`, `hyperframes-hira-916/renders/hira-logo-reveal-9x16-hyperframes.mp4` — versi Hira 9:16
 - `analysis/side-by-side.mp4` — asal vs rekreasi, sisi ke sisi
-- `remotion/out/pakej-rose-9x16.mp4`, `hyperframes-pakej-rose/renders/pakej-rose-9x16-hyperframes.mp4` — Pakej Rose 9:16, 30.5 s, dengan suara
+- `remotion/out/pakej-rose-9x16.mp4`, `hyperframes-pakej-rose/renders/pakej-rose-9x16-hyperframes.mp4` — Pakej Rose 9:16, 46.5 s, dengan suara
 
 ## Ulang analisis
 

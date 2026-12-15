@@ -21,8 +21,10 @@ import { QR_ROWS, VO_WORDS } from "./pakejRoseData.js";
 export const FPS = 24;
 export const W = 1080;
 export const H = 1920;
-export const DURATION = 30.5; // s
-export const FRAMES = Math.round(DURATION * FPS); // 732
+export const DURATION = 46.5; // s (VO ends ~43.5 s, then the CTA holds)
+export const FRAMES = Math.round(DURATION * FPS); // 1116
+/** animation slow-down: every animation frame-count is stretched by this */
+export const SLOW = 1.5;
 
 // ---------- palette ----------
 export const C = {
@@ -59,7 +61,7 @@ export const SCENES = {
 export const CONFETTI_T = ws(59) + 0.05; // lid pops on "Eh"
 
 // ---------- helpers ----------
-const F = 1 / FPS;
+const F = SLOW / FPS; // one "animation frame" (stretched by SLOW)
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, p) => a + (b - a) * p;
 const easeOut = (p) => 1 - Math.pow(1 - p, 3);
@@ -79,7 +81,7 @@ const esc = (s) =>
 const frameOf = (t) => Math.floor(t * FPS + 1e-6);
 
 /** letters visible for a write-on that starts at t0 at `lpf` letters per frame */
-const lettersAt = (t, t0, lpf = 1) => (t < t0 ? 0 : Math.floor((t - t0) * FPS * lpf + 1e-6) + 1);
+const lettersAt = (t, t0, lpf = 1) => (t < t0 ? 0 : Math.floor(((t - t0) / F) * lpf + 1e-6) + 1);
 
 /**
  * Text with coloured segments, written on letter by letter.
@@ -139,7 +141,7 @@ const sAt = (x, y, s) => `translate(${x} ${y}) scale(${s}) translate(${-x} ${-y}
 function face(mood, t, cx, cy) {
   let o = "";
   if (mood === "dizzy") {
-    const r = (frameOf(t) * 40) % 360;
+    const r = (frameOf(t) * 25) % 360;
     for (const ex of [-16, 16]) {
       o += `<path d="M ${cx + ex} ${cy - 6} m -9 0 a 9 9 0 1 1 9 9 a 5 5 0 1 1 -5 -5" fill="none" stroke="${C.ink}" stroke-width="4" transform="rotate(${r} ${cx + ex} ${cy - 6})"/>`;
     }
@@ -223,10 +225,10 @@ function scene1(t) {
   // vendors orbit the dizzy groom
   let vend = "";
   VENDORS.forEach((v, i) => {
-    const ti = t0 + 0.35 + i * 0.2;
+    const ti = t0 + 0.4 + i * 0.3;
     const sc = popScale(t, ti);
     if (sc <= 0) return;
-    const a = (i / VENDORS.length) * Math.PI * 2 + t * 0.45 - Math.PI / 2;
+    const a = (i / VENDORS.length) * Math.PI * 2 + t * 0.3 - Math.PI / 2;
     const x = 540 + Math.cos(a) * 360;
     const y = 960 + Math.sin(a) * 400;
     const w = v.length * 24 + 56;
@@ -259,7 +261,7 @@ function scene2(t) {
   if (gone < 1) {
     let vend = "";
     VENDORS.forEach((v, i) => {
-      const a = (i / VENDORS.length) * Math.PI * 2 + tv * 0.45 - Math.PI / 2;
+      const a = (i / VENDORS.length) * Math.PI * 2 + tv * 0.3 - Math.PI / 2;
       const x = 540 + Math.cos(a) * 360;
       const y = 960 + Math.sin(a) * 400;
       const w = v.length * 24 + 56;
@@ -475,7 +477,7 @@ const BONUS = [
 
 function giftBox(t, burstT) {
   const shake = t < burstT ? Math.sin(frameOf(t) * 2.2) * 6 : 0;
-  const lp = clamp((t - burstT) / 0.5);
+  const lp = clamp((t - burstT) / 0.75);
   const lidY = -260 * easeOut(lp);
   const lidR = 35 * easeOut(lp);
   let o = "";
@@ -487,7 +489,7 @@ function giftBox(t, burstT) {
       `<rect x="-22" y="-150" width="44" height="56" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/>` +
       `<path d="M 0 -150 q -70 -70 -90 -20 q 10 30 90 20 q 80 10 90 -20 q -20 -50 -90 20" fill="${C.yellow}" stroke="${C.ink}" stroke-width="5"/>`,
     `translate(${70 * easeOut(lp)} ${lidY}) rotate(${lidR})`,
-    lp >= 1 ? ` opacity="${1 - clamp((t - burstT - 0.5) / 0.2)}"` : ""
+    lp >= 1 ? ` opacity="${1 - clamp((t - burstT - 0.75) / 0.3)}"` : ""
   );
   o += `</g>`;
   return o;
@@ -499,7 +501,7 @@ function scene6(t) {
   o += text(540, 230, [["EH, ", C.ink], ["ADA LAGI!", C.red]], { size: 112, weight: 900, n: lettersAt(t, ws(59)) });
   o += text(540, 335, [["SEMUA ", C.ink], ["PERCUMA:", C.green]], { size: 72, weight: 900, n: lettersAt(t, ws(62) - 0.05, 1.5) });
   // gift: centre, then shrinks to the corner
-  const mv = easeInOut(pf(t, CONFETTI_T + 0.55, 9));
+  const mv = easeInOut(pf(t, CONFETTI_T + 1.1, 9));
   const gx = lerp(540, 900, mv);
   const gy = lerp(960, 1395, mv);
   const gs = lerp(1.35, 0.5, mv);
@@ -571,7 +573,7 @@ function scene7(t) {
   // couple + hearts
   let c = groom(400, 1150, 1.05, "happy", t) + bride(680, 1150, 1.05, "happy", t);
   for (let i = 0; i < 4; i++) {
-    const ph = ((t - t0) * 0.6 + i * 0.25) % 1;
+    const ph = ((t - t0) * 0.4 + i * 0.25) % 1;
     c += heart(540 + Math.sin(i * 2 + t * 2) * 60, 880 - ph * 260, 0.8, C.rose).replace("<path", `<path opacity="${(1 - ph).toFixed(3)}"`);
   }
   o += g(c, sAt(540, 1150, popScale(t, t0, 6)), ` filter="url(#boil)"`);
@@ -600,7 +602,7 @@ export function sceneAt(t) {
 export function cameraAt(t) {
   const id = sceneAt(t);
   const t0 = SCENES[id];
-  let s = 1 + 0.009 * (t - t0);
+  let s = 1 + 0.006 * (t - t0);
   if (id === "s3" && t >= ws(24)) s *= 1.035;
   if (id === "s5" && t >= ws(47)) s *= 1.04;
   if (id === "s6" && t >= ws(69)) s *= 1.03;
@@ -680,7 +682,7 @@ export function sfxCues() {
   const q = [];
   const add = (t, type, gain = 1) => q.push({ t: +t.toFixed(3), type, gain });
   add(0.05, "scribble_long");
-  VENDORS.forEach((_, i) => add(0.35 + i * 0.2, "pop", 0.7));
+  VENDORS.forEach((_, i) => add(0.4 + i * 0.3, "pop", 0.7));
   add(S.s2 + 0.02, "cross");
   add(S.s2 + 0.02 + 5 * F, "cross");
   add(ws(9), "scribble_long", 0.8);

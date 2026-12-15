@@ -79,20 +79,21 @@ selesa, hampir sama rentak dengan video rujukan.
 
 ## Versi binaan (dibina)
 
-Bacaan penuh skrip VO mengambil 43.7 s pada kelajuan asal. Jeda panjang
-dipendekkan dan suara dicepatkan 1.4× (≈3.1 patah perkataan/s, rentak biasa
-reel), lalu video jadi **30.5 s** (bukan 24 s). Setiap babak ikut masa
-perkataan VO sebenar (`shared/pakejRoseData.js`):
+Versi pertama (30.5 s, suara dicepatkan 1.4×) terasa terlalu laju. Versi
+sekarang: suara pada **kelajuan asal** dengan jeda semula jadi (maks 280 ms),
+animasi diperlahankan 1.5×, muzik 104 BPM, dan bar CTA ditahan ~3 s selepas
+perkataan terakhir. Video jadi **46.5 s** (bawah 1 minit). Setiap babak ikut
+masa perkataan VO sebenar (`shared/pakejRoseData.js`):
 
 | Babak | Mula (s) | Dicetuskan oleh perkataan |
 |---|---|---|
 | 1 Hook | 0.00 | "Nak kahwin…" |
-| 2 Penyelesaian | 2.63 | keluhan selepas "vendor?" |
-| 3 Semua ada | 6.29 | "Pelamin" |
-| 4 Menu | 12.04 | "Menu" |
-| 5 Harga | 16.72 | "Tiga ratus pax" |
-| 6 Percuma + confetti | 21.25 | "Eh, ada lagi!" |
-| 7 CTA | 26.99 – 30.50 | "Kahwin tenang" |
+| 2 Penyelesaian | 3.88 | keluhan selepas "vendor?" |
+| 3 Semua ada | 9.83 | "Pelamin" |
+| 4 Menu | 17.91 | "Menu" |
+| 5 Harga | 24.66 | "Tiga ratus pax" |
+| 6 Percuma + confetti | 31.43 | "Eh, ada lagi!" |
+| 7 CTA | 39.68 – 46.50 | "Kahwin tenang" |
 
-Untuk kembali ke ~24 s, pendekkan skrip VO (contoh: buang senarai item dalam
-babak 3 dan menu dalam babak 4, biar skrin yang tunjuk) dan jana semula suara.
+Rentak animasi boleh dilaras dengan satu pemalar: `SLOW` dalam
+`shared/pakejRose.js` (1 = rentak video rujukan, 1.5 = sekarang).

@@ -20,10 +20,10 @@
     </style>
   </head>
   <body>
-    <!-- 30.5 s @ 24 fps, 1080x1920 (9:16). Same frames as Remotion's PakejRose916 (shared/pakejRose.js).
+    <!-- 46.5 s @ 24 fps, 1080x1920 (9:16). Same frames as Remotion's PakejRose916 (shared/pakejRose.js).
          Audio (VO + music + SFX) is mixed separately and muxed after render: see README. -->
-    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920" data-fps="24">
-      <div id="pr-clip" class="clip" data-start="0" data-duration="30.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="46.5" data-width="1080" data-height="1920" data-fps="24">
+      <div id="pr-clip" class="clip" data-start="0" data-duration="46.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap>
         <div id="pr-scene"></div>
         <canvas id="pr-confetti" width="1080" height="1920"></canvas>
         <div id="pr-captions"></div>
@@ -64,7 +64,7 @@
         document.fonts.ready.then(() => renderAt(0));
 
         const tl = gsap.timeline({ paused: true });
-        tl.set({}, {}, 30.5);
+        tl.set({}, {}, 46.5);
         window.__timelines = window.__timelines || {};
         window.__timelines["main"] = tl;
       })();
