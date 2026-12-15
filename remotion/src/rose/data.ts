@@ -24,10 +24,10 @@ export const ROSE_VARIANTS: Record<PaxVariant, RoseVariant> = {
     pax: "500",
     hook: "PAKEJ ROSE 500 PAX — Meriah, elegan & tanpa serabut.",
     tagline: "Meriah, elegan & tanpa serabut.",
-    // SEMAK SEMULA: order is reversed vs 300/1000 pax (Rumah highest,
-    // Dewan lowest; Dewan 500 < Dewan 300). Entered exactly as briefed.
+    // Order differs from 300/1000 pax (Rumah highest), but confirmed
+    // against Hira's official Pakej Rose listing.
     prices: { rumah: "RM16,500", khemah: "RM15,500", dewan: "RM14,500" },
-    priceNeedsReview: true,
+    priceNeedsReview: false,
     fileName: "rose-premium-500pax.mp4",
   },
   "1000": {

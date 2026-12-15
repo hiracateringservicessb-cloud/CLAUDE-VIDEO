@@ -126,4 +126,4 @@ Hasil: `remotion/out/rose-premium-300pax.mp4`, `rose-premium-500pax.mp4`, `rose-
 (1080×1920, 30 fps, 450 frame). Satu variasi sahaja: `npm run render:rose500`.
 Panduan safe zone TikTok/Reels dalam Studio: prop `showSafeZone: true`.
 
-> ⚠️ Harga 500 pax ditanda `priceNeedsReview` — sila semak dengan rujukan asal.
+> Harga 500 pax (Rumah RM16,500 · Khemah RM15,500 · Dewan RM14,500) disahkan dengan senarai rasmi Pakej Rose.

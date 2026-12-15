@@ -189,10 +189,10 @@ y 1480  ── had bawah safe zone ──
 | Variasi | Rumah | Khemah | Dewan |
 |---|---|---|---|
 | 300 | RM12,300 | RM13,800 | RM14,600 |
-| 500 ⚠️ | RM16,500 | RM15,500 | RM14,500 |
+| 500 ✅ | RM16,500 | RM15,500 | RM14,500 |
 | 1000 | RM19,700 | RM20,500 | RM21,200 |
 
-> ⚠️ **SEMAK SEMULA — 500 Pax:** corak harga 500 pax terbalik berbanding 300 & 1000 pax (Rumah paling mahal, Dewan paling murah; dan Dewan 500 pax RM14,500 lebih rendah daripada Dewan 300 pax RM14,600). Angka akan dimasukkan **tepat seperti diberi**, dengan bendera `priceNeedsReview: true` dalam data dan amaran dalam log render. Tiada tanda "semak" dipaparkan dalam video itu sendiri. Sila sahkan dengan rujukan asal sebelum dimuat naik.
+> ✅ **500 Pax disahkan:** susunan harga 500 pax berbeza daripada 300 & 1000 pax (Rumah paling mahal), tetapi angka ini sepadan dengan senarai rasmi Pakej Rose Hira. `priceNeedsReview: false`.
 
 ---
 
@@ -235,4 +235,4 @@ done
    - **(b) Ilustrasi editorial vektor** (siluet pengantin line-art emas, pelamin melengkung, chafing dish, bokeh) — dibina sepenuhnya dalam kod, tiada aset luar; boleh ditukar ke foto kemudian.
    - **(c) Imej jana AI** — fotorealistik tetapi mungkin tidak menggambarkan servis sebenar dan menggunakan kredit.
 2. **Muzik latar** — perlu fail audio berlesen (cth. piano/strings lembut), atau video senyap (muzik ditambah dalam TikTok/IG).
-3. **Harga 500 pax** — sahkan angka atau beri angka betul.
+3. ~~**Harga 500 pax**~~ — disahkan dengan senarai rasmi.
