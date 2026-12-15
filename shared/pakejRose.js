@@ -199,8 +199,13 @@ function heart(x, y, s, fill = C.rose) {
   return `<path d="M ${x} ${y + 18 * s} C ${x - 40 * s} ${y - 10 * s} ${x - 22 * s} ${y - 42 * s} ${x} ${y - 20 * s} C ${x + 22 * s} ${y - 42 * s} ${x + 40 * s} ${y - 10 * s} ${x} ${y + 18 * s} Z" fill="${fill}" stroke="${C.ink}" stroke-width="${4}"/>`;
 }
 
+/** Hira Catering Services logo (trimmed, transparent) */
+export const LOGO_FILE = "hira-logo-catering.png";
+const LOGO_W = 1466;
+const LOGO_H = 1587;
+
 function logo(x, y, w, href, o = {}) {
-  const h = (w * 1104) / 1648;
+  const h = (w * LOGO_H) / LOGO_W; // hira-logo-catering.png
   return `<image href="${href}" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"${
     o.opacity !== undefined ? ` opacity="${o.opacity}"` : ""
   }${o.transform ? ` transform="${o.transform}"` : ""} preserveAspectRatio="xMidYMid meet"/>`;
@@ -286,11 +291,11 @@ function scene2(t) {
   o += text(540, 300, [["CUKUP ", C.ink], ["SATU", C.green], [" JE.", C.ink]], { size: 116, weight: 900, n: lettersAt(t, ws(9)) });
   if (t >= ws(10) + 0.1) o += draw("M 380 330 Q 470 350 600 332", t, ws(10) + 0.1, 6, { color: C.green, w: 14 });
   // Hira logo smears in, then PAKEJ ROSE
-  const sm = smear(t, ws(12) - 0.05, 540, 600);
+  const sm = smear(t, ws(12) - 0.05, 540, 590);
   if (sm) {
     const sc = popScale(t, ws(12) - 0.05, 8);
     const fl = Math.sin(t * 2.4) * 6;
-    o += logo(540, 600 + fl, 560, "%LOGO%", { opacity: sm.opacity, transform: `${sm.transform} ${sAt(540, 600, sc)}` });
+    o += logo(540, 590 + fl, 400, "%LOGO%", { opacity: sm.opacity, transform: `${sm.transform} ${sAt(540, 590, sc)}` });
   }
   o += text(540, 930, [["PAKEJ ", C.ink], ["ROSE", C.rose]], { font: POP, size: 120, weight: 800, n: lettersAt(t, ws(12) + 0.05) });
   if (t >= ws(13) + 0.25) o += draw("M 220 968 Q 540 994 860 962", t, ws(13) + 0.25, 6, { color: C.green, w: 14 });
@@ -574,10 +579,10 @@ function scene7(t) {
   let c = groom(400, 1150, 1.05, "happy", t) + bride(680, 1150, 1.05, "happy", t);
   for (let i = 0; i < 4; i++) {
     const ph = ((t - t0) * 0.4 + i * 0.25) % 1;
-    c += heart(540 + Math.sin(i * 2 + t * 2) * 60, 880 - ph * 260, 0.8, C.rose).replace("<path", `<path opacity="${(1 - ph).toFixed(3)}"`);
+    c += heart(540 + Math.sin(i * 2 + t * 2) * 60, 960 - ph * 110, 0.7, C.rose).replace("<path", `<path opacity="${(1 - ph).toFixed(3)}"`);
   }
   o += g(c, sAt(540, 1150, popScale(t, t0, 6)), ` filter="url(#boil)"`);
-  o += logo(540, 640, 300, "%LOGO%", { transform: sAt(540, 640, popScale(t, t0 + 4 * F, 7)) });
+  o += logo(540, 690, 250, "%LOGO%", { transform: sAt(540, 690, popScale(t, t0 + 4 * F, 7)) });
   o += ctaBar(t, ws(79) - 0.1);
   return o;
 }
@@ -621,7 +626,7 @@ const DEFS = (t) => {
 
 /** Main picture (everything except captions and confetti). */
 export function sceneSvg(t, opts = {}) {
-  const logoHref = opts.logoHref || "hira-logo.png";
+  const logoHref = opts.logoHref || LOGO_FILE;
   const id = sceneAt(t);
   const fn = SCENE_FNS.find(([k]) => k === id)[1];
   const cam = cameraAt(t);

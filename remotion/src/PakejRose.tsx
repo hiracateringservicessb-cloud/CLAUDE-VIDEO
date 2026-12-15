@@ -6,7 +6,7 @@ import { AbsoluteFill, Audio, continueRender, delayRender, staticFile, useCurren
 import { CONFETTI_T, FPS, H, W, captionSvg, sceneSvg } from "../../shared/pakejRose.js";
 import { CONFETTI_LIFE, createConfetti } from "../../shared/confetti.js";
 
-const LOGO = staticFile("hira-logo.png");
+const LOGO = staticFile("hira-logo-catering.png");
 const FONTS: [string, string, string][] = [
   ["Patrick Hand", "patrick-hand-latin-400-normal.woff2", "400"],
   ["Inter", "inter-latin-900-normal.woff2", "900"],

@@ -46,7 +46,7 @@
         function renderAt(t) {
           const f = Math.round(t * P.FPS);
           const tt = f / P.FPS;
-          sceneEl.innerHTML = P.sceneSvg(tt, { logoHref: "assets/hira-logo.png" });
+          sceneEl.innerHTML = P.sceneSvg(tt, { logoHref: "assets/hira-logo-catering.png" });
           capEl.innerHTML = P.captionSvg(tt);
           const tau = tt - P.CONFETTI_T;
           if (tau >= 0 && tau <= P.CONFETTI_LIFE + 0.1) {

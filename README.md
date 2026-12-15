@@ -87,6 +87,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - HyperFrames: `hyperframes-hira/` → `npx hyperframes render --fps=25 -o renders/hira-logo-reveal-hyperframes.mp4`
 - **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
+- Logo penuh "Hira Catering Services" (dipakai dalam Pakej Rose): `remotion/public/hira-logo-catering.png`
 
 ## Pakej Rose — Hira Catering (9:16, 46.5 s, dengan suara)
 
