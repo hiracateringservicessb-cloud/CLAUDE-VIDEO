@@ -343,9 +343,10 @@ function scene3(t) {
   if (t >= st) {
     const sc = 1 + 0.6 * (1 - easeOut(pf(t, st, 4)));
     o += g(
-      `<rect x="270" y="1340" width="540" height="110" rx="18" fill="none" stroke="${C.red}" stroke-width="9"/>` +
-        text(540, 1418, "SEMUA DALAM 1 PAKEJ!", { font: POP, size: 50, weight: 800, fill: C.red }),
-      `${sAt(540, 1395, sc)} rotate(-5 540 1395)`,
+      `<rect x="110" y="1300" width="860" height="140" rx="24" fill="${C.red}"/>` +
+        `<rect x="124" y="1314" width="832" height="112" rx="16" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/>` +
+        text(540, 1390, "SEMUA DALAM 1 PAKEJ!", { font: POP, size: 56, weight: 800, fill: "#fff", ls: 1 }),
+      `${sAt(540, 1370, sc)} rotate(-3 540 1370)`,
       ` opacity="${clamp(pf(t, st, 2))}"`
     );
   }
