@@ -30,11 +30,11 @@ Telefon: 019-643 9355 | 010-228 4430.
 | 3 | Semua pakej, visual premium | `rose-premium-semua-pakej.mp4` | 22 s |
 | 4 | Semua pakej, pengacara + suara | `rose-host-semua-pakej.mp4` | 37.7 s |
 | 5 | Gempak bersuara, semua pakej (versi laju, digantikan oleh #6) | `rose-gempak-semua-pakej.mp4` | 23.8 s |
-| 6 | ⭐ Gempak PREMIUM bersuara, semua pakej (menunggu kelulusan) | `rose-gempak-premium-semua-pakej.mp4` | 31.9 s |
+| 6 | ⭐ Gempak PREMIUM bersuara, semua pakej (menunggu kelulusan) | `rose-gempak-premium-semua-pakej.mp4` | 32.7 s |
 
 - **Pengacara (2, 4):** suara ElevenLabs "Aisyah – Calm Luxury Advertiser" (`G39hcPYhS9Z35hGmF90i`), 1.15×; lip-sync dari audio, sari kata karaoke. Versi semua pakej sebut "harga bermula RM12,300"; jadual 9 harga di skrin.
 - **Gempak (5):** suara "Aisyah – Social Media Influencer" (`tpzx5OBX8kbIrw1S4Pce`, `eleven_v4`, `[excited]`), 1.15×. Harga RM12,300 dari frame pertama, 120 BPM, tulisan hentak, harga kira naik, konfeti, sound effect. Setiap visual jatuh pada perkataan yang disebut (`gempak/voice-words.json` → `scripts/gempak-timeline.py` → `gempak/timeline.json`).
-- **Gempak premium (6):** pengguna kata #5 terlalu laju dan mahu lebih mewah. Suara yang sama dikembalikan ke 1.0× dengan jeda antara babak (`scripts/gempak-voice-pace.py`, tiada kredit), muzik 100 BPM, tulisan kerajang emas 3D, kilauan lensa, sinar, debu emas, kelopak, bingkai art-deco, kad harga gelap. Kod `RoseGempak` kini menghasilkan #6; #5 ada dalam sejarah git (commit 5805e47).
+- **Gempak premium (6):** pengguna kata #5 terlalu laju dan mahu lebih mewah. Suara yang sama dikembalikan ke 1.0× dengan jeda antara babak (`scripts/gempak-voice-pace.py`, tiada kredit), muzik 100 BPM, tulisan kerajang emas 3D, kilauan lensa, sinar, debu emas, kelopak, bingkai art-deco, kad harga gelap, dibuka dengan hook soalan "BAJET KAHWIN KETAT?" lalu harga RM12,300 sebagai jawapan. Kod `RoseGempak` kini menghasilkan #6; #5 ada dalam sejarah git (commit 5805e47).
 - Link YouTube rujukan pengguna (2RFgO_ccb9M) tidak dapat dimuat turun (YouTube menyekat).
 
 ## Fail utama

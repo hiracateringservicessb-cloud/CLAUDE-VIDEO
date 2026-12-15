@@ -27,7 +27,7 @@ OUT_WORDS = os.path.join(ROOT, "src", "rose", "gempak", "voice-words-paced.json"
 
 V = json.load(open(WORDS, encoding="utf-8"))
 SR = 44100
-LEAD = 0.5  # s of silence before the first word (opening reveal)
+LEAD = 1.3  # s before the first word: the question hook ("BAJET KAHWIN KETAT?") holds here
 # (search window in raw-take seconds, pause to insert in seconds). The pause goes at the last
 # near-silent point of the window, i.e. after the breath and right before the next phrase.
 GAPS = [((4.35, 4.95), 0.6), ((8.95, 9.45), 0.5), ((15.55, 16.15), 0.6), ((20.55, 21.3), 0.7), ((23.55, 24.1), 0.5)]

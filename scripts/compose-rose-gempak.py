@@ -224,9 +224,12 @@ sparkle(DUR - 2 * BEAT, 6)
 
 # ---------------------------------------------------------------- SFX on cues
 H, M, P, F, G, CT = (TL[k] for k in ("hook", "menu", "pakej", "percuma", "harga", "cta"))
-add(impact(), 0.0, 0.95)  # price crashes in on frame 0
-add(whoosh(0.45, up=False), 0.0, 0.7)
-sparkle(0.05, 10)
+add(impact(), sec(H["question"]), 0.8)  # "BAJET KAHWIN KETAT?" on frame 0
+add(pop(420), sec(H["question"] + 9), 0.35)  # KETAT? thump
+add(riser(sec(H["price"]) - 0.35), 0.3, 0.9)  # tension into the answer
+add(impact(), sec(H["price"]), 0.95)  # the answer: price crashes in
+add(whoosh(0.45, up=False), sec(H["price"]) - 0.1, 0.7)
+sparkle(sec(H["price"]) + 0.05, 10)
 for k in ("kenduri", "kahwin", "lengkap"):  # headline lands word by word
     add(kick(0.9), sec(H[k]), 0.45)
     add(pop(520), sec(H[k]), 0.25)

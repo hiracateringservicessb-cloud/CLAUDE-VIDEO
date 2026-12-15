@@ -166,27 +166,71 @@ const HookChip: React.FC<{ at: number; label: string; x: number; y: number }> = 
   );
 };
 
+/** Frame 0: "BAJET KAHWIN KETAT?" fills the screen; it is smashed away by the answer (the price). */
+const QuestionHook: React.FC<{ at: number; out: number }> = ({ at, out }) => {
+  const f = useCurrentFrame();
+  const k = interpolate(f, [out - 1, out + 4], [0, 1], { ...clamp, easing: (t) => t * t });
+  const thump = f >= at + 9 ? Math.exp(-(f - at - 9) / 4) : 0;
+  const wob = Math.sin((f - at) / 2.2) * 2.5 * Math.exp(-(f - at) / 14);
+  const drift = interpolate(f, [at, out], [1, 1.06], clamp);
+  return (
+    <AbsoluteFill style={{ background: "radial-gradient(120% 80% at 50% 45%, #3A2C26 0%, #1E1714 60%, #110B09 100%)", opacity: 1 - k }}>
+      <Rays x={540} y={860} size={2600} color="rgba(201,143,143,0.22)" speed={0.6} />
+      <GoldDust seed="question" count={36} />
+      <AbsoluteFill style={{ transform: `scale(${drift * (1 + 1.4 * k)})`, filter: k > 0.02 ? `blur(${18 * k}px)` : undefined }}>
+        <div style={{ position: "absolute", top: 560, left: 90, width: 900, display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center" }}>
+          <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 150, lineHeight: 1, color: C.ivory, letterSpacing: "0.02em", textShadow: "0 8px 0 #2B211D, 0 18px 40px rgba(0,0,0,0.6)" }}>BAJET</div>
+          <div style={{ fontFamily: HEAVY, fontWeight: 900, fontSize: 150, lineHeight: 1, color: C.ivory, letterSpacing: "0.02em", marginTop: 6, textShadow: "0 8px 0 #2B211D, 0 18px 40px rgba(0,0,0,0.6)" }}>KAHWIN</div>
+          <div style={{ marginTop: 18, transform: `rotate(${-4 + wob}deg) scale(${1 + 0.12 * thump})` }}>
+            <div
+              style={{
+                fontFamily: HEAVY,
+                fontWeight: 900,
+                fontSize: 196,
+                lineHeight: 1,
+                padding: "6px 34px 14px",
+                borderRadius: 26,
+                background: "linear-gradient(180deg, #D79A9C 0%, #A86F72 100%)",
+                color: "#FFF6EC",
+                border: "4px solid #E2C17F",
+                boxShadow: `0 22px 50px rgba(0,0,0,0.55), 0 0 ${50 * thump}px rgba(226,143,143,${thump})`,
+                textShadow: "0 6px 0 rgba(90,40,42,0.55)",
+              }}
+            >
+              KETAT?
+            </div>
+          </div>
+          <div style={{ marginTop: 34, fontFamily: SERIF, fontStyle: "italic", fontSize: 58, color: "#F0D28E", opacity: interpolate(f, [at + 12, at + 18], [0, 1], clamp) }}>
+            tengok harga ni…
+          </div>
+        </div>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
 /** Frame 0 hits: giant RM12,300 crashes in through a gold explosion while the camera pulls back;
  *  the headline lands word by word, a checklist of everything included shoots in around the
  *  couple, and "je!" stamps SEMUA SIAP!. */
 export const HookScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { je, price, kenduri, kahwin, lengkap, dari, chips, chipStep } = TL.hook;
+  const { je, price, kenduri, kahwin, lengkap, dari, chips, chipStep, question } = TL.hook;
   const end = TL.cuts[1];
-  // camera: violent pull-back on frame 0, then a slow push-in for the rest of the hook
-  const pull = interpolate(f, [0, 14], [1.2, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 4 });
-  const push = interpolate(f, [14, end], [1, 1.06], clamp);
-  const camBlur = 0; // frame 0 must read sharp: the hook is the price
-  const zoom = interpolate(f, [0, end], [1.0, 1.08], clamp);
-  const rise = interpolate(f, [0, 22], [260, 0], { ...clamp, easing: (t) => 1 - (1 - t) ** 3 });
+  // camera: violent pull-back as the price lands, then a slow push-in for the rest of the hook
+  const pull = interpolate(f, [price, price + 14], [1.2, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 4 });
+  const push = interpolate(f, [price + 14, end], [1, 1.06], clamp);
+  const camBlur = 0;
+  const zoom = interpolate(f, [price, end], [1.0, 1.08], clamp);
+  const rise = interpolate(f, [price, price + 22], [260, 0], { ...clamp, easing: (t) => 1 - (1 - t) ** 3 });
   // price thumps on every spoken part of the number and on "je!"
   const thumps = [price, dari + 10, dari + 24, dari + 38, je];
   const thump = thumps.reduce((m, t) => (f >= t ? Math.max(m, Math.exp(-(f - t) / 5)) : m), 0);
   const priceScale = 1 + 0.07 * thump;
-  const rayBoost = 1 + 0.6 * Math.exp(-f / 10);
+  const rayBoost = 1 + 0.6 * Math.exp(-Math.max(0, f - price) / 10);
   return (
     <AbsoluteFill style={{ background: ESPRESSO_BG }}>
-      <AbsoluteFill style={{ transform: `scale(${pull * push})`, filter: camBlur > 0.3 ? `blur(${camBlur}px)` : undefined }}>
+      {f < price + 5 ? <QuestionHook at={question} out={price} /> : null}
+      <AbsoluteFill style={{ opacity: f >= price ? 1 : 0, transform: `scale(${pull * push})`, filter: camBlur > 0.3 ? `blur(${camBlur}px)` : undefined }}>
         <Rays x={540} y={540} size={2800} opacity={Math.min(1, 0.85 * rayBoost)} speed={0.5} />
         <Rays x={540} y={1150} size={2200} color="rgba(255,236,200,0.22)" speed={-0.3} />
         <LightLeak />
