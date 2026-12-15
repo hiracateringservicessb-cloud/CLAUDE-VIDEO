@@ -2,15 +2,29 @@
 
 Soft piano-harp arpeggios + warm pad + low bass in D major, 72 BPM, with the
 chord changes on the scene cuts (0:03, 0:07, 0:11) and a resolve at the end.
-Usage: python3 scripts/compose-rose-music.py  ->  remotion/public/rose/audio/rose-theme.wav
+Usage:
+  python3 scripts/compose-rose-music.py            -> remotion/public/rose/audio/rose-theme.wav (15 s ad)
+  python3 scripts/compose-rose-music.py host 300   -> rose-theme-host-300.wav, chords on the host
+                                                      version's section cuts (from its voice timing)
 """
+import json
 import os
+import sys
 import wave
 
 import numpy as np
 
 SR = 44100
-DUR = 15.0
+HOST = len(sys.argv) > 2 and sys.argv[1] == "host"
+PAX = sys.argv[2] if HOST else None
+if HOST:
+    _t = json.load(open(os.path.join(os.path.dirname(__file__), "..", "remotion", "src", "rose", "voice", f"rose-host-{PAX}.json"), encoding="utf-8"))
+    _sec = _t["sections"]
+    DUR = max(30.0, _t["speechEnd"] + 1.8)
+    CUTS = [0.0, _sec["menu"] - 0.2, _sec["pakej"] - 0.2, _sec["percuma"] - 0.2, _sec["harga"] - 0.2, DUR]
+else:
+    DUR = 15.0
+    CUTS = [0.0, 3.0, 7.0, 11.0, 13.3, 15.0]
 N = int(SR * DUR)
 rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
@@ -21,13 +35,14 @@ def hz(midi):
 
 
 # (start s, end s, pad notes, arpeggio notes, bass note) — MIDI numbers
-SECTIONS = [
-    (0.0, 3.0, [62, 66, 69, 73], [74, 78, 81, 85, 81, 78], 38),  # Dmaj7   — Hook
-    (3.0, 7.0, [59, 62, 66, 69], [71, 74, 78, 81, 78, 74], 35),  # Bm7     — Menu
-    (7.0, 11.0, [55, 59, 62, 66], [67, 71, 74, 78, 79, 74], 43),  # Gmaj7   — Pakej
-    (11.0, 13.3, [57, 62, 64, 69], [69, 74, 76, 81, 76, 74], 45),  # Asus4   — Percuma
-    (13.3, 15.0, [62, 66, 69, 73], [74, 78, 81, 86], 38),  # Dmaj7   — resolve
+_CHORDS = [
+    ([62, 66, 69, 73], [74, 78, 81, 85, 81, 78], 38),  # Dmaj7   — Hook
+    ([59, 62, 66, 69], [71, 74, 78, 81, 78, 74], 35),  # Bm7     — Menu
+    ([55, 59, 62, 66], [67, 71, 74, 78, 79, 74], 43),  # Gmaj7   — Pakej
+    ([57, 62, 64, 69], [69, 74, 76, 81, 76, 74], 45),  # Asus4   — Percuma
+    ([62, 66, 69, 73], [74, 78, 81, 86], 38),  # Dmaj7   — resolve (prices / CTA)
 ]
+SECTIONS = [(CUTS[i], CUTS[i + 1], *_CHORDS[i]) for i in range(5)]
 
 
 def env_adsr(n, a, r, sustain_n):
@@ -104,7 +119,10 @@ for si, (a, b, pad, arp, bass) in enumerate(SECTIONS):
         tt += step
 
 # accent bells: opening, each scene cut, price reveal (f378 = 12.6 s)
-for when, m, v in [(0.10, 86, 0.8), (3.0, 83, 0.5), (7.0, 86, 0.5), (11.0, 88, 0.5), (12.6, 93, 0.6), (13.3, 90, 0.55)]:
+BELLS = [(0.10, 86, 0.8), (CUTS[1], 83, 0.5), (CUTS[2], 86, 0.5), (CUTS[3], 88, 0.5), (CUTS[4], 90, 0.55)]
+if not HOST:
+    BELLS.append((12.6, 93, 0.6))  # price-card reveal in the 15 s ad
+for when, m, v in BELLS:
     add(bell(hz(m), 3.5, v), when, pan=0.2, gain=0.06)
 
 # reverb: decaying stereo noise IR, softened
@@ -151,7 +169,7 @@ out *= 10 ** (-1 / 20)
 
 dst = os.path.join(os.path.dirname(__file__), "..", "remotion", "public", "rose", "audio")
 os.makedirs(dst, exist_ok=True)
-path = os.path.join(dst, "rose-theme.wav")
+path = os.path.join(dst, f"rose-theme-host-{PAX}.wav" if HOST else "rose-theme.wav")
 with wave.open(path, "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)

@@ -12,7 +12,8 @@
     "render:rose": "bash ../scripts/render-rose.sh",
     "render:rose300": "bash ../scripts/render-rose.sh 300",
     "render:rose500": "bash ../scripts/render-rose.sh 500",
-    "render:rose1000": "bash ../scripts/render-rose.sh 1000"
+    "render:rose1000": "bash ../scripts/render-rose.sh 1000",
+    "render:rose-host": "bash ../scripts/render-rose-host.sh"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

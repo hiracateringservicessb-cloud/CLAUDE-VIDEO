@@ -1,0 +1,328 @@
+{
+ "voice": {
+  "provider": "ElevenLabs",
+  "voice_id": "G39hcPYhS9Z35hGmF90i",
+  "voice_name": "Aisyah – Calm Luxury Advertiser",
+  "model_id": "eleven_v4"
+ },
+ "variants": {
+  "300": [
+   {
+    "id": "hook",
+    "phrases": [
+     {
+      "say": "Assalamualaikum!",
+      "tag": "warmly"
+     },
+     {
+      "say": "Nak kenduri tiga ratus pax",
+      "show": "Nak kenduri 300 pax"
+     },
+     {
+      "say": "yang intim, teratur"
+     },
+     {
+      "say": "dan serba lengkap?"
+     },
+     {
+      "say": "Jom kenali Pakej Rose"
+     },
+     {
+      "say": "dari Hira Catering."
+     }
+    ]
+   },
+   {
+    "id": "menu",
+    "phrases": [
+     {
+      "say": "Menu kenduri lengkap:"
+     },
+     {
+      "say": "nasi putih, ayam goreng berempah,"
+     },
+     {
+      "say": "daging gulai kawah"
+     },
+     {
+      "say": "dan banyak lagi."
+     },
+     {
+      "say": "Siap dengan tambahan"
+     },
+     {
+      "say": "sambal jawa dan bihun sup."
+     }
+    ]
+   },
+   {
+    "id": "pakej",
+    "phrases": [
+     {
+      "say": "Pelamin, baju pengantin,"
+     },
+     {
+      "say": "andaman, fotografi,"
+     },
+     {
+      "say": "PA sistem dan DJ,"
+     },
+     {
+      "say": "serta khemah atau dewan,"
+     },
+     {
+      "say": "semuanya dah termasuk."
+     }
+    ]
+   },
+   {
+    "id": "percuma",
+    "phrases": [
+     {
+      "say": "Percuma lagi:",
+      "tag": "happy"
+     },
+     {
+      "say": "food test, air detox,"
+     },
+     {
+      "say": "dua set dome dan pramusaji.",
+      "show": "2 set dome dan pramusaji."
+     }
+    ]
+   },
+   {
+    "id": "harga",
+    "phrases": [
+     {
+      "say": "Rumah dua belas ribu tiga ratus,",
+      "show": "Rumah RM12,300,",
+      "tag": "warmly"
+     },
+     {
+      "say": "khemah tiga belas ribu lapan ratus,",
+      "show": "Khemah RM13,800,"
+     },
+     {
+      "say": "dewan empat belas ribu enam ratus.",
+      "show": "Dewan RM14,600."
+     },
+     {
+      "say": "Tempah slot anda sekarang!"
+     }
+    ]
+   }
+  ],
+  "500": [
+   {
+    "id": "hook",
+    "phrases": [
+     {
+      "say": "Assalamualaikum!",
+      "tag": "warmly"
+     },
+     {
+      "say": "Nak kenduri lima ratus pax",
+      "show": "Nak kenduri 500 pax"
+     },
+     {
+      "say": "yang meriah, elegan"
+     },
+     {
+      "say": "dan tanpa serabut?"
+     },
+     {
+      "say": "Jom kenali Pakej Rose"
+     },
+     {
+      "say": "dari Hira Catering."
+     }
+    ]
+   },
+   {
+    "id": "menu",
+    "phrases": [
+     {
+      "say": "Menu kenduri lengkap:"
+     },
+     {
+      "say": "nasi putih, ayam goreng berempah,"
+     },
+     {
+      "say": "daging gulai kawah"
+     },
+     {
+      "say": "dan banyak lagi."
+     },
+     {
+      "say": "Siap dengan tambahan"
+     },
+     {
+      "say": "sambal jawa dan bihun sup."
+     }
+    ]
+   },
+   {
+    "id": "pakej",
+    "phrases": [
+     {
+      "say": "Pelamin, baju pengantin,"
+     },
+     {
+      "say": "andaman, fotografi,"
+     },
+     {
+      "say": "PA sistem dan DJ,"
+     },
+     {
+      "say": "serta khemah atau dewan,"
+     },
+     {
+      "say": "semuanya dah termasuk."
+     }
+    ]
+   },
+   {
+    "id": "percuma",
+    "phrases": [
+     {
+      "say": "Percuma lagi:",
+      "tag": "happy"
+     },
+     {
+      "say": "food test, air detox,"
+     },
+     {
+      "say": "dua set dome dan pramusaji.",
+      "show": "2 set dome dan pramusaji."
+     }
+    ]
+   },
+   {
+    "id": "harga",
+    "phrases": [
+     {
+      "say": "Rumah enam belas ribu lima ratus,",
+      "show": "Rumah RM16,500,",
+      "tag": "warmly"
+     },
+     {
+      "say": "khemah lima belas ribu lima ratus,",
+      "show": "Khemah RM15,500,"
+     },
+     {
+      "say": "dewan empat belas ribu lima ratus.",
+      "show": "Dewan RM14,500."
+     },
+     {
+      "say": "Tempah slot anda sekarang!"
+     }
+    ]
+   }
+  ],
+  "1000": [
+   {
+    "id": "hook",
+    "phrases": [
+     {
+      "say": "Assalamualaikum!",
+      "tag": "warmly"
+     },
+     {
+      "say": "Nak kenduri seribu pax?",
+      "show": "Nak kenduri 1000 pax?"
+     },
+     {
+      "say": "Kenduri gah, urusan lancar,"
+     },
+     {
+      "say": "dengan Pakej Rose"
+     },
+     {
+      "say": "dari Hira Catering."
+     }
+    ]
+   },
+   {
+    "id": "menu",
+    "phrases": [
+     {
+      "say": "Menu kenduri lengkap:"
+     },
+     {
+      "say": "nasi putih, ayam goreng berempah,"
+     },
+     {
+      "say": "daging gulai kawah"
+     },
+     {
+      "say": "dan banyak lagi."
+     },
+     {
+      "say": "Siap dengan tambahan"
+     },
+     {
+      "say": "sambal jawa dan bihun sup."
+     }
+    ]
+   },
+   {
+    "id": "pakej",
+    "phrases": [
+     {
+      "say": "Pelamin, baju pengantin,"
+     },
+     {
+      "say": "andaman, fotografi,"
+     },
+     {
+      "say": "PA sistem dan DJ,"
+     },
+     {
+      "say": "serta khemah atau dewan,"
+     },
+     {
+      "say": "semuanya dah termasuk."
+     }
+    ]
+   },
+   {
+    "id": "percuma",
+    "phrases": [
+     {
+      "say": "Percuma lagi:",
+      "tag": "happy"
+     },
+     {
+      "say": "food test, air detox,"
+     },
+     {
+      "say": "dua set dome dan pramusaji.",
+      "show": "2 set dome dan pramusaji."
+     }
+    ]
+   },
+   {
+    "id": "harga",
+    "phrases": [
+     {
+      "say": "Rumah sembilan belas ribu tujuh ratus,",
+      "show": "Rumah RM19,700,",
+      "tag": "warmly"
+     },
+     {
+      "say": "khemah dua puluh ribu lima ratus,",
+      "show": "Khemah RM20,500,"
+     },
+     {
+      "say": "dewan dua puluh satu ribu dua ratus.",
+      "show": "Dewan RM21,200."
+     },
+     {
+      "say": "Tempah slot anda sekarang!"
+     }
+    ]
+   }
+  ]
+ }
+}

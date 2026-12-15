@@ -1,5 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { RosePremium, RosePremiumProps } from "./rose/RosePremium";
+import { RoseHost, RoseHostProps, calculateRoseHostMetadata } from "./rose/RoseHost";
 import { DURATION as ROSE_DURATION, FPS as ROSE_FPS } from "./rose/theme";
 import { HexTunnel } from "./HexTunnel";
 import { HiraLogoReveal } from "./HiraLogoReveal";
@@ -66,6 +67,20 @@ export const RemotionRoot: React.FC = () => {
             width={1080}
             height={1920}
             defaultProps={{ paxVariant: p, showSafeZone: false, withMusic: true } as RosePremiumProps}
+          />
+        ))}
+        {/* 30 s presenter version: vector host + Malay voice-over + captions */}
+        {(["300", "500", "1000"] as const).map((p) => (
+          <Composition
+            key={`host-${p}`}
+            id={`RoseHost-${p}pax`}
+            component={RoseHost}
+            durationInFrames={900}
+            calculateMetadata={calculateRoseHostMetadata}
+            fps={ROSE_FPS}
+            width={1080}
+            height={1920}
+            defaultProps={{ paxVariant: p, showSafeZone: false, withMusic: true } as RoseHostProps}
           />
         ))}
       </Folder>
