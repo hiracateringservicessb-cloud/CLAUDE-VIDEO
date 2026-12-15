@@ -8,14 +8,14 @@ import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame } from "r
 import { loadRoseFonts } from "./ui/fonts";
 import { SafeZoneGuide } from "./ui/motion";
 import { Flash, Grain, TL, clamp, pulseAt, shakeAt } from "./gempak/fx";
-import { CtaScene, HargaScene, HookScene, MenuScene, PakejScene, PercumaScene } from "./gempak/scenes";
+import { HargaScene, HookScene, MenuScene, PakejScene, PercumaScene } from "./gempak/scenes";
 
 loadRoseFonts();
 
 export type RoseGempakProps = { showSafeZone?: boolean; withAudio?: boolean };
 export const GEMPAK_FRAMES = TL.frames;
 
-const SCENES = [HookScene, MenuScene, PakejScene, PercumaScene, HargaScene, CtaScene];
+const SCENES = [HookScene, MenuScene, PakejScene, PercumaScene, HargaScene];
 const WHIP = 6; // frames of whip-in / whip-out at each cut
 
 const Whip: React.FC<{ from: number; to: number; first: boolean; last: boolean; dir: number; children: React.ReactNode }> = ({ from, to, first, last, dir, children }) => {
@@ -50,7 +50,16 @@ export const RoseGempak: React.FC<RoseGempakProps> = ({ showSafeZone = false, wi
       <Flash />
       <Grain />
       {withAudio ? (
-        <Audio src={staticFile("rose/audio/rose-gempak.mp3")} volume={(fr) => interpolate(fr, [TL.frames - 12, TL.frames - 1], [1, 0], clamp)} />
+        <>
+          <Audio src={staticFile(TL.voice)} />
+          {/* music + SFX bed, ducked under the voice, back up for the outro */}
+          <Audio
+            src={staticFile("rose/audio/rose-gempak.mp3")}
+            volume={(fr) =>
+              interpolate(fr, [0, TL.speechEnd, TL.speechEnd + 8, TL.frames - 12, TL.frames - 1], [0.5, 0.5, 0.95, 0.95, 0], clamp)
+            }
+          />
+        </>
       ) : null}
       {showSafeZone ? <SafeZoneGuide /> : null}
     </AbsoluteFill>

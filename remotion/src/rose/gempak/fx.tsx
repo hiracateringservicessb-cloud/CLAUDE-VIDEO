@@ -71,8 +71,9 @@ export const pulseAt = (f: number) => {
 
 /** Frames that get a hit (shake + flash). */
 export const HITS: number[] = [
-  ...TL.hook.words,
-  TL.hook.count[1],
+  0,
+  TL.hook.je,
+  TL.menu.extras,
   TL.pakej.done,
   TL.percuma.head,
   TL.harga.head,

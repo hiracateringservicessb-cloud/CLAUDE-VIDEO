@@ -1,23 +1,25 @@
-# Pakej Rose — versi GEMPAK (20 s, semua pakej)
+# Pakej Rose — versi GEMPAK (±23.8 s, semua pakej, bersuara)
 
-Komposisi `RoseGempak` (`remotion/src/rose/RoseGempak.tsx`). 1080×1920, 30 fps, 600 frame.
-Rentak 120 BPM (1 beat = 15 frame). Setiap potongan, hentakan tulisan dan bunyi diambil
-dari satu fail: `remotion/src/rose/gempak/timeline.json`, jadi visual dan audio sentiasa selari.
+Komposisi `RoseGempak` (`remotion/src/rose/RoseGempak.tsx`). 1080×1920, 30 fps.
 
-Palet kekal ivory, emas champagne, rose, tetapi kontras lebih tinggi: latar espresso gelap
-berselang dengan rose dan ivory. Fon tebal Jost 800 untuk hentakan, Cormorant italic untuk aksen.
+**Suara:** ElevenLabs `eleven_v4`, "Aisyah – Social Media Influencer" (`tpzx5OBX8kbIrw1S4Pce`), tag `[excited]`,
+dipercepat 1.15× → 21.7 s, -14 LUFS. Fail: `remotion/public/rose/voice/rose-gempak-voice.mp3`.
 
-| Masa | Babak | Latar | Apa berlaku | Bunyi |
-|---|---|---|---|---|
-| 0:00–0:02 | **Hook** | Espresso + pelamin samar | "KENDURI" (hentak) → "LENGKAP" emas (hentak) → "dari RM" kira naik 0 → **12,300**, garis emas, konfeti, "300 · 500 · 1000 PAX" | impact ×3, tick kiraan, ding |
-| 0:02–0:06 | **Menu** | Ivory + perkataan "MENU" bergaris besar, ticker rose | 9 hidangan masuk satu-satu (pil bernombor, dari kiri/kanan) setiap ½ beat; pelekat "+ SAMBAL JAWA & BIHUN SUP" | whoosh, pop ×9, impact |
-| 0:06–0:10 | **Termasuk** | Gradien rose | 6 kad ikon (Pelamin … Khemah/Dewan) setiap beat, kaunter 1/6 → 6/6; cop "✓ SEMUA DAH TERMASUK" | pop ×6, impact + ding |
-| 0:10–0:13 | **Percuma** | Espresso, ticker emas | "PERCUMA!" emas bergoyang + letupan konfeti; 4 pelekat hadiah | impact + kilauan, pop ×4, riser naik ke harga |
-| 0:13–0:17.5 | **Harga** | Ivory + cahaya hangat | "PILIH SAIZ ANDA"; 3 kad (300/500/1000) meluncur dari tepi berselang, "dari RM" kira naik, kemudian harga Rumah/Khemah/Dewan | drop, whoosh + tick + ding setiap kad |
-| 0:17.5–0:20 | **CTA** | Espresso + sorotan pada pasangan | "TEMPAH SEKARANG", butang nombor telefon emas berdenyut ikut beat, konfeti | hit akhir + kilauan |
+> Kenduri kahwin lengkap, dari dua belas ribu tiga ratus ringgit je! Menu kenduri sembilan hidangan, siap sambal
+> jawa dan bihun sup! Pelamin, baju pengantin, andaman, fotografi, DJ, khemah atau dewan, semua termasuk!
+> Percuma lagi: food test, air detox, dua set dome dan pramusaji! Tiga ratus, lima ratus, seribu pax. Tempah sekarang!
 
-Kesan global: whip-pan kabur pada setiap potongan, kilat putih pada potongan & hentakan,
-gegaran kamera pada hentakan, denyut zum kecil setiap beat, light leak bergerak, butiran filem.
+**Masa:** setiap hentakan visual dan bunyi jatuh pada perkataan yang disebut. Masa perkataan dari ElevenLabs
+(`gempak/voice-words.json`) → `python3 scripts/gempak-timeline.py` → `gempak/timeline.json` (dibaca oleh video
+dan `compose-rose-gempak.py`).
 
-Audio: `python3 scripts/compose-rose-gempak.py` (muzik 120 BPM D–Bm–G–A + semua SFX dijana, bebas royalti),
-kemudian MP3 -14 LUFS. Render: `cd remotion && npm run render:rose-gempak`.
+| Masa | Babak | Apa berlaku (ikut suara) |
+|---|---|---|
+| 0:00–0:04 | **Hook harga terus** | Frame pertama: "KENDURI KAHWIN LENGKAP · dari **RM12,300**" (emas, kilauan) di atas pasangan pengantin besar dalam sorotan. "je!" → cop **SEMUA SIAP!** + konfeti |
+| 0:04–0:08 | **Menu** | "MENU KENDURI" → lencana **9 HIDANGAN** pada "sembilan", 9 pil hidangan meletup laju; "sambal" → pelekat "+ SAMBAL JAWA & BIHUN SUP" |
+| 0:08–0:14 | **Termasuk** | Setiap kad ikon muncul tepat bila disebut (Pelamin, Baju, Andaman, Fotografi, DJ, Khemah/Dewan); "semua" → cop ✓ SEMUA DAH TERMASUK |
+| 0:14–0:18 | **Percuma** | "PERCUMA!" + konfeti; 4 pelekat hadiah ikut sebutan; riser naik ke harga |
+| 0:18–0:24 | **Harga + CTA** | "PILIH SAIZ ANDA"; kad 300/500/1000 meluncur masuk pada "tiga ratus / lima ratus / seribu", harga kira naik. "Tempah" → tajuk bertukar **TEMPAH SEKARANG!**, butang nombor telefon berdenyut. Frame akhir memaparkan semua harga dan nombor telefon |
+
+Muzik + SFX (120 BPM, dijana, bebas royalti) diperlahankan di bawah suara dan naik semula selepas suara tamat.
+Render: `cd remotion && npm run render:rose-gempak`.

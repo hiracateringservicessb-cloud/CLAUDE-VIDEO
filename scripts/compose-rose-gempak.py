@@ -158,7 +158,7 @@ def riser(d):
 # One chord per bar (2 s): D – Bm – G – A, looped.  MIDI (pad/stab, bass root)
 PROG = [([62, 66, 69, 74], 38), ([59, 62, 66, 71], 35), ([55, 59, 62, 67], 31), ([57, 61, 64, 69], 33)]
 cuts = [sec(c) for c in TL["cuts"]]
-breakdown = (sec(TL["percuma"]["head"]) + 2 * BEAT, sec(TL["harga"]["head"]))  # filtered build before prices
+breakdown = (sec(TL["percuma"]["items"][-1]) - 0.4, sec(TL["harga"]["head"]))  # short build into the prices
 end_hit = sec(TL["cta"]["head"])
 
 side = np.ones(N)  # sidechain envelope (ducks pad/bass under the kick)
@@ -221,30 +221,28 @@ add(bell(hz(86), 3.0, 1.0), end_hit + 0.02, 0.5)
 
 # ---------------------------------------------------------------- SFX on cues
 H, M, P, F, G, CT = (TL[k] for k in ("hook", "menu", "pakej", "percuma", "harga", "cta"))
-for w in H["words"]:
-    add(impact(), sec(w), 0.55)
-c0, c1 = H["count"]
-for f in np.arange(c0, c1, 2):
-    add(tick(), sec(f), 0.35)
-add(impact(), sec(c1), 0.6)
-add(bell(hz(93), 1.8), sec(c1), 0.45)
+add(impact(), 0.0, 0.7)  # price on screen from frame 0
+sparkle(0.05, 6)
+add(impact(), sec(H["je"]), 0.55)
+sparkle(sec(H["je"]) + 0.03, 8)
 
 for cut in TL["cuts"][1:-1]:
     add(whoosh(0.32), sec(cut) - 0.22, 0.5)
 
+add(pop(980), sec(M["nine"]), 0.4)
 for i in range(9):
-    add(pop(620 + 40 * (i % 4)), sec(M["items"] + i * M["step"]), 0.35)
-add(impact(), sec(M["extras"]), 0.3)
+    add(pop(620 + 40 * (i % 4)), sec(M["items"] + i * M["step"]), 0.3)
+add(impact(), sec(M["extras"]), 0.35)
 
-for i in range(6):
-    add(pop(760), sec(P["items"] + i * P["step"]), 0.4)
+for f in P["items"]:
+    add(pop(760), sec(f), 0.4)
 add(impact(), sec(P["done"]), 0.45)
 add(bell(hz(90), 1.6), sec(P["done"]), 0.35)
 
 add(impact(), sec(F["head"]), 0.6)
 sparkle(sec(F["head"]) + 0.05, 9)
-for i in range(4):
-    add(pop(840), sec(F["items"] + i * F["step"]), 0.35)
+for f in F["items"]:
+    add(pop(840), sec(f), 0.35)
 add(riser(breakdown[1] - breakdown[0]), breakdown[0], 1.4)
 
 add(impact(), sec(G["head"]), 0.65)
@@ -255,6 +253,7 @@ for c in G["cards"]:
     add(bell(hz(91), 1.4), sec(c + 4 + G["count"]), 0.35)
 
 add(impact(), sec(CT["head"]), 0.7)
+add(impact(), sec(CT["sekarang"]), 0.5)
 add(pop(900), sec(CT["phones"]), 0.4)
 sparkle(sec(CT["brand"]), 6)
 

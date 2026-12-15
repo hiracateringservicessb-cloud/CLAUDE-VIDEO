@@ -34,50 +34,47 @@ const Svg: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }> 
 );
 
 /* ------------------------------------------------------------------ 1 · HOOK */
+/** Price from frame 0: "KENDURI KAHWIN LENGKAP · dari RM12,300 · SEMUA SIAP!" over a big couple. */
 export const HookScene: React.FC = () => {
   const f = useCurrentFrame();
-  const [c0, c1] = TL.hook.count;
-  const n = countAt(f, c0, c1, MIN_PRICE("300"));
-  const landed = f >= c1;
-  const under = interpolate(f, [c1, c1 + 8], [0, 1], clamp);
-  const zoom = interpolate(f, [0, 60], [1.15, 1.0], clamp);
+  const { je } = TL.hook;
+  const zoom = interpolate(f, [0, TL.cuts[1]], [1.0, 1.08], clamp);
+  const priceBeat = 1 + 0.08 * Math.exp(-f / 5);
+  const sheen = interpolate(f, [10, 34], [-40, 140], clamp);
   return (
     <AbsoluteFill style={{ background: ESPRESSO_BG }}>
-      <Svg style={{ opacity: 0.22, transform: `scale(${zoom})`, filter: "blur(1px)" }}>
-        <Pelamin cx={540} top={330} w={860} base={1250} />
-      </Svg>
       <LightLeak />
-      <Center top={380}>
-        <Slam at={0} from={1.6}>
-          <Kicker>Pakej Rose · Hira Catering</Kicker>
+      {/* couple under a warm spotlight, bottom half */}
+      <div style={{ position: "absolute", left: 540 - 430, top: 760, width: 860, height: 860, borderRadius: 430, background: "radial-gradient(circle, rgba(247,241,230,0.97) 0%, rgba(247,241,230,0.85) 50%, rgba(247,241,230,0) 71%)" }} />
+      <Svg style={{ transform: `scale(${zoom})`, transformOrigin: "50% 75%" }}>
+        <Pelamin cx={540} top={800} w={640} base={1360} />
+        <Couple x={532} y={1380} s={0.86} veilSway={Math.sin(f / 18) * 6} />
+      </Svg>
+      <Center top={292}>
+        <Slam at={0} from={1.5}>
+          <div style={{ fontFamily: HEAVY, fontWeight: 700, fontSize: 46, letterSpacing: "0.06em", color: C.ivory }}>KENDURI KAHWIN LENGKAP</div>
         </Slam>
-      </Center>
-      <Center top={520}>
-        <Slam at={TL.hook.words[0]}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: fit("KENDURI"), lineHeight: 0.95, color: C.ivory, letterSpacing: "0.02em" }}>KENDURI</div>
+        <Slam at={2} from={1.8}>
+          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 58, color: C.roseDust, marginTop: 6 }}>dari</div>
         </Slam>
-        <Slam at={TL.hook.words[1]}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: fit("LENGKAP"), lineHeight: 0.95, letterSpacing: "0.02em", ...GOLD_TEXT }}>LENGKAP</div>
-        </Slam>
-      </Center>
-      {f >= c0 ? (
-        <Center top={960}>
-          <Slam at={c0} from={1.8}>
-            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 64, color: C.roseDust }}>dari</div>
-          </Slam>
-          <div style={{ transform: `scale(${landed ? 1 + 0.12 * Math.exp(-(f - c1) / 4) : 1})` }}>
-            <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 150, lineHeight: 1, color: landed ? undefined : C.ivory, ...(landed ? GOLD_TEXT : {}) }}>
-              <span style={{ fontSize: 80, marginRight: 8 }}>RM</span>
-              {fmt(n)}
+        <Slam at={0} from={2.6}>
+          <div style={{ position: "relative", overflow: "hidden", transform: `scale(${priceBeat})`, padding: "0 10px" }}>
+            <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 176, lineHeight: 1, ...GOLD_TEXT, filter: "drop-shadow(0 10px 30px rgba(0,0,0,0.45))" }}>
+              <span style={{ fontSize: 88, marginRight: 10 }}>RM</span>
+              {fmt(MIN_PRICE("300"))}
             </div>
+            <div style={{ position: "absolute", top: 0, bottom: 0, left: `${sheen}%`, width: "18%", background: "linear-gradient(100deg, transparent, rgba(255,250,230,0.55), transparent)", transform: "skewX(-18deg)" }} />
           </div>
-          <div style={{ marginTop: 18, height: 6, width: 560 * under, background: `linear-gradient(90deg, transparent, ${C.gold}, transparent)` }} />
-          <Pop at={c1 + 4}>
-            <div style={{ marginTop: 26, fontFamily: HEAVY, fontWeight: 500, fontSize: 38, letterSpacing: "0.14em", color: C.ivory }}>300 · 500 · 1000 PAX</div>
-          </Pop>
-        </Center>
-      ) : null}
-      <Confetti at={c1} x={540} y={1060} count={40} seed="hook" />
+        </Slam>
+      </Center>
+      <div style={{ position: "absolute", top: 700, left: 0, width: 1080, display: "flex", justifyContent: "center" }}>
+        <Slam at={je} from={3} rotate={-16}>
+          <div style={{ transform: "rotate(-4deg)", background: C.roseDeep, color: C.ivory, padding: "14px 44px", borderRadius: 18, fontFamily: HEAVY, fontWeight: 800, fontSize: 64, letterSpacing: "0.04em", boxShadow: "0 14px 34px rgba(0,0,0,0.4)", border: `3px solid ${C.roseDust}` }}>
+            SEMUA SIAP!
+          </div>
+        </Slam>
+      </div>
+      <Confetti at={je} x={540} y={760} count={70} seed="hook" />
     </AbsoluteFill>
   );
 };
@@ -85,7 +82,7 @@ export const HookScene: React.FC = () => {
 /* ------------------------------------------------------------------ 2 · MENU */
 export const MenuScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { head, items, step, extras } = TL.menu;
+  const { head, nine, items, step, extras } = TL.menu;
   return (
     <AbsoluteFill style={{ background: IVORY_BG }}>
       <Ticker y={1560} text="MENU KENDURI LENGKAP" color={C.ivory} bg={C.rose} angle={-6} />
@@ -116,8 +113,8 @@ export const MenuScene: React.FC = () => {
         <Slam at={head} from={1.8}>
           <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 92, color: C.espresso, letterSpacing: "0.02em" }}>MENU KENDURI</div>
         </Slam>
-        <Pop at={head + 6}>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 50, color: C.roseDeep, marginTop: -6 }}>lengkap, terus siap hidang</div>
+        <Pop at={nine} rotate={-3}>
+          <div style={{ marginTop: 4, background: C.gold, color: "#fff", borderRadius: 999, padding: "6px 30px", fontFamily: HEAVY, fontWeight: 800, fontSize: 40, letterSpacing: "0.08em" }}>9 HIDANGAN</div>
         </Pop>
       </Center>
       <div style={{ position: "absolute", top: 560, left: 110, width: 860, display: "flex", flexDirection: "column", gap: 10 }}>
@@ -177,8 +174,9 @@ export const MenuScene: React.FC = () => {
 /* ------------------------------------------------------------------ 3 · PAKEJ */
 export const PakejScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { head, items, step, done } = TL.pakej;
-  const shown = FIXED.pakejItems.filter((_, i) => f >= items + i * step).length;
+  const { items, done } = TL.pakej;
+  const head = TL.cuts[2] + 2;
+  const shown = items.filter((at) => f >= at).length;
   return (
     <AbsoluteFill style={{ background: ROSE_BG }}>
       <LightLeak strength={0.6} seed={2} />
@@ -196,7 +194,7 @@ export const PakejScene: React.FC = () => {
       </div>
       <div style={{ position: "absolute", top: 540, left: 130, width: 820, display: "grid", gridTemplateColumns: "400px 400px", gap: 20 }}>
         {FIXED.pakejItems.map((name, i) => {
-          const at = items + i * step;
+          const at = items[i];
           const p = interpolate(f, [at, at + 14], [0, 1], clamp);
           return (
             <Pop key={name} at={at} rotate={i % 2 ? 2 : -2}>
@@ -247,7 +245,7 @@ export const PakejScene: React.FC = () => {
 /* ------------------------------------------------------------------ 4 · PERCUMA */
 export const PercumaScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { head, items, step } = TL.percuma;
+  const { head, items } = TL.percuma;
   const wobble = Math.sin((f - head) / 3) * 3 * Math.exp(-(f - head) / 20);
   return (
     <AbsoluteFill style={{ background: ESPRESSO_BG }}>
@@ -267,7 +265,7 @@ export const PercumaScene: React.FC = () => {
         {FIXED.freeItems.map((item, i) => {
           const m = item.match(/^(.*?)\s*(\(.*\))$/);
           return (
-            <Pop key={item} at={Math.round(items + i * step)} rotate={i % 2 ? 2.5 : -2.5}>
+            <Pop key={item} at={items[i]} rotate={i % 2 ? 2.5 : -2.5}>
               <div
                 style={{
                   display: "flex",
@@ -317,7 +315,7 @@ const PriceCard: React.FC<{ pax: (typeof PAX_ORDER)[number]; at: number; side: n
         top,
         left: 110,
         width: 860,
-        height: 280,
+        height: 250,
         boxSizing: "border-box",
         transform: `translateX(${(1 - s) * side * 900}px) rotate(${(1 - s) * side * 6}deg)`,
         borderRadius: 30,
@@ -343,7 +341,7 @@ const PriceCard: React.FC<{ pax: (typeof PAX_ORDER)[number]; at: number; side: n
           </div>
         </div>
       </div>
-      <div style={{ marginTop: 16, paddingTop: 14, borderTop: `1px solid ${C.goldLight}`, display: "flex", justifyContent: "space-between", opacity: interpolate(f, [ce, ce + 8], [0, 1], clamp) }}>
+      <div style={{ marginTop: 10, paddingTop: 12, borderTop: `1px solid ${C.goldLight}`, display: "flex", justifyContent: "space-between", opacity: interpolate(f, [ce, ce + 8], [0, 1], clamp) }}>
         {(["rumah", "khemah", "dewan"] as const).map((k) => (
           <div key={k} style={{ fontFamily: HEAVY, fontSize: 26, color: C.espresso }}>
             <span style={{ fontWeight: 600, letterSpacing: "0.12em", fontSize: 20, color: C.goldDeep, marginRight: 8 }}>{k.toUpperCase()}</span>
@@ -355,74 +353,68 @@ const PriceCard: React.FC<{ pax: (typeof PAX_ORDER)[number]; at: number; side: n
   );
 };
 
+/** Prices, then "TEMPAH SEKARANG" and the phone numbers on the same screen (last frame = full info). */
 export const HargaScene: React.FC = () => {
+  const f = useCurrentFrame();
   const { head, cards } = TL.harga;
+  const cta = TL.cta;
+  const out = interpolate(f, [cta.head - 3, cta.head], [1, 0], clamp);
+  const beat = Math.exp(-((Math.max(0, f - cta.phones)) % BEAT) / 4);
   return (
     <AbsoluteFill style={{ background: IVORY_BG }}>
       <LightLeak strength={0.5} seed={6} />
-      <Center top={290}>
-        <Slam at={head} from={2}>
-          <Kicker color={C.roseDeep}>Pakej Rose</Kicker>
-        </Slam>
-        <Slam at={head + 3}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 84, lineHeight: 1.05, color: C.espresso, marginTop: 10 }}>PILIH SAIZ ANDA</div>
-        </Slam>
-      </Center>
+      <Ticker y={1560} text="TEMPAH SEKARANG · HIRA CATERING" color={C.ivory} bg={C.roseDeep} angle={-5} opacity={interpolate(f, [cta.head, cta.head + 6], [0, 1], clamp)} />
+      {f < cta.head ? (
+        <Center top={300}>
+          <div style={{ opacity: out }}>
+            <Slam at={head} from={2}>
+              <Kicker color={C.roseDeep}>Pakej Rose · 3 saiz</Kicker>
+            </Slam>
+            <Slam at={head + 3}>
+              <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 84, lineHeight: 1.05, color: C.espresso, marginTop: 10 }}>PILIH SAIZ ANDA</div>
+            </Slam>
+          </div>
+        </Center>
+      ) : (
+        <Center top={286}>
+          <Slam at={cta.head} from={2.4}>
+            <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 96, lineHeight: 1, color: C.espresso }}>TEMPAH</div>
+          </Slam>
+          <Slam at={cta.sekarang} from={2.4}>
+            <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 96, lineHeight: 1, ...GOLD_TEXT, filter: "drop-shadow(0 4px 10px rgba(120,80,30,0.25))" }}>SEKARANG!</div>
+          </Slam>
+        </Center>
+      )}
       {PAX_ORDER.map((pax, i) => (
-        <PriceCard key={pax} pax={pax} at={cards[i]} side={i % 2 ? 1 : -1} top={520 + i * 310} />
+        <PriceCard key={pax} pax={pax} at={cards[i]} side={i % 2 ? 1 : -1} top={500 + i * 268} />
       ))}
-    </AbsoluteFill>
-  );
-};
-
-/* ------------------------------------------------------------------ 6 · CTA */
-export const CtaScene: React.FC = () => {
-  const f = useCurrentFrame();
-  const { head, phones, brand } = TL.cta;
-  const beat = Math.exp(-((f - head) % BEAT) / 4);
-  const zoom = interpolate(f, [head, head + 75], [1.08, 1], clamp);
-  return (
-    <AbsoluteFill style={{ background: ESPRESSO_BG }}>
-      <LightLeak seed={8} />
-      <div style={{ position: "absolute", left: 540 - 300, top: 300, width: 600, height: 600, borderRadius: 300, background: "radial-gradient(circle, rgba(247,241,230,0.95) 0%, rgba(247,241,230,0.75) 55%, rgba(247,241,230,0) 72%)" }} />
-      <Svg style={{ transform: `scale(${zoom})`, transformOrigin: "50% 30%" }}>
-        <Pelamin cx={540} top={350} w={420} base={790} />
-        <Couple x={532} y={800} s={0.55} veilSway={Math.sin(f / 20) * 6} />
-      </Svg>
-      <Center top={900}>
-        <Slam at={head}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 118, lineHeight: 0.95, color: C.ivory }}>TEMPAH</div>
-        </Slam>
-        <Slam at={head + 5}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: fit("SEKARANG", 760, 118), lineHeight: 1, ...GOLD_TEXT }}>SEKARANG</div>
-        </Slam>
-      </Center>
-      <Center top={1170}>
-        <Pop at={phones}>
+      <Center top={1300}>
+        <Pop at={cta.phones}>
           <div
             style={{
               transform: `scale(${1 + 0.04 * beat})`,
-              background: "linear-gradient(180deg, #F4E2B8 0%, #D9B877 50%, #B8955A 100%)",
+              background: "linear-gradient(180deg, #4A3A32 0%, #2B211D 100%)",
+              border: `2px solid ${C.gold}`,
               borderRadius: 999,
-              padding: "20px 44px",
+              padding: "16px 40px",
               fontFamily: HEAVY,
               fontWeight: 700,
-              fontSize: 44,
-              color: C.espresso,
+              fontSize: 42,
+              color: "#F4E2B8",
               letterSpacing: "0.02em",
-              boxShadow: `0 0 ${30 + 30 * beat}px rgba(217,184,119,0.55)`,
+              boxShadow: `0 0 ${24 + 26 * beat}px rgba(217,184,119,0.6)`,
             }}
           >
             {FIXED.phones[0]} <span style={{ opacity: 0.5, margin: "0 12px" }}>|</span> {FIXED.phones[1]}
           </div>
         </Pop>
-        <Pop at={brand}>
-          <div style={{ marginTop: 30 }}>
-            <Kicker>WhatsApp · Hira Catering</Kicker>
+        <Pop at={cta.brand}>
+          <div style={{ marginTop: 16 }}>
+            <Kicker color={C.goldDeep}>WhatsApp · Hira Catering</Kicker>
           </div>
         </Pop>
       </Center>
-      <Confetti at={brand} x={540} y={1180} count={50} seed="cta" />
+      <Confetti at={cta.head} x={540} y={420} count={60} seed="cta" />
     </AbsoluteFill>
   );
 };

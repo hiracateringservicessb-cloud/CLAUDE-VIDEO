@@ -166,15 +166,18 @@ Dua versi gabungan (300 · 500 · 1000 pax):
 cd remotion && npm run render:rose-semua
 ```
 
-## Pakej Rose — versi GEMPAK (20 s, semua pakej)
+## Pakej Rose — versi GEMPAK (±24 s, semua pakej, bersuara)
 
 Storyboard: [`docs/rose-gempak-storyboard.md`](docs/rose-gempak-storyboard.md). Komposisi `RoseGempak`
 (`remotion/src/rose/RoseGempak.tsx`): rentak 120 BPM, potongan whip ikut beat, tulisan hentak, harga
 "kira naik", konfeti, gegaran kamera, sound effect. Masa semua babak & bunyi: `remotion/src/rose/gempak/timeline.json`.
 
 ```bash
+python3 scripts/gempak-timeline.py       # masa perkataan suara -> gempak/timeline.json
 python3 scripts/compose-rose-gempak.py   # muzik + SFX -> remotion/public/rose/audio/rose-gempak.wav (tukar ke MP3 -14 LUFS)
 cd remotion && npm run render:rose-gempak
 ```
+
+Suara: `remotion/public/rose/voice/rose-gempak-voice.mp3` (ElevenLabs, Aisyah – Social Media Influencer, 1.15×).
 
 Hasil: `remotion/out/rose-gempak-semua-pakej.mp4`.
