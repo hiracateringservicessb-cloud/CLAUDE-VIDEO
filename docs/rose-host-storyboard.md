@@ -1,10 +1,10 @@
 # Storyboard v2 — Pakej Rose bersama Pengacara (30 s)
 
-**Status: DRAF untuk kelulusan. Suara belum dijana, video belum dibina.**
+**Status: SIAP.** Suara: ElevenLabs "Aisyah – Calm Luxury Advertiser" (eleven_v4), take asal ±41–43 s dipercepat 1.15× (nada kekal) → suara ±36–37 s, video ±38–39 s (pilihan pengguna, bukan 30 s).
 
 | Spesifikasi | Nilai |
 |---|---|
-| Format | 1080 × 1920, 30 fps, **30 s = 900 frame** |
+| Format | 1080 × 1920, 30 fps, **±38–39 s** (panjang ikut suara; minimum 30 s) |
 | Variasi | `paxVariant` 300 · 500 · 1000 (komponen baharu `RoseHost`, data sama `data.ts`) |
 | Pengacara | Watak vektor perempuan, gaya editorial sama dengan video sekarang |
 | Suara | Suara AI perempuan bahasa Melayu (ElevenLabs, model multibahasa), nada mesra & tenang |

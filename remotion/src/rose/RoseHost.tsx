@@ -32,7 +32,7 @@ const useVoiceMouth = (src: string) => {
     if (f < 0) return 0;
     const v = visualizeAudio({ fps, frame: f, audioData: data, numberOfSamples: 32, optimizeFor: "speed" });
     const speech = v.slice(1, 10).reduce((a, b) => a + b, 0) / 9;
-    return Math.min(1, Math.max(0, (speech - 0.012) * 9));
+    return Math.min(1, Math.max(0, (speech - 0.012) * 13));
   };
   return 0.65 * level(frame) + 0.35 * level(frame - 1);
 };

@@ -131,3 +131,20 @@ digubah secara prosedural oleh `scripts/compose-rose-music.py` (bebas lesen), tu
 babak, ~-14 LUFS. Untuk guna lagu lain, ganti fail itu (15 s) dan render semula; `withMusic: false` untuk versi senyap.
 
 > Harga 500 pax (Rumah RM16,500 · Khemah RM15,500 · Dewan RM14,500) disahkan dengan senarai rasmi Pakej Rose.
+
+## Pakej Rose — versi pengacara (±38 s, 3 variasi)
+
+Storyboard & skrip: [`docs/rose-host-storyboard.md`](docs/rose-host-storyboard.md). Komposisi `RoseHost-{300,500,1000}pax`
+(`remotion/src/rose/RoseHost.tsx`): pengacara vektor bertudung dengan lip-sync dari audio, kelip mata, gerak tangan
+ikut skrip, sari kata karaoke, dan kad babak yang ditukar tepat pada masa suara.
+
+- Skrip (satu sumber untuk suara & sari kata): `remotion/src/rose/hostScript.json`
+- Suara: `remotion/public/rose/voice/rose-host-<pax>.mp3` (ElevenLabs, dipercepat 1.15×, ~-14.5 LUFS)
+- Masa: `python3 scripts/align-voice.py` → `remotion/src/rose/voice/rose-host-<pax>.json` (jajaran skrip↔jeda audio, tanpa transkripsi)
+- Muzik: `python3 scripts/compose-rose-music.py host <pax>` (kord tukar ikut babak)
+
+```bash
+cd remotion && npm run render:rose-host
+```
+
+Hasil: `remotion/out/rose-host-300pax.mp4`, `rose-host-500pax.mp4`, `rose-host-1000pax.mp4`.

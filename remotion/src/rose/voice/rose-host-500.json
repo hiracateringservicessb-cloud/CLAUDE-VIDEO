@@ -1,28 +1,28 @@
 {
  "pax": "500",
- "audio": null,
- "estimated": true,
- "duration": 34.816,
- "speechEnd": 33.896,
+ "audio": "rose/voice/rose-host-500.mp3",
+ "estimated": false,
+ "duration": 36.662,
+ "speechEnd": 36.55,
  "sections": {
-  "hook": 0.5,
-  "menu": 8.184,
-  "pakej": 16.019,
-  "percuma": 23.031,
-  "harga": 26.67
+  "hook": 0.01,
+  "menu": 8.39,
+  "pakej": 16.82,
+  "percuma": 24.67,
+  "harga": 29.51
  },
  "phrases": [
   {
    "section": "hook",
    "say": "Assalamualaikum!",
    "show": "Assalamualaikum!",
-   "start": 0.5,
-   "end": 1.409,
+   "start": 0.01,
+   "end": 1.18,
    "words": [
     {
      "w": "Assalamualaikum!",
-     "start": 0.5,
-     "end": 1.409
+     "start": 0.01,
+     "end": 1.18
     }
    ]
   },
@@ -30,33 +30,33 @@
    "section": "hook",
    "say": "Nak kenduri lima ratus pax",
    "show": "Nak kenduri 500 pax",
-   "start": 1.729,
-   "end": 3.093,
+   "start": 1.46,
+   "end": 3.14,
    "words": [
     {
      "w": "Nak",
-     "start": 1.729,
-     "end": 1.881
+     "start": 1.46,
+     "end": 1.647
     },
     {
      "w": "kenduri",
-     "start": 1.881,
-     "end": 2.335
+     "start": 1.647,
+     "end": 2.207
     },
     {
      "w": "lima",
-     "start": 2.335,
-     "end": 2.638
+     "start": 2.207,
+     "end": 2.58
     },
     {
      "w": "ratus",
-     "start": 2.638,
-     "end": 2.941
+     "start": 2.58,
+     "end": 2.953
     },
     {
      "w": "pax",
-     "start": 2.941,
-     "end": 3.093
+     "start": 2.953,
+     "end": 3.14
     }
    ]
   },
@@ -64,23 +64,23 @@
    "section": "hook",
    "say": "yang meriah, elegan",
    "show": "yang meriah, elegan",
-   "start": 3.213,
-   "end": 4.122,
+   "start": 3.14,
+   "end": 4.57,
    "words": [
     {
      "w": "yang",
-     "start": 3.213,
-     "end": 3.364
+     "start": 3.14,
+     "end": 3.378
     },
     {
      "w": "meriah,",
-     "start": 3.364,
-     "end": 3.667
+     "start": 3.378,
+     "end": 3.855
     },
     {
      "w": "elegan",
-     "start": 3.667,
-     "end": 4.122
+     "start": 3.855,
+     "end": 4.57
     }
    ]
   },
@@ -88,23 +88,23 @@
    "section": "hook",
    "say": "dan tanpa serabut?",
    "show": "dan tanpa serabut?",
-   "start": 4.242,
-   "end": 5.151,
+   "start": 4.66,
+   "end": 5.38,
    "words": [
     {
      "w": "dan",
-     "start": 4.242,
-     "end": 4.393
+     "start": 4.66,
+     "end": 4.78
     },
     {
      "w": "tanpa",
-     "start": 4.393,
-     "end": 4.696
+     "start": 4.78,
+     "end": 5.02
     },
     {
      "w": "serabut?",
-     "start": 4.696,
-     "end": 5.151
+     "start": 5.02,
+     "end": 5.38
     }
    ]
   },
@@ -112,28 +112,28 @@
    "section": "hook",
    "say": "Jom kenali Pakej Rose",
    "show": "Jom kenali Pakej Rose",
-   "start": 5.471,
-   "end": 6.683,
+   "start": 5.73,
+   "end": 7.026,
    "words": [
     {
      "w": "Jom",
-     "start": 5.471,
-     "end": 5.622
+     "start": 5.73,
+     "end": 5.892
     },
     {
      "w": "kenali",
-     "start": 5.622,
-     "end": 6.077
+     "start": 5.892,
+     "end": 6.378
     },
     {
      "w": "Pakej",
-     "start": 6.077,
-     "end": 6.38
+     "start": 6.378,
+     "end": 6.702
     },
     {
      "w": "Rose",
-     "start": 6.38,
-     "end": 6.683
+     "start": 6.702,
+     "end": 7.026
     }
    ]
   },
@@ -141,23 +141,23 @@
    "section": "hook",
    "say": "dari Hira Catering.",
    "show": "dari Hira Catering.",
-   "start": 6.803,
-   "end": 7.864,
+   "start": 7.026,
+   "end": 8.16,
    "words": [
     {
      "w": "dari",
-     "start": 6.803,
-     "end": 7.106
+     "start": 7.026,
+     "end": 7.35
     },
     {
      "w": "Hira",
-     "start": 7.106,
-     "end": 7.409
+     "start": 7.35,
+     "end": 7.674
     },
     {
      "w": "Catering.",
-     "start": 7.409,
-     "end": 7.864
+     "start": 7.674,
+     "end": 8.16
     }
    ]
   },
@@ -165,23 +165,23 @@
    "section": "menu",
    "say": "Menu kenduri lengkap:",
    "show": "Menu kenduri lengkap:",
-   "start": 8.184,
-   "end": 9.244,
+   "start": 8.39,
+   "end": 9.46,
    "words": [
     {
      "w": "Menu",
-     "start": 8.184,
-     "end": 8.487
+     "start": 8.39,
+     "end": 8.696
     },
     {
      "w": "kenduri",
-     "start": 8.487,
-     "end": 8.941
+     "start": 8.696,
+     "end": 9.154
     },
     {
      "w": "lengkap:",
-     "start": 8.941,
-     "end": 9.244
+     "start": 9.154,
+     "end": 9.46
     }
    ]
   },
@@ -189,33 +189,33 @@
    "section": "menu",
    "say": "nasi putih, ayam goreng berempah,",
    "show": "nasi putih, ayam goreng berempah,",
-   "start": 9.564,
-   "end": 11.231,
+   "start": 9.71,
+   "end": 11.62,
    "words": [
     {
      "w": "nasi",
-     "start": 9.564,
-     "end": 9.867
+     "start": 9.71,
+     "end": 10.057
     },
     {
      "w": "putih,",
-     "start": 9.867,
-     "end": 10.17
+     "start": 10.057,
+     "end": 10.405
     },
     {
      "w": "ayam",
-     "start": 10.17,
-     "end": 10.473
+     "start": 10.405,
+     "end": 10.752
     },
     {
      "w": "goreng",
-     "start": 10.473,
-     "end": 10.776
+     "start": 10.752,
+     "end": 11.099
     },
     {
      "w": "berempah,",
-     "start": 10.776,
-     "end": 11.231
+     "start": 11.099,
+     "end": 11.62
     }
    ]
   },
@@ -223,23 +223,23 @@
    "section": "menu",
    "say": "daging gulai kawah",
    "show": "daging gulai kawah",
-   "start": 11.351,
-   "end": 12.26,
+   "start": 11.78,
+   "end": 12.887,
    "words": [
     {
      "w": "daging",
-     "start": 11.351,
-     "end": 11.654
+     "start": 11.78,
+     "end": 12.149
     },
     {
      "w": "gulai",
-     "start": 11.654,
-     "end": 11.957
+     "start": 12.149,
+     "end": 12.518
     },
     {
      "w": "kawah",
-     "start": 11.957,
-     "end": 12.26
+     "start": 12.518,
+     "end": 12.887
     }
    ]
   },
@@ -247,23 +247,23 @@
    "section": "menu",
    "say": "dan banyak lagi.",
    "show": "dan banyak lagi.",
-   "start": 12.38,
-   "end": 13.138,
+   "start": 12.887,
+   "end": 13.81,
    "words": [
     {
      "w": "dan",
-     "start": 12.38,
-     "end": 12.532
+     "start": 12.887,
+     "end": 13.072
     },
     {
      "w": "banyak",
-     "start": 12.532,
-     "end": 12.835
+     "start": 13.072,
+     "end": 13.441
     },
     {
      "w": "lagi.",
-     "start": 12.835,
-     "end": 13.138
+     "start": 13.441,
+     "end": 13.81
     }
    ]
   },
@@ -271,23 +271,23 @@
    "section": "menu",
    "say": "Siap dengan tambahan",
    "show": "Siap dengan tambahan",
-   "start": 13.458,
-   "end": 14.367,
+   "start": 14.05,
+   "end": 15.096,
    "words": [
     {
      "w": "Siap",
-     "start": 13.458,
-     "end": 13.609
+     "start": 14.05,
+     "end": 14.224
     },
     {
      "w": "dengan",
-     "start": 13.609,
-     "end": 13.912
+     "start": 14.224,
+     "end": 14.573
     },
     {
      "w": "tambahan",
-     "start": 13.912,
-     "end": 14.367
+     "start": 14.573,
+     "end": 15.096
     }
    ]
   },
@@ -295,33 +295,33 @@
    "section": "menu",
    "say": "sambal jawa dan bihun sup.",
    "show": "sambal jawa dan bihun sup.",
-   "start": 14.487,
-   "end": 15.699,
+   "start": 15.096,
+   "end": 16.49,
    "words": [
     {
      "w": "sambal",
-     "start": 14.487,
-     "end": 14.79
+     "start": 15.096,
+     "end": 15.444
     },
     {
      "w": "jawa",
-     "start": 14.79,
-     "end": 15.093
+     "start": 15.444,
+     "end": 15.793
     },
     {
      "w": "dan",
-     "start": 15.093,
-     "end": 15.244
+     "start": 15.793,
+     "end": 15.967
     },
     {
      "w": "bihun",
-     "start": 15.244,
-     "end": 15.547
+     "start": 15.967,
+     "end": 16.316
     },
     {
      "w": "sup.",
-     "start": 15.547,
-     "end": 15.699
+     "start": 16.316,
+     "end": 16.49
     }
    ]
   },
@@ -329,23 +329,23 @@
    "section": "pakej",
    "say": "Pelamin, baju pengantin,",
    "show": "Pelamin, baju pengantin,",
-   "start": 16.019,
-   "end": 17.231,
+   "start": 16.82,
+   "end": 18.34,
    "words": [
     {
      "w": "Pelamin,",
-     "start": 16.019,
-     "end": 16.473
+     "start": 16.82,
+     "end": 17.39
     },
     {
      "w": "baju",
-     "start": 16.473,
-     "end": 16.776
+     "start": 17.39,
+     "end": 17.77
     },
     {
      "w": "pengantin,",
-     "start": 16.776,
-     "end": 17.231
+     "start": 17.77,
+     "end": 18.34
     }
    ]
   },
@@ -353,18 +353,18 @@
    "section": "pakej",
    "say": "andaman, fotografi,",
    "show": "andaman, fotografi,",
-   "start": 17.351,
-   "end": 18.412,
+   "start": 18.51,
+   "end": 19.92,
    "words": [
     {
      "w": "andaman,",
-     "start": 17.351,
-     "end": 17.805
+     "start": 18.51,
+     "end": 19.114
     },
     {
      "w": "fotografi,",
-     "start": 17.805,
-     "end": 18.412
+     "start": 19.114,
+     "end": 19.92
     }
    ]
   },
@@ -372,28 +372,28 @@
    "section": "pakej",
    "say": "PA sistem dan DJ,",
    "show": "PA sistem dan DJ,",
-   "start": 18.532,
-   "end": 20.198,
+   "start": 20.07,
+   "end": 21.4,
    "words": [
     {
      "w": "PA",
-     "start": 18.532,
-     "end": 19.138
+     "start": 20.07,
+     "end": 20.554
     },
     {
      "w": "sistem",
-     "start": 19.138,
-     "end": 19.441
+     "start": 20.554,
+     "end": 20.795
     },
     {
      "w": "dan",
-     "start": 19.441,
-     "end": 19.592
+     "start": 20.795,
+     "end": 20.916
     },
     {
      "w": "DJ,",
-     "start": 19.592,
-     "end": 20.198
+     "start": 20.916,
+     "end": 21.4
     }
    ]
   },
@@ -401,28 +401,28 @@
    "section": "pakej",
    "say": "serta khemah atau dewan,",
    "show": "serta khemah atau dewan,",
-   "start": 20.318,
-   "end": 21.53,
+   "start": 21.6,
+   "end": 23.104,
    "words": [
     {
      "w": "serta",
-     "start": 20.318,
-     "end": 20.621
+     "start": 21.6,
+     "end": 21.976
     },
     {
      "w": "khemah",
-     "start": 20.621,
-     "end": 20.924
+     "start": 21.976,
+     "end": 22.352
     },
     {
      "w": "atau",
-     "start": 20.924,
-     "end": 21.227
+     "start": 22.352,
+     "end": 22.728
     },
     {
      "w": "dewan,",
-     "start": 21.227,
-     "end": 21.53
+     "start": 22.728,
+     "end": 23.104
     }
    ]
   },
@@ -430,23 +430,23 @@
    "section": "pakej",
    "say": "semuanya dah termasuk.",
    "show": "semuanya dah termasuk.",
-   "start": 21.65,
-   "end": 22.711,
+   "start": 23.104,
+   "end": 24.42,
    "words": [
     {
      "w": "semuanya",
-     "start": 21.65,
-     "end": 22.105
+     "start": 23.104,
+     "end": 23.668
     },
     {
      "w": "dah",
-     "start": 22.105,
-     "end": 22.256
+     "start": 23.668,
+     "end": 23.856
     },
     {
      "w": "termasuk.",
-     "start": 22.256,
-     "end": 22.711
+     "start": 23.856,
+     "end": 24.42
     }
    ]
   },
@@ -454,18 +454,18 @@
    "section": "percuma",
    "say": "Percuma lagi:",
    "show": "Percuma lagi:",
-   "start": 23.031,
-   "end": 23.788,
+   "start": 24.67,
+   "end": 25.66,
    "words": [
     {
      "w": "Percuma",
-     "start": 23.031,
-     "end": 23.485
+     "start": 24.67,
+     "end": 25.264
     },
     {
      "w": "lagi:",
-     "start": 23.485,
-     "end": 23.788
+     "start": 25.264,
+     "end": 25.66
     }
    ]
   },
@@ -473,28 +473,28 @@
    "section": "percuma",
    "say": "food test, air detox,",
    "show": "food test, air detox,",
-   "start": 24.108,
-   "end": 24.866,
+   "start": 25.9,
+   "end": 27.42,
    "words": [
     {
      "w": "food",
-     "start": 24.108,
-     "end": 24.26
+     "start": 25.9,
+     "end": 26.204
     },
     {
      "w": "test,",
-     "start": 24.26,
-     "end": 24.412
+     "start": 26.204,
+     "end": 26.508
     },
     {
      "w": "air",
-     "start": 24.412,
-     "end": 24.563
+     "start": 26.508,
+     "end": 26.812
     },
     {
      "w": "detox,",
-     "start": 24.563,
-     "end": 24.866
+     "start": 26.812,
+     "end": 27.42
     }
    ]
   },
@@ -502,33 +502,33 @@
    "section": "percuma",
    "say": "dua set dome dan pramusaji.",
    "show": "2 set dome dan pramusaji.",
-   "start": 24.986,
-   "end": 26.35,
+   "start": 27.53,
+   "end": 29.25,
    "words": [
     {
      "w": "dua",
-     "start": 24.986,
-     "end": 25.138
+     "start": 27.53,
+     "end": 27.721
     },
     {
      "w": "set",
-     "start": 25.138,
-     "end": 25.289
+     "start": 27.721,
+     "end": 27.912
     },
     {
      "w": "dome",
-     "start": 25.289,
-     "end": 25.592
+     "start": 27.912,
+     "end": 28.294
     },
     {
      "w": "dan",
-     "start": 25.592,
-     "end": 25.744
+     "start": 28.294,
+     "end": 28.486
     },
     {
      "w": "pramusaji.",
-     "start": 25.744,
-     "end": 26.35
+     "start": 28.486,
+     "end": 29.25
     }
    ]
   },
@@ -536,38 +536,38 @@
    "section": "harga",
    "say": "Rumah enam belas ribu lima ratus,",
    "show": "Rumah RM16,500,",
-   "start": 26.67,
-   "end": 28.488,
+   "start": 29.51,
+   "end": 31.23,
    "words": [
     {
      "w": "Rumah",
-     "start": 26.67,
-     "end": 26.973
+     "start": 29.51,
+     "end": 29.797
     },
     {
      "w": "enam",
-     "start": 26.973,
-     "end": 27.276
+     "start": 29.797,
+     "end": 30.083
     },
     {
      "w": "belas",
-     "start": 27.276,
-     "end": 27.579
+     "start": 30.083,
+     "end": 30.37
     },
     {
      "w": "ribu",
-     "start": 27.579,
-     "end": 27.882
+     "start": 30.37,
+     "end": 30.657
     },
     {
      "w": "lima",
-     "start": 27.882,
-     "end": 28.185
+     "start": 30.657,
+     "end": 30.943
     },
     {
      "w": "ratus,",
-     "start": 28.185,
-     "end": 28.488
+     "start": 30.943,
+     "end": 31.23
     }
    ]
   },
@@ -575,38 +575,38 @@
    "section": "harga",
    "say": "khemah lima belas ribu lima ratus,",
    "show": "Khemah RM15,500,",
-   "start": 28.608,
-   "end": 30.426,
+   "start": 31.44,
+   "end": 33.14,
    "words": [
     {
      "w": "khemah",
-     "start": 28.608,
-     "end": 28.911
+     "start": 31.44,
+     "end": 31.723
     },
     {
      "w": "lima",
-     "start": 28.911,
-     "end": 29.214
+     "start": 31.723,
+     "end": 32.007
     },
     {
      "w": "belas",
-     "start": 29.214,
-     "end": 29.517
+     "start": 32.007,
+     "end": 32.29
     },
     {
      "w": "ribu",
-     "start": 29.517,
-     "end": 29.82
+     "start": 32.29,
+     "end": 32.573
     },
     {
      "w": "lima",
-     "start": 29.82,
-     "end": 30.123
+     "start": 32.573,
+     "end": 32.857
     },
     {
      "w": "ratus,",
-     "start": 30.123,
-     "end": 30.426
+     "start": 32.857,
+     "end": 33.14
     }
    ]
   },
@@ -614,38 +614,38 @@
    "section": "harga",
    "say": "dewan empat belas ribu lima ratus.",
    "show": "Dewan RM14,500.",
-   "start": 30.546,
-   "end": 32.364,
+   "start": 33.31,
+   "end": 35.08,
    "words": [
     {
      "w": "dewan",
-     "start": 30.546,
-     "end": 30.849
+     "start": 33.31,
+     "end": 33.605
     },
     {
      "w": "empat",
-     "start": 30.849,
-     "end": 31.152
+     "start": 33.605,
+     "end": 33.9
     },
     {
      "w": "belas",
-     "start": 31.152,
-     "end": 31.455
+     "start": 33.9,
+     "end": 34.195
     },
     {
      "w": "ribu",
-     "start": 31.455,
-     "end": 31.758
+     "start": 34.195,
+     "end": 34.49
     },
     {
      "w": "lima",
-     "start": 31.758,
-     "end": 32.061
+     "start": 34.49,
+     "end": 34.785
     },
     {
      "w": "ratus.",
-     "start": 32.061,
-     "end": 32.364
+     "start": 34.785,
+     "end": 35.08
     }
    ]
   },
@@ -653,28 +653,28 @@
    "section": "harga",
    "say": "Tempah slot anda sekarang!",
    "show": "Tempah slot anda sekarang!",
-   "start": 32.684,
-   "end": 33.896,
+   "start": 35.33,
+   "end": 36.55,
    "words": [
     {
      "w": "Tempah",
-     "start": 32.684,
-     "end": 32.987
+     "start": 35.33,
+     "end": 35.635
     },
     {
      "w": "slot",
-     "start": 32.987,
-     "end": 33.139
+     "start": 35.635,
+     "end": 35.788
     },
     {
      "w": "anda",
-     "start": 33.139,
-     "end": 33.442
+     "start": 35.788,
+     "end": 36.092
     },
     {
      "w": "sekarang!",
-     "start": 33.442,
-     "end": 33.896
+     "start": 36.092,
+     "end": 36.55
     }
    ]
   }

@@ -13,7 +13,8 @@ export const Captions: React.FC<{ t: HostTiming; sec: number; appear: number }> 
   for (let i = 0; i < ps.length; i++) if (ps[i].start - 0.05 <= sec) idx = i;
   const p = idx >= 0 ? ps[idx] : null;
   const next = idx + 1 < ps.length ? ps[idx + 1].start : Infinity;
-  const visible = p && sec < Math.min(next, p.end + 1.2) ? 1 : 0;
+  const isLast = idx === ps.length - 1;
+  const visible = p && (isLast || sec < Math.min(next, p.end + 1.2)) ? 1 : 0;
   const pin = p ? interpolate(sec, [p.start - 0.05, p.start + 0.15], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE_OUT }) : 0;
   const karaoke = p && p.show === p.say;
   return (
