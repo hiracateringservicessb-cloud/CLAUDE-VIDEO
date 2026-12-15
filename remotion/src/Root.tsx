@@ -1,4 +1,6 @@
-import { Composition } from "remotion";
+import { Composition, Folder } from "remotion";
+import { RosePremium, RosePremiumProps } from "./rose/RosePremium";
+import { DURATION as ROSE_DURATION, FPS as ROSE_FPS } from "./rose/theme";
 import { HexTunnel } from "./HexTunnel";
 import { HiraLogoReveal } from "./HiraLogoReveal";
 import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
@@ -43,6 +45,30 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1080}
       />
+      {/* Pakej Rose premium ad — one component, three data variants */}
+      <Folder name="Pakej-Rose">
+        <Composition
+          id="RosePremium"
+          component={RosePremium}
+          durationInFrames={ROSE_DURATION}
+          fps={ROSE_FPS}
+          width={1080}
+          height={1920}
+          defaultProps={{ paxVariant: "300", showSafeZone: false } as RosePremiumProps}
+        />
+        {(["300", "500", "1000"] as const).map((p) => (
+          <Composition
+            key={p}
+            id={`RosePremium-${p}pax`}
+            component={RosePremium}
+            durationInFrames={ROSE_DURATION}
+            fps={ROSE_FPS}
+            width={1080}
+            height={1920}
+            defaultProps={{ paxVariant: p, showSafeZone: false } as RosePremiumProps}
+          />
+        ))}
+      </Folder>
     </>
   );
 };

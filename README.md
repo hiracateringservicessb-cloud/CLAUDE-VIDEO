@@ -110,3 +110,20 @@ mkdir -p ref && ffmpeg -i ref.gif -vsync 0 ref/f%02d.png
 ```bash
 node analysis/scripts/capture-threejs.mjs mine 540 && python3 analysis/scripts/compare.py ref mine
 ```
+
+## Pakej Rose Premium (iklan 9:16, 15 s, 3 variasi)
+
+Storyboard: [`docs/rose-premium-storyboard.md`](docs/rose-premium-storyboard.md). Satu komponen
+`RosePremium` (`remotion/src/rose/`) dengan prop `paxVariant` (`300` · `500` · `1000`);
+data teks & harga dalam `remotion/src/rose/data.ts`. Ilustrasi vektor editorial (SVG dalam kod),
+fon Cormorant Garamond + Jost (OFL) dibundel dalam `remotion/public/rose/fonts/`.
+
+```bash
+cd remotion && npm run render:rose
+```
+
+Hasil: `remotion/out/rose-premium-300pax.mp4`, `rose-premium-500pax.mp4`, `rose-premium-1000pax.mp4`
+(1080×1920, 30 fps, 450 frame). Satu variasi sahaja: `npm run render:rose500`.
+Panduan safe zone TikTok/Reels dalam Studio: prop `showSafeZone: true`.
+
+> ⚠️ Harga 500 pax ditanda `priceNeedsReview` — sila semak dengan rujukan asal.

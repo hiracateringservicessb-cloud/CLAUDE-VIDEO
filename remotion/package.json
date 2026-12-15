@@ -8,7 +8,11 @@
     "render:loop": "remotion render HexTunnelLoop out/hex-tunnel-loop.mp4 --gl=swangle",
     "render:hira": "remotion render HiraLogoReveal out/hira-logo-reveal.mp4 --gl=swangle --crf=16",
     "render:hira916": "remotion render HiraLogoReveal916 out/hira-logo-reveal-9x16.mp4 --gl=swangle --crf=16",
-    "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle"
+    "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle",
+    "render:rose": "bash ../scripts/render-rose.sh",
+    "render:rose300": "bash ../scripts/render-rose.sh 300",
+    "render:rose500": "bash ../scripts/render-rose.sh 500",
+    "render:rose1000": "bash ../scripts/render-rose.sh 1000"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

@@ -1,6 +1,6 @@
 # Storyboard — Pakej Rose Premium (Hira Catering Services Sdn Bhd)
 
-**Status: DRAF untuk kelulusan. Video belum dibina.**
+**Status: DILULUSKAN — dibina dengan ilustrasi vektor (video senyap; muzik ditambah dalam app).**
 
 | Spesifikasi | Nilai |
 |---|---|
