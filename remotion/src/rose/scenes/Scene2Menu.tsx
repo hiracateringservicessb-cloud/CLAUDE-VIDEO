@@ -15,7 +15,7 @@ export const Scene2Menu: React.FC<{ len: number; start: number }> = ({ len, star
   const cardP = easeAt(f, G(98), 20);
   return (
     <AbsoluteFill>
-      <Layer scale={zoom} x={pan * 0.4}>
+      <Layer scale={zoom} x={pan * 0.4} y={-120}>
         <rect width={1080} height={1920} fill={C.ivory} />
         {/* back wall arched panels */}
         {[90, 400, 710].map((x) => (
@@ -29,14 +29,14 @@ export const Scene2Menu: React.FC<{ len: number; start: number }> = ({ len, star
           <path key={k} d={`M -40 ${300 + k * 60} Q 540 ${470 + k * 70} 1120 ${300 + k * 60}`} stroke={C.goldLight} strokeWidth={1.4} fill="none" />
         ))}
       </Layer>
-      <Layer scale={zoom} x={pan * 0.4} svg={false}>
+      <Layer scale={zoom} x={pan * 0.4} y={-120} svg={false}>
         <Bokeh seed="s2" count={22} area={[0, 260, 1080, 280]} maxR={26} drift={10} />
       </Layer>
-      <Layer scale={zoom} x={pan * 0.4} svg={false} filter="blur(3px)">
+      <Layer scale={zoom} x={pan * 0.4} y={-120} svg={false} filter="blur(3px)">
         <Bokeh seed="s2b" count={8} area={[0, 420, 1080, 400]} maxR={80} drift={16} opacity={0.6} />
       </Layer>
       {/* buffet line */}
-      <Layer scale={zoom} x={pan}>
+      <Layer scale={zoom} x={pan} y={-120}>
         <Server x={290} y={870} s={1.05} />
         <Server x={800} y={870} s={1.05} />
         <Table y={930} x0={-200} x1={1280} depth={70} skirt={420} />
@@ -49,10 +49,10 @@ export const Scene2Menu: React.FC<{ len: number; start: number }> = ({ len, star
         <Candle x={845} y={912} h={130} t={f + 17} s={0.9} />
         <Cluster x={560} y={930} s={0.7} seed={6} />
       </Layer>
-      <IvoryWash from={1000} strength={0.75} />
+      <IvoryWash from={840} strength={0.75} />
 
-      <Card top={1060} height={390} p={cardP}>
-        <div style={{ height: 52 }} />
+      <Card top={878} height={584} p={cardP}>
+        <div style={{ height: 46 }} />
         <Reveal delay={G(100)}>
           <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
             <div style={{ width: 54, height: 1.5, background: C.gold }} />
@@ -60,19 +60,32 @@ export const Scene2Menu: React.FC<{ len: number; start: number }> = ({ len, star
             <div style={{ width: 54, height: 1.5, background: C.gold }} />
           </div>
         </Reveal>
-        <Reveal delay={G(110)} style={{ marginTop: 22, textAlign: "center" }}>
-          <div style={{ fontFamily: SERIF, fontSize: 90, lineHeight: 0.98, color: C.espresso }}>{FIXED.menuDish[0]}</div>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 76, lineHeight: 1.05, color: C.roseDeep }}>{FIXED.menuDish[1]}</div>
+        {/* menu majlis — 2 columns, last item spans */}
+        <div style={{ display: "grid", gridTemplateColumns: "350px 350px", columnGap: 20, rowGap: 4, marginTop: 22, textAlign: "center" }}>
+          {FIXED.menuMain.map((item, i) => (
+            <Reveal key={item} delay={G(108) + i * 4} rise={14} dur={16} style={i === FIXED.menuMain.length - 1 ? { gridColumn: "1 / span 2" } : undefined}>
+              <div style={{ fontFamily: SERIF, fontSize: 35, lineHeight: 1.32, color: C.espresso, whiteSpace: "nowrap" }}>{item}</div>
+            </Reveal>
+          ))}
+        </div>
+        <div style={{ marginTop: 18, width: "100%" }}>
+          <Ornament delay={G(140)} width={420} />
+        </div>
+        <Reveal delay={G(146)} style={{ marginTop: 16 }}>
+          <div style={labelStyle(22, C.roseDeep)}>{FIXED.menuExtraLabel}</div>
         </Reveal>
-        <Reveal delay={G(126)} style={{ marginTop: 18 }}>
-          <div style={{ fontFamily: SANS, fontSize: 26, letterSpacing: "0.28em", color: C.goldDeep, border: `1.5px solid ${C.gold}`, borderRadius: 999, padding: "8px 26px 8px 33px" }}>
-            {FIXED.menuPax.toUpperCase()}
-          </div>
-        </Reveal>
+        <div style={{ display: "flex", gap: 18, marginTop: 14, alignItems: "baseline" }}>
+          {FIXED.menuExtras.map(([dish, pax], i) => (
+            <Reveal key={dish} delay={G(152) + i * 8} rise={16}>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
+                {i > 0 ? <div style={{ width: 6, height: 6, borderRadius: 3, background: C.gold, marginRight: 16, transform: "translateY(-10px)" }} /> : null}
+                <span style={{ fontFamily: SERIF, fontSize: 44, color: C.espresso, lineHeight: 1.1 }}>{dish}</span>
+                <span style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 28, color: C.roseDeep }}>({pax})</span>
+              </div>
+            </Reveal>
+          ))}
+        </div>
       </Card>
-      <div style={{ position: "absolute", top: 1418, left: 0, width: 1080 }}>
-        <Ornament delay={G(130)} width={200} />
-      </div>
     </AbsoluteFill>
   );
 };

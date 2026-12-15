@@ -118,14 +118,15 @@ Susun atur: blok teks berpusat, y 1020–1380 (atas zon bawah), atas panel gradi
 |---|---|
 | f83–f98 | Cross-fade dari Babak 1 + imej baharu meluncur naik 40 px |
 | f90–f210 | Gerakan kamera: pan mendatar perlahan kiri → kanan 60 px + zoom 1.02 → 1.07 (rasa "menyusuri bufet") |
-| f100–f124 | Label kecil: `MENU KENDURI LENGKAP` — Jost 30 px, letter-spacing 0.3em, emas, dengan garis emas di kiri & kanan |
-| f110–f140 | Tajuk: `Sambal Jawa` / `& Bihun Sup` — Cormorant 92 px, 2 baris |
-| f126–f150 | Lencana bulat halus (outline emas 1 px): `100 PAX` — Jost 28 px |
-| f150–f210 | Kilauan lilin: 5–6 titik bokeh emas berdenyut perlahan (opacity 0.4 ↔ 0.8) |
+| f100–f124 | Label kecil: `MENU KENDURI LENGKAP` — Jost 28 px, letter-spacing 0.32em, emas, dengan garis emas di kiri & kanan |
+| f108–f140 | **Menu majlis** (ikut risalah Hira), Cormorant 35 px, 2 lajur, stagger 4 frame: Nasi Putih · Ayam Goreng Berempah · Daging Gulai Kawah · Sayur Campur · Sambal Belacan · Ulaman · Ikan Masin · Buah Oren & Tembikai · Air Sirap Sejuk & Air Kosong (item terakhir merentas 2 lajur) |
+| f140–f146 | Ornamen pemisah emas |
+| f146–f168 | Label rose: `TAMBAHAN MENU SAMPINGAN` — Jost 22 px; kemudian `Sambal Jawa (100 pax) · Bihun Sup (100 pax)` — Cormorant 44 px + italik 28 px |
+| f150–f210 | Kilauan lilin: bokeh emas berdenyut perlahan; kad kekal ~1.5 s untuk dibaca |
 
-Susun atur: kad ivory separa telus (opacity 88%, sudut 28 px, bayang sangat lembut) pada y 1100–1440, teks di dalam kad.
+Susun atur: ilustrasi bufet dinaikkan 120 px; kad ivory separa telus (opacity 90%, sudut 28 px) pada y 878–1462.
 
-**Teks tetap (sama semua variasi):** "Menu Kenduri Lengkap • Sambal Jawa & Bihun Sup (100 pax)"
+**Teks (dikemas kini ikut risalah rasmi):** "Menu Kenduri Lengkap" + 9 item menu majlis + "Tambahan Menu Sampingan: Sambal Jawa (100 pax) • Bihun Sup (100 pax)"
 
 ---
 

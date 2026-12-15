@@ -43,8 +43,23 @@ export const ROSE_VARIANTS: Record<PaxVariant, RoseVariant> = {
 export const FIXED = {
   brand: "HIRA CATERING",
   menuLabel: "Menu Kenduri Lengkap",
-  menuDish: ["Sambal Jawa", "& Bihun Sup"],
-  menuPax: "100 pax",
+  // As on Hira's Pakej Rose flyer: "Menu majlis" + "Tambahan menu sampingan".
+  menuMain: [
+    "Nasi Putih",
+    "Ayam Goreng Berempah",
+    "Daging Gulai Kawah",
+    "Sayur Campur",
+    "Sambal Belacan",
+    "Ulaman",
+    "Ikan Masin",
+    "Buah Oren & Tembikai",
+    "Air Sirap Sejuk & Air Kosong",
+  ],
+  menuExtraLabel: "Tambahan Menu Sampingan",
+  menuExtras: [
+    ["Sambal Jawa", "100 pax"],
+    ["Bihun Sup", "100 pax"],
+  ] as [string, string][],
   pakejLabel: "Semuanya Termasuk",
   pakejItems: ["Pelamin", "Baju L&P", "Andaman", "Fotografi", "PA Sistem & DJ", "Khemah/Dewan"],
   freeLabel: "Percuma",
