@@ -23,7 +23,7 @@ konfeti kerajang emas yang berkilat, kad harga gelap mewah dengan sempadan emas.
 
 | Masa | Babak | Apa berlaku (ikut suara) |
 |---|---|---|
-| 0:00.0–0:05.7 | **Hook harga** | Cahaya emas meletup, "KENDURI KAHWIN LENGKAP · dari **RM12,300**" (kerajang emas 3D) di atas pasangan pengantin, sinar berputar, kelopak gugur. "je!" → cop **SEMUA SIAP!** + gelang cahaya + konfeti |
+| 0:00.0–0:05.7 | **Hook terus (frame 0)** | Frame pertama: **RM12,300** kerajang emas meletup masuk dengan kamera tarik ke belakang, gelang cahaya, kilauan lensa, konfeti. Tajuk **KENDURI · KAHWIN · LENGKAP** jatuh perkataan demi perkataan ikut suara. Senarai semak ✓ MAKANAN, PELAMIN, BAJU, ANDAMAN, FOTOGRAFI, DJ meluncur masuk di sekeliling pengantin. Harga berdenyut pada setiap bahagian sebutan harga. "je!" → cop **SEMUA SIAP!** + konfeti |
 | 0:05.7–0:10.7 | **Menu** | "MENU KENDURI" → lencana emas **9 HIDANGAN**; 9 hidangan muncul satu per satu dengan kilauan; "sambal" → cop "+ SAMBAL JAWA & BIHUN SUP" |
 | 0:10.7–0:18.0 | **Termasuk** | **TERMASUK** kerajang emas atas latar rose satin; setiap kad bersempadan emas muncul bila disebut; "semua" → cop ✓ SEMUA DAH TERMASUK + konfeti |
 | 0:18.0–0:23.9 | **Percuma** | **PERCUMA!** emas besar dengan sinar + kilauan lensa + konfeti; 4 tiket hadiah meluncur ikut sebutan |

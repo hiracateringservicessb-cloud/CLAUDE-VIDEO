@@ -224,8 +224,18 @@ sparkle(DUR - 2 * BEAT, 6)
 
 # ---------------------------------------------------------------- SFX on cues
 H, M, P, F, G, CT = (TL[k] for k in ("hook", "menu", "pakej", "percuma", "harga", "cta"))
-add(impact(), 0.0, 0.7)  # price on screen from frame 0
-sparkle(0.05, 6)
+add(impact(), 0.0, 0.95)  # price crashes in on frame 0
+add(whoosh(0.45, up=False), 0.0, 0.7)
+sparkle(0.05, 10)
+for k in ("kenduri", "kahwin", "lengkap"):  # headline lands word by word
+    add(kick(0.9), sec(H[k]), 0.45)
+    add(pop(520), sec(H[k]), 0.25)
+for i in range(6):  # checklist chips + ticks
+    t0 = sec(H["chips"] + i * H["chipStep"])
+    add(whoosh(0.18), t0 - 0.08, 0.25, pan=-0.5 if i % 2 == 0 else 0.5)
+    add(pop(880 + 60 * i), t0 + 0.12, 0.3, pan=-0.4 if i % 2 == 0 else 0.4)
+for k in (10, 24, 38):  # price thumps with "dua belas ribu / tiga ratus / ringgit"
+    add(kick(0.7), sec(H["dari"] + k), 0.3)
 add(impact(), sec(H["je"]), 0.55)
 sparkle(sec(H["je"]) + 0.03, 8)
 

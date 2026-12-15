@@ -97,48 +97,144 @@ const Stamp: React.FC<{ at: number; y: number; children: React.ReactNode; rotate
 );
 
 /* ------------------------------------------------------------------ 1 · HOOK */
-/** Gold burst opens on "KENDURI KAHWIN LENGKAP · dari RM12,300" over the couple; "je!" stamps SEMUA SIAP!. */
+const HOOK_CHIPS: [string, number, number][] = [
+  // label, x (centre), y (centre)
+  ["MAKANAN", 212, 930],
+  ["PELAMIN", 838, 930],
+  ["BAJU", 212, 1080],
+  ["ANDAMAN", 838, 1080],
+  ["FOTOGRAFI", 212, 1230],
+  ["DJ", 838, 1230],
+];
+
+/** One word of the kinetic headline: drops in on its spoken word with a gold underline flash. */
+const HookWord: React.FC<{ at: number; children: string; gold?: boolean }> = ({ at, children, gold = false }) => {
+  const f = useCurrentFrame();
+  const s = useSpring(at, 320, 13);
+  if (f < at) return <span style={{ opacity: 0 }}>{children}</span>;
+  const flash = Math.exp(-(f - at) / 5);
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        transform: `translateY(${(1 - s) * -70}px) scale(${1.6 - 0.6 * s})`,
+        color: gold ? "#F0D28E" : C.ivory,
+        textShadow: `0 4px 18px rgba(0,0,0,0.55), 0 0 ${30 * flash}px rgba(255,236,190,${flash})`,
+      }}
+    >
+      {children}
+    </span>
+  );
+};
+
+/** Checklist chip that shoots in from the side with a tick ("lengkap" made visible). */
+const HookChip: React.FC<{ at: number; label: string; x: number; y: number }> = ({ at, label, x, y }) => {
+  const f = useCurrentFrame();
+  const s = useSpring(at, 260, 14);
+  if (f < at) return null;
+  const side = x < 540 ? -1 : 1;
+  const tick = interpolate(f, [at + 3, at + 10], [0, 1], clamp);
+  const bob = Math.sin((f - at) / 14 + x) * 6;
+  const glow = Math.exp(-(f - at) / 7);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x - 122,
+        top: y - 34 + bob,
+        width: 244,
+        height: 68,
+        transform: `translateX(${(1 - s) * side * 420}px) rotate(${(1 - s) * side * 14 + side * -2}deg)`,
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        padding: "0 14px 0 9px",
+        boxSizing: "border-box",
+        borderRadius: 999,
+        background: "linear-gradient(180deg, rgba(78,61,51,0.92) 0%, rgba(36,27,23,0.94) 100%)",
+        border: "2px solid #E2C17F",
+        boxShadow: `0 12px 26px rgba(0,0,0,0.45), 0 0 ${34 * glow}px rgba(240,210,142,${glow})`,
+      }}
+    >
+      <div style={{ width: 42, height: 42, borderRadius: 21, background: GOLD_FILL, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+        <svg width={26} height={26} viewBox="0 0 26 26">
+          <path d="M5 13.5 L10.5 19 L21 7" fill="none" stroke={C.espresso} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - tick} />
+        </svg>
+      </div>
+      <div style={{ fontFamily: HEAVY, fontWeight: 700, fontSize: 25, letterSpacing: "0.04em", color: "#F7E9CC", whiteSpace: "nowrap" }}>{label}</div>
+    </div>
+  );
+};
+
+/** Frame 0 hits: giant RM12,300 crashes in through a gold explosion while the camera pulls back;
+ *  the headline lands word by word, a checklist of everything included shoots in around the
+ *  couple, and "je!" stamps SEMUA SIAP!. */
 export const HookScene: React.FC = () => {
   const f = useCurrentFrame();
-  const { je, price } = TL.hook;
+  const { je, price, kenduri, kahwin, lengkap, dari, chips, chipStep } = TL.hook;
   const end = TL.cuts[1];
-  const zoom = interpolate(f, [0, end], [1.0, 1.1], clamp);
-  const priceBeat = 1 + 0.06 * Math.exp(-Math.max(0, f - price) / 6) + 0.04 * Math.exp(-Math.max(0, f - je) / 6) * (f >= je ? 1 : 0);
-  const open = interpolate(f, [0, 10], [0, 1], clamp);
+  // camera: violent pull-back on frame 0, then a slow push-in for the rest of the hook
+  const pull = interpolate(f, [0, 14], [1.2, 1], { ...clamp, easing: (t) => 1 - (1 - t) ** 4 });
+  const push = interpolate(f, [14, end], [1, 1.06], clamp);
+  const camBlur = 0; // frame 0 must read sharp: the hook is the price
+  const zoom = interpolate(f, [0, end], [1.0, 1.08], clamp);
+  const rise = interpolate(f, [0, 22], [260, 0], { ...clamp, easing: (t) => 1 - (1 - t) ** 3 });
+  // price thumps on every spoken part of the number and on "je!"
+  const thumps = [price, dari + 10, dari + 24, dari + 38, je];
+  const thump = thumps.reduce((m, t) => (f >= t ? Math.max(m, Math.exp(-(f - t) / 5)) : m), 0);
+  const priceScale = 1 + 0.07 * thump;
+  const rayBoost = 1 + 0.6 * Math.exp(-f / 10);
   return (
     <AbsoluteFill style={{ background: ESPRESSO_BG }}>
-      <Rays x={540} y={1130} size={2400} opacity={0.9 * open} />
-      <LightLeak />
-      {/* couple under a warm spotlight, bottom half */}
-      <div style={{ position: "absolute", left: 540 - 450, top: 740, width: 900, height: 900, borderRadius: 450, opacity: open, background: "radial-gradient(circle, rgba(255,246,228,0.98) 0%, rgba(247,236,214,0.85) 48%, rgba(247,241,230,0) 71%)" }} />
-      <Svg style={{ transform: `scale(${zoom})`, transformOrigin: "50% 75%", opacity: open }}>
-        <Pelamin cx={540} top={800} w={640} base={1360} />
-        <Couple x={532} y={1380} s={0.86} veilSway={Math.sin(f / 18) * 6} />
-      </Svg>
-      <Petals count={16} seed="hook-petals" opacity={0.9} />
-      <GoldDust seed="hook" count={54} />
-      <Center top={282}>
-        <Slam at={price} from={1.5}>
-          <div style={{ fontFamily: HEAVY, fontWeight: 700, fontSize: 46, letterSpacing: "0.1em", color: C.ivory, textShadow: "0 4px 18px rgba(0,0,0,0.5)" }}>KENDURI KAHWIN LENGKAP</div>
-        </Slam>
-        <Slam at={price + 6} from={1.8}>
-          <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 62, color: C.roseDust, marginTop: 4 }}>dari</div>
-        </Slam>
-        <Slam at={price} from={2.6}>
-          <div style={{ transform: `scale(${priceBeat})`, padding: "0 10px" }}>
-            <GoldFoil size={180} depth={8} sheenAt={price + 8} every={60} glow={0.55}>
-              <span style={{ fontSize: 90, marginRight: 12 }}>RM</span>
-              {fmt(MIN_PRICE("300"))}
-            </GoldFoil>
-          </div>
-        </Slam>
-      </Center>
-      <Ring at={price} x={540} y={520} max={760} />
-      <Flare at={price} x={540} y={520} len={1500} dur={30} />
-      <Stamp at={je} y={690}>
-        <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 64, letterSpacing: "0.04em", color: C.ivory, textShadow: "0 3px 0 rgba(0,0,0,0.25)" }}>SEMUA SIAP!</div>
+      <AbsoluteFill style={{ transform: `scale(${pull * push})`, filter: camBlur > 0.3 ? `blur(${camBlur}px)` : undefined }}>
+        <Rays x={540} y={540} size={2800} opacity={Math.min(1, 0.85 * rayBoost)} speed={0.5} />
+        <Rays x={540} y={1150} size={2200} color="rgba(255,236,200,0.22)" speed={-0.3} />
+        <LightLeak />
+        {/* couple rises into a warm spotlight */}
+        <div style={{ position: "absolute", left: 540 - 420, top: 800 + rise, width: 840, height: 840, borderRadius: 420, background: "radial-gradient(circle, rgba(255,246,228,0.98) 0%, rgba(247,236,214,0.85) 48%, rgba(247,241,230,0) 71%)" }} />
+        <Svg style={{ transform: `translateY(${rise}px) scale(${zoom * 0.92})`, transformOrigin: "50% 75%" }}>
+          <Pelamin cx={540} top={840} w={560} base={1370} />
+          <Couple x={532} y={1390} s={0.76} veilSway={Math.sin(f / 18) * 6} />
+        </Svg>
+        <Petals count={18} seed="hook-petals" opacity={0.9} />
+        <GoldDust seed="hook" count={60} />
+        {/* kinetic headline, word by word on the voice */}
+        <div style={{ position: "absolute", top: 268, left: 90, width: 900, display: "flex", justifyContent: "center", gap: 20, fontFamily: HEAVY, fontWeight: 800, fontSize: 58, letterSpacing: "0.04em" }}>
+          <HookWord at={kenduri}>KENDURI</HookWord>
+          <HookWord at={kahwin}>KAHWIN</HookWord>
+          <HookWord at={lengkap} gold>
+            LENGKAP
+          </HookWord>
+        </div>
+        <Center top={352}>
+          <Pop at={dari}>
+            <div style={{ fontFamily: SERIF, fontStyle: "italic", fontSize: 58, color: C.roseDust, lineHeight: 1 }}>dari</div>
+          </Pop>
+        </Center>
+        <Center top={410}>
+          <Slam at={price} from={0.98} instant>
+            <div style={{ transform: `scale(${priceScale})`, padding: "0 10px" }}>
+              <GoldFoil size={196} depth={9} sheenAt={price + 10} every={45} glow={0.6 + 0.4 * thump}>
+                <span style={{ fontSize: 96, marginRight: 12 }}>RM</span>
+                {fmt(MIN_PRICE("300"))}
+              </GoldFoil>
+            </div>
+          </Slam>
+        </Center>
+        {HOOK_CHIPS.map(([label, x, y], i) => (
+          <HookChip key={label} at={chips + i * chipStep} label={label} x={x} y={y} />
+        ))}
+      </AbsoluteFill>
+      {/* frame-0 gold explosion */}
+      <Ring at={price} x={540} y={510} max={1100} />
+      <Ring at={price + 5} x={540} y={510} max={800} color="#FFF3CF" />
+      <Flare at={price} x={540} y={510} len={1700} dur={34} />
+      <Confetti at={price} x={540} y={510} count={70} seed="open" />
+      <Flare at={dari + 38} x={540} y={510} len={1200} dur={20} strength={0.6} />
+      <Stamp at={je} y={656}>
+        <div style={{ fontFamily: HEAVY, fontWeight: 800, fontSize: 66, letterSpacing: "0.04em", color: C.ivory, textShadow: "0 3px 0 rgba(0,0,0,0.25)" }}>SEMUA SIAP!</div>
       </Stamp>
-      <Confetti at={je} x={540} y={740} count={90} seed="hook" />
+      <Confetti at={je} x={540} y={700} count={110} seed="hook" />
     </AbsoluteFill>
   );
 };

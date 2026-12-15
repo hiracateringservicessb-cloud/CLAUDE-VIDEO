@@ -37,7 +37,7 @@ tl = {
     "voice": "rose/voice/rose-gempak-voice-paced.mp3",
     "speechEnd": speech_end,
     "frames": speech_end + 105,  # 3.5 s hold on the full price + phone screen
-    "hook": {"kenduri": at("kenduri"), "price": 4, "je": at("je")},
+    "hook": {"kenduri": at("kenduri"), "kahwin": at("kahwin"), "lengkap": at("lengkap"), "dari": at("dari"), "price": 0, "chips": at("lengkap") + 3, "chipStep": 6, "je": at("je")},
     "menu": {"head": at("menu"), "nine": at("sembilan"), "items": at("sembilan") + 6, "step": 7, "extras": at("sambal") + 14},
     "pakej": {"items": [at("pelamin"), at("baju"), at("andaman"), at("fotografi"), at("dj"), at("khemah")], "done": at("semua")},
     "percuma": {"head": at("percuma"), "items": [at("food"), at("air"), at("dua", 2), at("pramusaji")]},

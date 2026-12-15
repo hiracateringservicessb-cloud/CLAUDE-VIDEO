@@ -30,19 +30,21 @@ export const useSpring = (at: number, stiff = 220, damping = 13) => {
 };
 
 /** Big word that slams in from 2.4× with blur, then settles. */
-export const Slam: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; from?: number; rotate?: number }> = ({
+export const Slam: React.FC<{ at: number; style?: React.CSSProperties; children: React.ReactNode; from?: number; rotate?: number; instant?: boolean }> = ({
   at,
   style,
   children,
   from = 2.4,
   rotate = 0,
+  instant = false,
 }) => {
   const f = useCurrentFrame();
   const s = useSpring(at, 260, 14);
   if (f < at) return null;
   const scale = from + (1 - from) * s;
-  const blur = interpolate(f, [at, at + 5], [14, 0], clamp);
-  const o = interpolate(f, [at, at + 3], [0, 1], clamp);
+  // `instant`: fully visible and sharp on its first frame (used for the frame-0 hook)
+  const blur = instant ? 0 : interpolate(f, [at, at + 5], [14, 0], clamp);
+  const o = instant ? 1 : interpolate(f, [at, at + 3], [0, 1], clamp);
   return <div style={{ transform: `scale(${scale}) rotate(${rotate * (1 - s) }deg)`, filter: `blur(${blur}px)`, opacity: o, ...style }}>{children}</div>;
 };
 
