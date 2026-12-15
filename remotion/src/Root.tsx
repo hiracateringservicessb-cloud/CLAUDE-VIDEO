@@ -54,7 +54,7 @@ export const RemotionRoot: React.FC = () => {
           fps={ROSE_FPS}
           width={1080}
           height={1920}
-          defaultProps={{ paxVariant: "300", showSafeZone: false } as RosePremiumProps}
+          defaultProps={{ paxVariant: "300", showSafeZone: false, withMusic: true } as RosePremiumProps}
         />
         {(["300", "500", "1000"] as const).map((p) => (
           <Composition
@@ -65,7 +65,7 @@ export const RemotionRoot: React.FC = () => {
             fps={ROSE_FPS}
             width={1080}
             height={1920}
-            defaultProps={{ paxVariant: p, showSafeZone: false } as RosePremiumProps}
+            defaultProps={{ paxVariant: p, showSafeZone: false, withMusic: true } as RosePremiumProps}
           />
         ))}
       </Folder>

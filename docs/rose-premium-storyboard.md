@@ -1,6 +1,6 @@
 # Storyboard — Pakej Rose Premium (Hira Catering Services Sdn Bhd)
 
-**Status: DILULUSKAN — dibina dengan ilustrasi vektor (video senyap; muzik ditambah dalam app).**
+**Status: DILULUSKAN — dibina dengan ilustrasi vektor + muzik latar bebas lesen.**
 
 | Spesifikasi | Nilai |
 |---|---|
@@ -235,5 +235,5 @@ done
    - **(a) Foto sebenar Hira** (disyorkan untuk iklan — paling jujur & premium): 4 foto menegak, satu setiap babak.
    - **(b) Ilustrasi editorial vektor** (siluet pengantin line-art emas, pelamin melengkung, chafing dish, bokeh) — dibina sepenuhnya dalam kod, tiada aset luar; boleh ditukar ke foto kemudian.
    - **(c) Imej jana AI** — fotorealistik tetapi mungkin tidak menggambarkan servis sebenar dan menggunakan kredit.
-2. **Muzik latar** — perlu fail audio berlesen (cth. piano/strings lembut), atau video senyap (muzik ditambah dalam TikTok/IG).
+2. ~~**Muzik latar**~~ — runut piano/harp + pad 15 s digubah sendiri (`scripts/compose-rose-music.py`): Dmaj7 (Hook) → Bm7 (Menu) → Gmaj7 (Pakej) → Asus4 (Percuma) → Dmaj7 (resolve), loceng halus pada setiap potongan babak & pada kad harga (f378).
 3. ~~**Harga 500 pax**~~ — disahkan dengan senarai rasmi.

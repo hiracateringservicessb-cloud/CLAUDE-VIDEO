@@ -8,6 +8,6 @@ mkdir -p out
 for p in "${VARIANTS[@]}"; do
   npx remotion render RosePremium "out/rose-premium-${p}pax.mp4" \
     --props="{\"paxVariant\":\"${p}\"}" \
-    --codec=h264 --crf=16 --pixel-format=yuv420p --log=error
+    --codec=h264 --crf=16 --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=192k --log=error
   echo "✓ out/rose-premium-${p}pax.mp4"
 done

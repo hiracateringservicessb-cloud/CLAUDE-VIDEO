@@ -126,4 +126,8 @@ Hasil: `remotion/out/rose-premium-300pax.mp4`, `rose-premium-500pax.mp4`, `rose-
 (1080×1920, 30 fps, 450 frame). Satu variasi sahaja: `npm run render:rose500`.
 Panduan safe zone TikTok/Reels dalam Studio: prop `showSafeZone: true`.
 
+Muzik: `remotion/public/rose/audio/rose-theme.mp3` — piano/harp + pad lembut (D major, 72 BPM),
+digubah secara prosedural oleh `scripts/compose-rose-music.py` (bebas lesen), tukar kord pada setiap
+babak, ~-14 LUFS. Untuk guna lagu lain, ganti fail itu (15 s) dan render semula; `withMusic: false` untuk versi senyap.
+
 > Harga 500 pax (Rumah RM16,500 · Khemah RM15,500 · Dewan RM14,500) disahkan dengan senarai rasmi Pakej Rose.
