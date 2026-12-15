@@ -29,7 +29,7 @@ ada dalam `scripts/` dan data mentah dalam `data/`.
 | Audio | AAC stereo 44.1 kHz, ~128 kb/s |
 | Kenyaringan | **−16.6 LUFS** bersepadu, LRA 5.3 LU (suara dimampatkan ketat) |
 | Pertuturan | 3,380 perkataan ≈ **214 perkataan/minit**, hanya 8 jeda > 1.2 s |
-| Potongan | 139 potongan keras dikesan → **140 syot**, purata 6.8 s, median 6.0 s, ≈ **8.8 potongan/minit** |
+| Potongan | 139 potongan keras dikesan → **140 syot**, purata 6.8 s, median 6.0 s, ≈ **8.8 potongan/minit** (minimum; beberapa punch-in di atas latar putih tidak dikesan oleh beza piksel) |
 | Grafik | Dakwat doodle kelihatan dalam ≈ **58%** masa tayangan; hijau ≈ 31%, merah ≈ 9% |
 
 ---
@@ -104,10 +104,9 @@ Satu sesi rakaman, satu set, **berbilang kamera**:
   majoriti potongan. Rentak suara hampir tanpa nafas.
 - **Punch-in / punch-out digital**: potongan ke versi lebih rapat atau lebih
   lebar daripada kamera yang sama (crop). Contoh: frame 5→6 (zoom keluar
-  ~20%), frame 81→82 (zoom masuk ≈ 1.6× pada "DANGEROUS!").
-  **Penting:** zoom dilakukan pada **komposit akhir**, jadi doodle ikut
-  membesar bersama rakaman (frame 82: doodle lebih besar, kedudukan relatif
-  sama).
+  ~20%), frame 81→82 (zoom masuk ≈ 1.6× pada "DANGEROUS!"). Kadang-kadang
+  zoom dikenakan pada komposit (doodle ikut membesar), kadang-kadang pada
+  rakaman sahaja (lihat §4.3).
 - **Potongan ke sudut lain** (A ↔ B ↔ C) kira-kira setiap 20–60 s untuk
   menukar tenaga.
 - **Potongan ke insert**: B-roll, plat papan putih penuh, logo, CTA.
@@ -120,8 +119,32 @@ Satu sesi rakaman, satu set, **berbilang kamera**:
 
 ### 4.3 Pembingkaian dan zoom (diukur dengan penjejakan muka)
 
-<!-- FACE_STATS -->
-_(Sedang diukur: penjejakan muka pada setiap frame. Bahagian ini akan dikemas kini.)_
+Kotak muka dijejak pada setiap frame (dikesan dalam 85% frame; selebihnya
+ialah insert, plat atau muka terlindung tangan). Ringkasan setiap syot ada
+dalam `data/face_track_summary.csv`.
+
+| Ukuran | Nilai |
+|---|---|
+| Tinggi muka (median syot) | 21% tinggi frame (p5–p95: 17–28%) |
+| Tahap pembingkaian | **wide** 48 syot (muka < 20%), **medium** 62 (20–26%), **close** 11 (> 26%), insert/plat 19 |
+| Kedudukan muka X (median) | 50% (p5 37%, p95 61%). Orang dianjak ±10–13% ke kiri/kanan apabila grafik perlu ruang |
+| Zoom perlahan dalam syot | 41% syot > 4 s ada zoom ketara (> 0.8%/s): **30% tolak masuk**, 11% tarik keluar |
+| Kadar biasa | +1 hingga +2.3%/s (cth. 10:15–10:24: ≈ 1.2× dalam 8.8 s) |
+
+**Dua mod zoom** (penting untuk rekreasi):
+
+1. **Zoom komposit**: rakaman dan doodle dizum bersama. Contoh: punch-in
+   f81→f82 pada "DANGEROUS!" (≈ 1.6×; doodle ikut membesar), dan syot senarai
+   bab f2273 (tajuk terpotong di tepi).
+2. **Zoom rakaman sahaja**: orang membesar tetapi grafik kekal pada kedudukan
+   skrin. Contoh: 0:29 → 0:40 (tajuk "WHY SPEED IS KING" sama saiz dan
+   kedudukan, orang jauh lebih besar), dan tolakan perlahan 10:15–10:24
+   (ikon kalendar/jam tidak bergerak). Ada juga **punch-in tersembunyi**
+   (jump cut + zoom) di atas latar putih yang tidak dikesan sebagai potongan
+   oleh beza piksel, cth. ≈ 0:31 apabila senarai kabur diganti ikon.
+
+Penggunaan biasa: punch-in (1.15–1.3×) pada perkataan penekanan, dan tolakan
+masuk perlahan sepanjang penerangan panjang supaya syot statik terasa hidup.
 
 ### 4.4 Peraturan komposisi
 
@@ -477,7 +500,7 @@ B-roll/close-up, 1 logo, 1 blok CTA, ≈ **60 kumpulan doodle**.
 4. **Matte orang** (rakaman yang sama, dipotong mengikut siluet)
 5. Teks kinetik baris bawah ("BORING"), kad tweet, kad definisi,
    lower-third ← di hadapan orang
-6. Zoom/punch-in digital (dikenakan pada lapisan 1–5 sekali gus)
+6. Zoom/punch-in digital: sama ada pada lapisan 1–5 sekali gus (zoom komposit), atau pada lapisan 1 + 4 sahaja (zoom rakaman; grafik kekal)
 7. Bar CTA (tidak terjejas zoom atau potongan)
 
 ---
@@ -491,7 +514,7 @@ B-roll/close-up, 1 logo, 1 blok CTA, ≈ **60 kumpulan doodle**.
 | Matte orang | — | Rakaman `<OffthreadVideo>` dua kali: penuh + matte alfa (ProRes 4444 / WebM alfa daripada segmentasi) | `<video>` alfa di atas grafik |
 | Smear mendatar | shader kabur arah (ShaderMaterial, 1 frame) | `@remotion/three` atau penapis SVG `feGaussianBlur stdDeviation="40 0"` | penapis CSS/SVG yang sama |
 | Kad tweet / definisi / lower-third / CTA | — | komponen React + `interpolate`/`spring` | HTML/CSS + GSAP |
-| Punch-in komposit | — | `scale` pada `<AbsoluteFill>` induk | transform pada bekas akar |
+| Punch-in / tolakan perlahan | — | `scale` pada `<AbsoluteFill>` induk (komposit) atau pada rakaman + matte sahaja | transform pada bekas akar atau bekas video |
 | Kaunter digit | — | aksara demi aksara ikut frame | sama |
 | Partikel / latar 3D (jika mahu) | ThreeCanvas | `@remotion/three` | bundle Three.js seperti projek hex-tunnel |
 
@@ -503,8 +526,9 @@ tulisan dengan suara), dan set ikon doodle sendiri.
 
 ## 13. Data dan skrip
 
-- `data/shots.csv`: 140 syot (frame mula/akhir, tempoh, jenis masuk, zoom
-  dalam syot, luma, ketepuan)
+- `data/shots.csv`: 140 syot (frame mula/akhir, tempoh, luma, ketepuan). Lajur
+  `entry` dan `zoom_total` (padanan ORB) kurang tepat di atas latar putih
+  kosong; guna `face_track_summary.csv` untuk pembingkaian
 - `data/face_track_summary.csv`: tahap pembingkaian setiap syot
 - `data/ink_timeline.csv`: liputan dakwat doodle setiap 0.25 s
 - `scripts/framestats.py`: statistik setiap frame (luma, ketepuan, beza,
