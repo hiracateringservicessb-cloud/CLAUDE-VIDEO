@@ -88,6 +88,16 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
 
+## Pakej Rose 300 Pax (promo 9:16, 15 s)
+
+Video animasi menegak untuk Pakej Rose (Hira Catering Services Sdn Bhd),
+1080×1920 @ 30 fps, 450 frame, palet krim + soft rose, semua kandungan dalam
+safe zone TikTok/Reels. Storyboard penuh: [`pakej-rose/STORYBOARD.md`](pakej-rose/STORYBOARD.md).
+
+- Remotion: komposisi `PakejRose300` → `cd remotion && npm run render:rose`
+- Semakan safe zone: komposisi `PakejRose300SafeZone`
+- Kod: `remotion/src/pakej-rose/`
+
 ## Output yang dirender
 
 - `remotion/out/hex-tunnel-remotion.mp4` — 14.4 s, 1080², 25 fps
@@ -95,6 +105,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - `hyperframes/renders/hex-tunnel-hyperframes.mp4` — 14.4 s, 1080², 25 fps
 - `remotion/out/hira-logo-reveal.mp4`, `hyperframes-hira/renders/hira-logo-reveal-hyperframes.mp4` — versi Hira, 6 s
 - `remotion/out/hira-logo-reveal-9x16.mp4`, `hyperframes-hira-916/renders/hira-logo-reveal-9x16-hyperframes.mp4` — versi Hira 9:16
+- `remotion/out/pakej-rose-300pax-9x16.mp4` — Pakej Rose 300 Pax, 15 s, 1080×1920, 30 fps
 - `analysis/side-by-side.mp4` — asal vs rekreasi, sisi ke sisi
 
 ## Ulang analisis
