@@ -88,6 +88,23 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
 
+## Pakej Rose — Hira Catering (9:16, 30.5 s, dengan suara)
+
+Video doodle tanpa hos untuk **Pakej Rose (Pakej Perkahwinan Lengkap)**,
+mengikut `storyboard/pakej-rose/STORYBOARD.md` dan gaya yang diukur dalam
+`analysis-speed/ANALYSIS.md` (dakwat hitam atas putih, tulis huruf demi huruf,
+garis "boil", bulatan/pangkah merah, kad, bar CTA).
+
+- Teras dikongsi: `shared/pakejRose.js` (SVG setiap bingkai, fungsi masa
+  sahaja), `shared/confetti.js` (Three.js), `shared/pakejRoseData.js` (QR +
+  masa perkataan VO)
+- Remotion: komposisi `PakejRose916` → `cd remotion && npm run render:pakej-rose`
+- HyperFrames: `hyperframes-pakej-rose/` → `npx hyperframes render --fps=24 -o renders/pakej-rose-silent.mp4`, kemudian
+  gabung audio: `ffmpeg -i renders/pakej-rose-silent.mp4 -i assets/pakej-rose-mix.wav -c:v copy -c:a aac -b:a 192k -shortest renders/pakej-rose-9x16-hyperframes.mp4`
+- Audio: `npm run audio:pakej-rose` → muzik + SFX prosedural (`audio/pakej-rose/make_audio.py`),
+  VO ElevenLabs (`audio/pakej-rose/vo.wav`), ducking, −14 LUFS
+- Bina semula bundle HyperFrames selepas ubah teras: `npm run build:hyperframes-pakej-rose`
+
 ## Output yang dirender
 
 - `remotion/out/hex-tunnel-remotion.mp4` — 14.4 s, 1080², 25 fps
@@ -96,6 +113,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - `remotion/out/hira-logo-reveal.mp4`, `hyperframes-hira/renders/hira-logo-reveal-hyperframes.mp4` — versi Hira, 6 s
 - `remotion/out/hira-logo-reveal-9x16.mp4`, `hyperframes-hira-916/renders/hira-logo-reveal-9x16-hyperframes.mp4` — versi Hira 9:16
 - `analysis/side-by-side.mp4` — asal vs rekreasi, sisi ke sisi
+- `remotion/out/pakej-rose-9x16.mp4`, `hyperframes-pakej-rose/renders/pakej-rose-9x16-hyperframes.mp4` — Pakej Rose 9:16, 30.5 s, dengan suara
 
 ## Ulang analisis
 

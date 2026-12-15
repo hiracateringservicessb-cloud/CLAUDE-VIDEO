@@ -8,6 +8,7 @@
     "render:loop": "remotion render HexTunnelLoop out/hex-tunnel-loop.mp4 --gl=swangle",
     "render:hira": "remotion render HiraLogoReveal out/hira-logo-reveal.mp4 --gl=swangle --crf=16",
     "render:hira916": "remotion render HiraLogoReveal916 out/hira-logo-reveal-9x16.mp4 --gl=swangle --crf=16",
+    "render:pakej-rose": "remotion render PakejRose916 out/pakej-rose-9x16.mp4 --gl=swangle --crf=18 --audio-codec=aac --audio-bitrate=192k",
     "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle"
   },
   "dependencies": {

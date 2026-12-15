@@ -7,12 +7,18 @@
     "dev:threejs": "npm run build:threejs && npx serve threejs",
     "build:hyperframes": "esbuild hyperframes/src/three-global.js --bundle --minify --format=iife --outfile=hyperframes/assets/three.min.js && esbuild hyperframes/src/entry.js --bundle --minify --format=iife --outfile=hyperframes/assets/hex-tunnel.js",
     "build": "npm run build:threejs && npm run build:hyperframes && npm run build:hyperframes-hira",
-    "build:hyperframes-hira": "esbuild hyperframes/src/hira-entry.js --bundle --minify --format=iife --outfile=hyperframes-hira/assets/hira-reveal.js && cp hyperframes/assets/three.min.js hyperframes/assets/gsap.min.js hyperframes-hira/assets/ && cp hyperframes-hira/assets/* hyperframes-hira-916/assets/"
+    "build:hyperframes-hira": "esbuild hyperframes/src/hira-entry.js --bundle --minify --format=iife --outfile=hyperframes-hira/assets/hira-reveal.js && cp hyperframes/assets/three.min.js hyperframes/assets/gsap.min.js hyperframes-hira/assets/ && cp hyperframes-hira/assets/* hyperframes-hira-916/assets/",
+    "build:hyperframes-pakej-rose": "esbuild hyperframes/src/pakej-rose-entry.js --bundle --minify --format=iife --outfile=hyperframes-pakej-rose/assets/pakej-rose.js",
+    "audio:pakej-rose": "node -e \"import('./shared/pakejRose.js').then(P=>require('fs').writeFileSync('audio/pakej-rose/sfx-cues.json',JSON.stringify({scenes:P.SCENES,duration:P.DURATION,cues:P.sfxCues()},null,1)))\" && python3 audio/pakej-rose/make_audio.py && ffmpeg -v error -y -i audio/pakej-rose/mix_raw.wav -af loudnorm=I=-14:TP=-1.0:LRA=9 -ar 48000 -c:a pcm_s16le audio/pakej-rose/mix.wav && rm audio/pakej-rose/mix_raw.wav && cp audio/pakej-rose/mix.wav remotion/public/pakej-rose-mix.wav && cp audio/pakej-rose/mix.wav hyperframes-pakej-rose/assets/pakej-rose-mix.wav"
   },
   "devDependencies": {
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "@fontsource/poppins": "^5.3.1",
     "esbuild": "^0.25.0",
     "gsap": "^3.15.0",
     "hyperframes": "^0.10.43",
+    "qrcode": "^1.5.4",
     "three": "0.187.0"
   }
 }

@@ -74,6 +74,25 @@ selesa, hampir sama rentak dengan video rujukan.
 - Harga seperti diberi adalah betul (termasuk baris 500 pax).
 - Versi tanpa hos.
 
-**Belum disahkan**
-1. Voiceover: suara sendiri, atau suara AI Bahasa Melayu (ElevenLabs)?
-2. Pautan untuk kod QR (cadangan: `https://wa.me/60196439355`).
+- Voiceover suara AI Bahasa Melayu (ElevenLabs, "Aisyah – Social Media Narrator").
+- Kod QR ke `https://wa.me/60196439355`.
+
+## Versi binaan (dibina)
+
+Bacaan penuh skrip VO mengambil 43.7 s pada kelajuan asal. Jeda panjang
+dipendekkan dan suara dicepatkan 1.4× (≈3.1 patah perkataan/s, rentak biasa
+reel), lalu video jadi **30.5 s** (bukan 24 s). Setiap babak ikut masa
+perkataan VO sebenar (`shared/pakejRoseData.js`):
+
+| Babak | Mula (s) | Dicetuskan oleh perkataan |
+|---|---|---|
+| 1 Hook | 0.00 | "Nak kahwin…" |
+| 2 Penyelesaian | 2.63 | keluhan selepas "vendor?" |
+| 3 Semua ada | 6.29 | "Pelamin" |
+| 4 Menu | 12.04 | "Menu" |
+| 5 Harga | 16.72 | "Tiga ratus pax" |
+| 6 Percuma + confetti | 21.25 | "Eh, ada lagi!" |
+| 7 CTA | 26.99 – 30.50 | "Kahwin tenang" |
+
+Untuk kembali ke ~24 s, pendekkan skrip VO (contoh: buang senarai item dalam
+babak 3 dan menu dalam babak 4, biar skrin yang tunjuk) dan jana semula suara.

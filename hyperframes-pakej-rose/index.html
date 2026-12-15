@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Hira Pakej Rose 9:16 — HyperFrames</title>
+    <script src="assets/gsap.min.js"></script>
+    <script src="assets/three.min.js"></script>
+    <script src="assets/pakej-rose.js"></script>
+    <style>
+      @font-face { font-family: "Patrick Hand"; font-weight: 400; src: url(assets/fonts/patrick-hand-latin-400-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Inter"; font-weight: 900; src: url(assets/fonts/inter-latin-900-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 700; src: url(assets/fonts/poppins-latin-700-normal.woff2) format("woff2"); }
+      @font-face { font-family: "Poppins"; font-weight: 800; src: url(assets/fonts/poppins-latin-800-normal.woff2) format("woff2"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+      #root { position: relative; width: 100%; height: 100%; background: #fff; }
+      #pr-scene, #pr-confetti, #pr-captions { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      #pr-scene svg, #pr-captions svg { display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- 30.5 s @ 24 fps, 1080x1920 (9:16). Same frames as Remotion's PakejRose916 (shared/pakejRose.js).
+         Audio (VO + music + SFX) is mixed separately and muxed after render: see README. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.5" data-width="1080" data-height="1920" data-fps="24">
+      <div id="pr-clip" class="clip" data-start="0" data-duration="30.5" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap>
+        <div id="pr-scene"></div>
+        <canvas id="pr-confetti" width="1080" height="1920"></canvas>
+        <div id="pr-captions"></div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        const P = window.PakejRose;
+        const THREE = P.THREE;
+        const sceneEl = document.getElementById("pr-scene");
+        const capEl = document.getElementById("pr-captions");
+        const canvas = document.getElementById("pr-confetti");
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+        renderer.setPixelRatio(1);
+        renderer.setSize(1080, 1920, false);
+        renderer.setClearColor(0x000000, 0);
+        const confetti = P.createConfetti(THREE, { width: 1080, height: 1920 });
+
+        // Pure function of time: identical to the Remotion composition.
+        function renderAt(t) {
+          const f = Math.round(t * P.FPS);
+          const tt = f / P.FPS;
+          sceneEl.innerHTML = P.sceneSvg(tt, { logoHref: "assets/hira-logo.png" });
+          capEl.innerHTML = P.captionSvg(tt);
+          const tau = tt - P.CONFETTI_T;
+          if (tau >= 0 && tau <= P.CONFETTI_LIFE + 0.1) {
+            confetti.update(tau);
+            renderer.render(confetti.scene, confetti.camera);
+            canvas.style.visibility = "visible";
+          } else {
+            renderer.clear();
+            canvas.style.visibility = "hidden";
+          }
+        }
+        window.__renderAt = renderAt;
+        window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+        renderAt(0);
+        document.fonts.ready.then(() => renderAt(0));
+
+        const tl = gsap.timeline({ paused: true });
+        tl.set({}, {}, 30.5);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

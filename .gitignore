@@ -6,3 +6,8 @@ threejs/dist/
 .DS_Store
 /hyperframes-hira/.hyperframes/
 /hyperframes-hira-916/.hyperframes/
+/hyperframes-pakej-rose/.hyperframes/
+hyperframes-pakej-rose/renders/pakej-rose-silent.mp4
+audio/pakej-rose/mix_raw.wav
+remotion/public/pakej-rose-mix.wav
+hyperframes-pakej-rose/assets/pakej-rose-mix.wav
