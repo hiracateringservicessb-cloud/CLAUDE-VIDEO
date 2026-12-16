@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Hira Catering — Poster Promosi</title>
+<style>
+  :root {
+    --green-900: #062a14;
+    --green-800: #0b3d1f;
+    --green-700: #11552b;
+    --green-500: #22b24c;
+    --yellow: #ffd200;
+    --yellow-soft: #fff3a6;
+    --cream: #fffbe8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    font-family: "DejaVu Sans", "Liberation Sans", sans-serif;
+    color: var(--cream);
+    background: var(--green-900);
+    overflow: hidden;
+  }
+  .poster {
+    position: relative;
+    width: 1080px; height: 1350px;
+    background:
+      radial-gradient(ellipse 900px 700px at 50% 52%, #17663a 0%, var(--green-800) 45%, var(--green-900) 100%);
+    overflow: hidden;
+  }
+  .pattern { position: absolute; inset: 0; opacity: .09; }
+  .frame {
+    position: absolute; inset: 28px;
+    border: 3px solid var(--yellow);
+    border-radius: 28px;
+  }
+  .frame::after {
+    content: ""; position: absolute; inset: 10px;
+    border: 1px solid rgba(255,210,0,.45);
+    border-radius: 20px;
+  }
+
+  .top { position: absolute; top: 70px; left: 0; right: 0; text-align: center; }
+  .logo { width: 300px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.45)); }
+  .brand {
+    margin-top: 6px;
+    font-family: "DejaVu Serif", serif; font-weight: bold;
+    font-size: 30px; letter-spacing: 12px; color: var(--yellow);
+  }
+  .tagline {
+    margin-top: 10px; font-family: "DejaVu Serif", serif; font-style: italic;
+    font-size: 26px; color: var(--yellow-soft); letter-spacing: 1px;
+  }
+
+  .headline {
+    position: absolute; top: 400px; left: 0; right: 0; text-align: center;
+  }
+  .headline .kicker {
+    display: inline-block; font-size: 22px; font-weight: bold; letter-spacing: 6px;
+    color: var(--green-900); background: var(--yellow);
+    padding: 8px 26px; border-radius: 40px;
+  }
+  .headline h1 {
+    margin-top: 18px;
+    font-family: "DejaVu Serif", serif; font-weight: bold;
+    font-size: 84px; line-height: 1.02; color: #fff;
+    text-shadow: 0 6px 0 rgba(0,0,0,.25);
+  }
+  .headline h1 span { color: var(--yellow); }
+
+  .tray { position: absolute; top: 640px; left: 50%; transform: translateX(-50%); }
+
+  .services {
+    position: absolute; top: 1012px; left: 70px; right: 70px;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+  }
+  .svc {
+    background: rgba(255,255,255,.07);
+    border: 1.5px solid rgba(255,210,0,.55);
+    border-radius: 18px; padding: 16px 8px 14px; text-align: center;
+  }
+  .svc .ico { font-size: 30px; color: var(--yellow); line-height: 1; }
+  .svc .t { margin-top: 8px; font-size: 19px; font-weight: bold; color: #fff; line-height: 1.2; }
+
+  .cta {
+    position: absolute; left: 70px; right: 70px; bottom: 70px; height: 120px;
+    background: var(--yellow); border-radius: 22px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 34px; color: var(--green-900);
+    box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  }
+  .cta .l .a { font-size: 40px; font-weight: bold; letter-spacing: 1px; }
+  .cta .l .b { font-size: 20px; margin-top: 4px; }
+  .cta .r {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--green-800); color: #fff;
+    padding: 16px 24px; border-radius: 16px;
+  }
+  .cta .r .wa {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--green-500);
+    display: grid; place-items: center;
+  }
+  .cta .r .n { font-size: 32px; font-weight: bold; letter-spacing: 1px; }
+  .cta .r .s { font-size: 15px; color: var(--yellow-soft); }
+</style>
+</head>
+<body>
+<div class="poster">
+  <!-- songket-style diamond pattern -->
+  <svg class="pattern" width="1080" height="1350">
+    <defs>
+      <pattern id="p" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#ffd200" stroke-width="1.5"/>
+        <path d="M30 18 L42 30 L30 42 L18 30 Z" fill="#ffd200"/>
+      </pattern>
+    </defs>
+    <rect width="1080" height="1350" fill="url(#p)"/>
+  </svg>
+  <div class="frame"></div>
+
+  <div class="top">
+    <img class="logo" src="hira-logo.png" alt="Hira">
+    <div class="brand">CATERING SERVICES</div>
+    <div class="tagline">“Sedap Dimasak, Sempurna Dihidang”</div>
+  </div>
+
+  <div class="headline">
+    <div class="kicker">TEMPAHAN DIBUKA</div>
+    <h1>Hidangan Istimewa<br>Untuk <span>Majlis Anda</span></h1>
+  </div>
+
+  <!-- Top-down dulang illustration -->
+  <svg class="tray" width="860" height="360" viewBox="0 0 860 360">
+    <defs>
+      <radialGradient id="rice" cx="45%" cy="40%" r="60%">
+        <stop offset="0" stop-color="#fff6c8"/><stop offset=".7" stop-color="#f3d46a"/><stop offset="1" stop-color="#d9a838"/>
+      </radialGradient>
+      <radialGradient id="red" cx="40%" cy="35%" r="65%">
+        <stop offset="0" stop-color="#ff6a3d"/><stop offset="1" stop-color="#a3200f"/>
+      </radialGradient>
+      <radialGradient id="rendang" cx="40%" cy="35%" r="65%">
+        <stop offset="0" stop-color="#8a4a1f"/><stop offset="1" stop-color="#3e1d08"/>
+      </radialGradient>
+      <radialGradient id="dalca" cx="40%" cy="35%" r="65%">
+        <stop offset="0" stop-color="#ffc24a"/><stop offset="1" stop-color="#c77d10"/>
+      </radialGradient>
+      <radialGradient id="acar" cx="40%" cy="35%" r="65%">
+        <stop offset="0" stop-color="#ffe37a"/><stop offset="1" stop-color="#c9a21a"/>
+      </radialGradient>
+      <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#ffe680"/><stop offset=".5" stop-color="#d4a017"/><stop offset="1" stop-color="#8a6508"/>
+      </linearGradient>
+      <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+        <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".45"/>
+      </filter>
+    </defs>
+
+    <!-- tray (ellipse for slight perspective) -->
+    <g filter="url(#sh)">
+      <ellipse cx="430" cy="180" rx="410" ry="165" fill="url(#brass)"/>
+      <ellipse cx="430" cy="180" rx="380" ry="145" fill="#b8860b"/>
+      <ellipse cx="430" cy="180" rx="372" ry="140" fill="url(#brass)" opacity=".85"/>
+      <ellipse cx="430" cy="180" rx="372" ry="140" fill="none" stroke="#7a5605" stroke-width="2" stroke-dasharray="6 8"/>
+    </g>
+
+    <!-- banana leaf under rice -->
+    <ellipse cx="430" cy="178" rx="170" ry="80" fill="#1f8a3a"/>
+    <path d="M262 178 Q430 150 598 178" stroke="#7fd08b" stroke-width="3" fill="none"/>
+
+    <!-- nasi minyak mound -->
+    <g filter="url(#sh)">
+      <ellipse cx="430" cy="172" rx="135" ry="62" fill="url(#rice)"/>
+      <!-- garnish -->
+      <g fill="#c0392b"><circle cx="390" cy="160" r="6"/><circle cx="470" cy="150" r="5"/><circle cx="440" cy="185" r="5"/></g>
+      <g fill="#3fae49"><circle cx="410" cy="182" r="4"/><circle cx="455" cy="165" r="4"/><circle cx="480" cy="182" r="3"/></g>
+      <g fill="#7a4b1c"><circle cx="425" cy="150" r="4"/><circle cx="395" cy="185" r="3"/></g>
+    </g>
+
+    <!-- bowls -->
+    <g filter="url(#sh)">
+      <!-- ayam masak merah -->
+      <ellipse cx="160" cy="150" rx="92" ry="48" fill="#fff"/>
+      <ellipse cx="160" cy="148" rx="78" ry="38" fill="url(#red)"/>
+      <ellipse cx="140" cy="140" rx="26" ry="14" fill="#c94a1c"/><ellipse cx="182" cy="152" rx="24" ry="12" fill="#b73d14"/>
+      <!-- rendang -->
+      <ellipse cx="700" cy="150" rx="92" ry="48" fill="#fff"/>
+      <ellipse cx="700" cy="148" rx="78" ry="38" fill="url(#rendang)"/>
+      <g fill="#6b3512"><rect x="670" y="132" width="26" height="16" rx="5"/><rect x="705" y="142" width="28" height="15" rx="5"/><rect x="684" y="155" width="22" height="13" rx="5"/></g>
+      <!-- dalca -->
+      <ellipse cx="250" cy="272" rx="78" ry="38" fill="#fff"/>
+      <ellipse cx="250" cy="270" rx="64" ry="29" fill="url(#dalca)"/>
+      <g fill="#3fae49"><circle cx="232" cy="266" r="6"/><circle cx="268" cy="274" r="5"/></g><circle cx="252" cy="262" r="5" fill="#e67e22"/>
+      <!-- acar -->
+      <ellipse cx="610" cy="272" rx="78" ry="38" fill="#fff"/>
+      <ellipse cx="610" cy="270" rx="64" ry="29" fill="url(#acar)"/>
+      <g fill="#2e8b3a"><rect x="588" y="262" width="16" height="7" rx="3"/><rect x="618" y="272" width="16" height="7" rx="3"/></g>
+      <g fill="#e67e22"><rect x="605" y="258" width="14" height="6" rx="3"/><rect x="630" y="262" width="12" height="6" rx="3"/></g>
+      <!-- telur / sambal small dish -->
+      <ellipse cx="430" cy="300" rx="46" ry="22" fill="#fff"/>
+      <ellipse cx="430" cy="299" rx="36" ry="16" fill="#e0412a"/>
+    </g>
+
+    <!-- labels -->
+    <g font-family="DejaVu Sans" font-size="17" font-weight="bold" fill="#062a14" text-anchor="middle">
+      <g transform="translate(160,70)"><rect x="-104" y="-18" width="208" height="28" rx="14" fill="#ffd200"/><text y="2">Ayam Masak Merah</text></g>
+      <g transform="translate(700,70)"><rect x="-92" y="-18" width="184" height="28" rx="14" fill="#ffd200"/><text y="2">Daging Rendang</text></g>
+      <g transform="translate(430,24)"><rect x="-68" y="-18" width="136" height="28" rx="14" fill="#ffd200"/><text y="2">Nasi Minyak</text></g>
+      <g transform="translate(96,300)"><rect x="-70" y="-18" width="140" height="28" rx="14" fill="#ffd200"/><text y="2">Dalca Sayur</text></g>
+      <g transform="translate(770,300)"><rect x="-42" y="-18" width="84" height="28" rx="14" fill="#ffd200"/><text y="2">Acar</text></g>
+    </g>
+  </svg>
+
+  <div class="services">
+    <div class="svc"><div class="ico">♥</div><div class="t">Majlis<br>Perkahwinan</div></div>
+    <div class="svc"><div class="ico">✿</div><div class="t">Kenduri<br>&amp; Aqiqah</div></div>
+    <div class="svc"><div class="ico">★</div><div class="t">Jamuan<br>Korporat</div></div>
+    <div class="svc"><div class="ico">☕</div><div class="t">Hi-Tea<br>&amp; Doa Selamat</div></div>
+  </div>
+
+  <div class="cta">
+    <div class="l">
+      <div class="a">TEMPAH SEKARANG!</div>
+      <div class="b">Harga berpatutan · Halal · Masakan Melayu asli</div>
+    </div>
+    <div class="r">
+      <div class="wa">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      </div>
+      <div>
+        <div class="s">WhatsApp / Call</div>
+        <div class="n">01X-XXX XXXX</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
