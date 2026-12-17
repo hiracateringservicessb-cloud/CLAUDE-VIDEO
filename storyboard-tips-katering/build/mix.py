@@ -1,9 +1,15 @@
 import subprocess, json, re, sys
-E="/tmp/claude-0/s/457590723821/scratchpad/edit/"
+import os
+E=os.path.dirname(os.path.abspath(__file__))+"/"  # pop/tick/ding.wav live beside this script
 src, dst = sys.argv[1], sys.argv[2]
-L=[0.4,1.5,1.0]  # pops at hook/title use same file
-CUE=dict(list=[26.03,28.39,30.15,31.65],n500=34.84,x3=38.64,eq1500=40.78,minus20=51.68,eq1200=53.58,promo=74.46,pairs=78.42,whatsapp=85.4,comment=90.28)
-ev=[(0.0,"pop"),(14.78,"pop")]+[(t,"tick") for t in CUE["list"]]+[(CUE[k],"pop") for k in ["n500","x3","eq1500","minus20","promo","pairs","whatsapp","comment"]]+[(CUE["eq1200"],"ding")]
+VER = sys.argv[3] if len(sys.argv) > 3 else "A"  # A or B
+# cue times must match remotion/src/tipsKateringData.ts
+CUES={
+ "A":dict(title=[14.78],list=[26.03,28.39,30.15,31.65],n500=34.84,x3=38.64,eq1500=40.78,minus20=51.68,eq1200=53.58,promo=74.46,pairs=78.42,whatsapp=85.4,comment=90.28),
+ "B":dict(title=[],list=[9.53,11.89,13.65,15.15],n500=18.34,x3=22.14,eq1500=24.28,minus20=26.88,eq1200=28.78,promo=30.11,pairs=34.07,whatsapp=36.9,comment=41.78),
+}
+CUE=CUES[VER]
+ev=[(0.0,"pop")]+[(t,"pop") for t in CUE["title"]]+[(t,"tick") for t in CUE["list"]]+[(CUE[k],"pop") for k in ["n500","x3","eq1500","minus20","promo","pairs","whatsapp","comment"]]+[(CUE["eq1200"],"ding")]
 vol={"pop":0.35,"tick":0.3,"ding":0.45}
 inputs=["-i",src]; fl=[]
 for i,(t,k) in enumerate(ev):

@@ -1,8 +1,8 @@
 import { Composition } from "remotion";
 import { HexTunnel } from "./HexTunnel";
 import { HiraLogoReveal } from "./HiraLogoReveal";
-import { TipsKatering } from "./TipsKatering";
-import { TOTAL_SEC } from "./tipsKateringData";
+import { TipsKatering, TipsKateringB } from "./TipsKatering";
+import { CFG_A, CFG_B } from "./tipsKateringData";
 import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
 import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
 
@@ -49,7 +49,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="TipsKatering"
         component={TipsKatering}
-        durationInFrames={Math.round(TOTAL_SEC * 30)}
+        durationInFrames={Math.round(CFG_A.totalSec * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {/* Tips Katering #1 (Versi B): 46 s cutdown */}
+      <Composition
+        id="TipsKateringB"
+        component={TipsKateringB}
+        durationInFrames={Math.round(CFG_B.totalSec * 30)}
         fps={30}
         width={1080}
         height={1920}

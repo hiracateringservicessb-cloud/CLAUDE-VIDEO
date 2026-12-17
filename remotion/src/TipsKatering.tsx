@@ -10,7 +10,10 @@ import {
   useVideoConfig,
 } from "remotion";
 import { continueRender, delayRender } from "remotion";
-import { CAPTIONS, CUE, T } from "./tipsKateringData";
+import { CFG_A, CFG_B, Cfg } from "./tipsKateringData";
+
+const Ctx = React.createContext<Cfg>(CFG_A);
+const useCfg = () => React.useContext(Ctx);
 
 // Baloo 2 (variable, latin) shipped locally in public/fonts so renders work offline.
 const fontFamily = "Baloo2Local";
@@ -67,6 +70,7 @@ const rich = (s: string) =>
 
 // ---------- captions ----------
 const Captions: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t, fps, f } = useT();
   const cap = CAPTIONS.find(([s, e]) => t >= s && t < e);
   if (!cap) return null;
@@ -125,6 +129,7 @@ const Pill: React.FC<{ bg?: string; color?: string; size?: number; children: Rea
 
 // ---------- scenes ----------
 const Hook: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const p = usePop(0.05, 9);
   const shake = Math.sin(t * 38) * 4 * Math.max(0, 1 - t * 1.5);
@@ -143,9 +148,10 @@ const Hook: React.FC = () => {
 };
 
 const LowerThird: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const p = usePop(CUE.name, 14);
-  const out = fadeOut(t, 10.5, 0.35);
+  const out = fadeOut(t, T.lowerEnd, 0.35);
   return (
     <AbsoluteFill style={{ top: 1060, left: 70, opacity: out }}>
       <div style={{ transform: `translateX(${(1 - p) * -700}px)` }}>
@@ -161,9 +167,10 @@ const LowerThird: React.FC = () => {
 };
 
 const TitleCard: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
-  const p1 = usePop(14.78, 10);
-  const p2 = usePop(17.08, 12);
+  const p1 = usePop(CUE.title1, 10);
+  const p2 = usePop(CUE.title2, 12);
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 1010, opacity: fadeOut(t, T.titleEnd, 0.2) }}>
       <div style={{ transform: `scale(${p1}) rotate(-4deg)` }}>
@@ -179,6 +186,7 @@ const TitleCard: React.FC = () => {
 };
 
 const Checklist: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const ph = usePop(CUE.listHead, 13);
   const pops = CUE.list.map((l) => usePop(l.t, 12));
@@ -221,6 +229,7 @@ const Checklist: React.FC = () => {
 
 // Equation strip at the top of the frame (above her head in the wide DJI shots).
 const Equation: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const step3 = t >= T.step3Start;
   const label = step3 ? "LANGKAH 3 · Tolak yang tak hadir" : "LANGKAH 2 · Darab 3";
@@ -283,7 +292,7 @@ const Equation: React.FC = () => {
               : "senarai jemputan"
             : t >= CUE.eq1200
               ? "PAX untuk ditempah · cara Kak Sam"
-              : t >= CUE.notAll
+              : t >= CUE.notAllFrom
                 ? "tak semua jemputan dapat datang"
                 : "kalau semua datang"}
         </div>
@@ -293,13 +302,14 @@ const Equation: React.FC = () => {
 };
 
 const Advice: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const p = usePop(CUE.estimate, 12);
-  const p2 = usePop(69.19, 10);
+  const p2 = usePop(CUE.cukup, 10);
   return (
     <>
-      <Window from={CUE.estimate} to={63.0}>
-        <AbsoluteFill style={{ top: 230, alignItems: "center", opacity: fadeOut(t, 63.0, 0.3) }}>
+      <Window from={CUE.estimate} to={CUE.estimateEnd}>
+        <AbsoluteFill style={{ top: 230, alignItems: "center", opacity: fadeOut(t, CUE.estimateEnd, 0.3) }}>
           <div style={{ transform: `scale(${p})` }}>
             <Pill size={54} bg={GREEN} color="white">
               Ini <span style={{ color: YEL }}>anggaran</span>, bukan angka tepat
@@ -307,7 +317,7 @@ const Advice: React.FC = () => {
           </div>
         </AbsoluteFill>
       </Window>
-      <Window from={69.19} to={T.adviceEnd}>
+      <Window from={CUE.cukup} to={T.adviceEnd}>
         <AbsoluteFill style={{ top: 230, alignItems: "center" }}>
           <div style={{ transform: `scale(${p2})` }}>
             <Pill size={64}>InsyaAllah cukup</Pill>
@@ -319,6 +329,7 @@ const Advice: React.FC = () => {
 };
 
 const Promo: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const p1 = usePop(CUE.promo, 9);
   const p2 = usePop(CUE.pairs, 9);
@@ -352,13 +363,14 @@ const Promo: React.FC = () => {
 };
 
 const CommentCta: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const { t } = useT();
   const p = usePop(CUE.comment, 9);
-  const p0 = usePop(87.8, 14);
+  const p0 = usePop(CUE.nakTips, 14);
   const bob = Math.sin((t - CUE.comment) * 7) * 10;
   return (
     <AbsoluteFill style={{ top: 220, alignItems: "center" }}>
-      {t >= 87.8 && (
+      {t >= CUE.nakTips && (
         <div style={{ transform: `scale(${p0})` }}>
           <Pill size={52} bg={GREEN} color="white">
             Nak tips lagi?
@@ -388,6 +400,7 @@ const CommentCta: React.FC = () => {
 };
 
 const EndCard: React.FC = () => {
+  const { CAPTIONS, CUE, T } = useCfg();
   const p = usePop(T.logoStart + 0.5, 13);
   return (
     <AbsoluteFill style={{ top: 1330, alignItems: "center" }}>
@@ -412,14 +425,15 @@ const Flash: React.FC<{ at: number }> = ({ at }) => {
   return o > 0 ? <AbsoluteFill style={{ background: "white", opacity: o }} /> : null;
 };
 
-export const TipsKatering: React.FC = () => {
+const Body: React.FC = () => {
+  const { CUE, T, video } = useCfg();
   return (
     <AbsoluteFill style={{ background: "black" }}>
-      <OffthreadVideo src={staticFile("tips/base.mp4")} />
+      <OffthreadVideo src={staticFile(video)} />
       <Window from={0} to={T.hookEnd}>
         <Hook />
       </Window>
-      <Window from={CUE.name} to={10.5}>
+      <Window from={CUE.name} to={T.lowerEnd}>
         <LowerThird />
       </Window>
       <Window from={T.titleStart} to={T.titleEnd}>
@@ -449,3 +463,15 @@ export const TipsKatering: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+export const TipsKatering: React.FC = () => (
+  <Ctx.Provider value={CFG_A}>
+    <Body />
+  </Ctx.Provider>
+);
+
+export const TipsKateringB: React.FC = () => (
+  <Ctx.Provider value={CFG_B}>
+    <Body />
+  </Ctx.Provider>
+);

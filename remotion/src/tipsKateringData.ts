@@ -2,11 +2,10 @@
 // (public/tips/base.mp4, built from the raw footage by storyboard-tips-katering/build/cut.py).
 // Caption text: *word* = highlighted in yellow.
 
-export const TOTAL_SEC = 94.9;
 
 export type Cap = [start: number, end: number, text: string];
 
-export const CAPTIONS: Cap[] = [
+const CAPTIONS_A: Cap[] = [
   [0.08, 1.3, "Habis tu, *makanan*"],
   [1.3, 1.74, "*tak cukup*"],
   [1.74, 2.7, "macam mana, Kak Sam?"],
@@ -72,7 +71,7 @@ export const CAPTIONS: Cap[] = [
 ];
 
 // Scene boundaries (base video), used for graphics.
-export const T = {
+const T_A = {
   hookEnd: 2.7,
   introEnd: 14.7,
   titleStart: 14.7,
@@ -89,10 +88,11 @@ export const T = {
   promoEnd: 87.7,
   ctaStart: 87.7,
   logoStart: 91.3,
+  lowerEnd: 10.5,
 };
 
 // Word cues for the animated graphics.
-export const CUE = {
+const CUE_A = {
   name: 4.0,
   listHead: 23.19,
   list: [
@@ -112,20 +112,115 @@ export const CUE = {
   pairs: 78.42,
   whatsapp: 85.4,
   comment: 90.28,
+  title1: 14.78,
+  title2: 17.08,
+  notAllFrom: 49.25,
+  estimateEnd: 63.0,
+  cukup: 69.19,
+  nakTips: 87.8,
 };
 
-// Times for sound effects (pop / ding), mixed in after render.
-export const SFX = [
+export type Cfg = {
+  video: string;
+  totalSec: number;
+  CAPTIONS: Cap[];
+  T: typeof T_A;
+  CUE: typeof CUE_A;
+};
+
+export const CFG_A: Cfg = { video: "tips/base.mp4", totalSec: 94.9, CAPTIONS: CAPTIONS_A, T: T_A, CUE: CUE_A };
+
+// ---------------- Versi B (≈46 s): hook, intro, formula, promo, CTA ----------------
+const NEVER = -1;
+export const CFG_B: Cfg = {
+  video: "tips/baseB.mp4",
+  totalSec: 45.7,
+  CAPTIONS: [
+    [0.08, 1.3, "Habis tu, *makanan*"],
+    [1.3, 1.74, "*tak cukup*"],
+    [1.74, 2.7, "macam mana, Kak Sam?"],
+    [2.7, 4.0, "Assalamualaikum!"],
+    [4.0, 5.5, "Akak Kak Sam,"],
+    [5.5, 6.6, "akak *Katering Anda.*"],
+    [6.69, 9.53, "Kita perlu *senaraikan*"],
+    [9.53, 11.89, "jumlah *jemputan,*"],
+    [11.89, 13.65, "*kenalan,*"],
+    [13.65, 15.15, "*kawan-kawan,*"],
+    [15.15, 16.2, "*ahli keluarga.*"],
+    [16.44, 18.14, "Contohnya jemputan kita"],
+    [18.14, 19.54, "adalah *500.*"],
+    [19.54, 20.64, "Jadi daripada *500* itu"],
+    [20.64, 21.72, "kita akan *kalikan*"],
+    [21.72, 22.84, "dengan *3 orang.*"],
+    [22.84, 24.28, "So kita akan dapat"],
+    [24.28, 25.2, "*1,500.*"],
+    [25.34, 26.56, "So kalau *1,500*"],
+    [26.56, 27.9, "kita *tolak 20%,*"],
+    [27.9, 28.78, "kita akan dapat"],
+    [28.78, 29.95, "*1,200.*"],
+    [30.11, 31.95, "Kak Sam ada buat *promosi* tau!"],
+    [31.95, 34.07, "Tapi promosi ini hanya untuk"],
+    [34.07, 36.15, "*10 pasangan* pengantin sahaja."],
+    [36.26, 36.9, "Nak grab,"],
+    [36.9, 38.36, "*WhatsApp Kak Sam* sekarang."],
+    [38.36, 39.1, "Okey, bye!"],
+    [39.3, 40.28, "Nak tips lagi"],
+    [40.28, 41.78, "dari Kak Sam?"],
+    [41.78, 42.7, "Komen *PART 2!*"],
+  ],
+  T: {
+    hookEnd: 2.7,
+    introEnd: 6.6,
+    titleStart: NEVER,
+    titleEnd: NEVER,
+    step1Start: 6.6,
+    step1End: 16.2,
+    step2Start: 16.2,
+    step2End: 25.2,
+    step3Start: 25.2,
+    step3End: 29.95,
+    adviceStart: NEVER,
+    adviceEnd: NEVER,
+    promoStart: 29.95,
+    promoEnd: 39.1,
+    ctaStart: 39.1,
+    logoStart: 42.7,
+    lowerEnd: 6.55,
+  },
+  CUE: {
+    name: 4.0,
+    listHead: 6.69,
+    list: [
+      { t: 9.53, label: "Jemputan" },
+      { t: 11.89, label: "Kenalan" },
+      { t: 13.65, label: "Kawan-kawan" },
+      { t: 15.15, label: "Ahli keluarga" },
+    ],
+    n500: 18.34,
+    x3: 22.14,
+    eq1500: 24.28,
+    notAll: 25.2,
+    minus20: 26.88,
+    eq1200: 28.78,
+    estimate: NEVER,
+    promo: 30.11,
+    pairs: 34.07,
+    whatsapp: 36.9,
+    comment: 41.78,
+    title1: NEVER,
+    title2: NEVER,
+    notAllFrom: 25.2,
+    estimateEnd: NEVER,
+    cukup: NEVER,
+    nakTips: 39.3,
+  },
+};
+
+// Sound-effect cue list for build/mix.py (pop / tick / ding).
+export const sfxFor = (c: Cfg) => [
   { t: 0.0, kind: "pop" },
-  { t: 14.78, kind: "pop" },
-  ...CUE.list.map((l) => ({ t: l.t, kind: "tick" })),
-  { t: CUE.n500, kind: "pop" },
-  { t: CUE.x3, kind: "pop" },
-  { t: CUE.eq1500, kind: "pop" },
-  { t: CUE.minus20, kind: "pop" },
-  { t: CUE.eq1200, kind: "ding" },
-  { t: CUE.promo, kind: "pop" },
-  { t: CUE.pairs, kind: "pop" },
-  { t: CUE.whatsapp, kind: "pop" },
-  { t: CUE.comment, kind: "pop" },
+  ...(c.CUE.title1 > 0 ? [{ t: c.CUE.title1, kind: "pop" }] : []),
+  ...c.CUE.list.map((l) => ({ t: l.t, kind: "tick" })),
+  ...[c.CUE.n500, c.CUE.x3, c.CUE.eq1500, c.CUE.minus20, c.CUE.promo, c.CUE.pairs, c.CUE.whatsapp, c.CUE.comment].map((t) => ({ t, kind: "pop" })),
+  { t: c.CUE.eq1200, kind: "ding" },
 ];
