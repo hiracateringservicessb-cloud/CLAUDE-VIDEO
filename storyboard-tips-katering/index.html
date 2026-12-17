@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storyboard tips katering</title>
+<meta name="claude:search" content="Storyboard untuk video pendek menegak 9:16 tentang tips katering: cara kira jumlah jemputan majlis kahwin. Mengandungi panel babak dengan gambar daripada footage sebenar, dialog, teks skrin, nota suntingan, versi pendek, log analisis setiap klip dan soalan untuk pengesahan. Gaya hijau tua dengan aksen kuning seperti papan cerita produksi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf3,#0d1a12);--ink:light-dark(#13261a,#eef3ea);--soft:light-dark(#4c5f52,#a9b8ad);--deep:#0f4a2a;--deep2:#0b3a20;--yel:#ffd21f;--teal:#3fb6a8;--card:light-dark(#ffffff,#13261a);--line:light-dark(#e3e6da,#24382b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Figtree,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 10px}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#f4f7ef}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#cfe1d3;max-width:56ch}
+.hero .lead{font-size:18px;color:#fff}
+.kv{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:18px}
+.kv div{font-size:14px;color:#cfe1d3}
+.kv b{display:block;font:800 28px/1 "Baloo 2",sans-serif;color:var(--yel)}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.strip figure{margin:0;position:relative}
+.strip img{border-radius:10px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.strip figcaption{position:absolute;left:6px;bottom:6px;background:var(--yel);color:#13261a;font-weight:700;font-size:13px;padding:1px 7px;border-radius:6px}
+.nav{display:flex;gap:18px;overflow-x:auto;background:var(--deep2);padding:12px max(5vw,16px)}
+.nav a{color:var(--yel);text-decoration:none;font-weight:700;white-space:nowrap;flex:none}
+.tl{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:10px 0 6px}
+.tl span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#13261a;border-right:2px solid var(--bg);white-space:nowrap;overflow:hidden}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:18px;margin-top:20px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:14px}
+.sc .ph{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}.sc .ph img:only-child{grid-column:span 2;width:70%}
+.sc .ph img{border-radius:8px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.sc .t{font-size:13px;color:var(--soft);font-weight:600}
+.sc h3{margin:2px 0 8px}
+.lbl{font-size:13px;font-weight:700;color:var(--soft);margin-top:8px}
+.say{font-style:italic}
+.os{display:inline-block;background:var(--yel);color:#13261a;font:800 15px/1.2 "Baloo 2",sans-serif;padding:4px 9px;border-radius:6px;margin-top:2px}
+.clip{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.note{font-size:14px}
+@media(max-width:560px){.sc{grid-template-columns:minmax(0,1fr)}.sc .ph{max-width:260px}}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.box ul{margin:0;padding-left:20px}.box li{margin-bottom:6px}
+.vb{display:grid;gap:6px;margin-top:10px}
+.vb div{display:grid;grid-template-columns:110px minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px}
+.vb i{display:block;height:14px;border-radius:4px;background:var(--teal)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--soft)}
+td.f{overflow-wrap:anywhere;font-size:13px}
+.v{font-weight:700;white-space:nowrap}
+.pick{color:#0f7a3c}.alt{color:var(--soft)}.ng{color:#c0392b}.bts{color:#b8860b}
+:root[data-theme=dark] .pick{color:#6fe39b}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pick{color:#6fe39b}}
+.grp{background:var(--deep);color:#fff;font-weight:700}
+.grp td{border:0}
+.q{counter-reset:q;list-style:none;padding:0;margin:0}
+.q li{counter-increment:q;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.q li::before{content:counter(q);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--yel);color:#13261a;font-weight:800;display:grid;place-items:center}
+a{color:inherit}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tr.grp td{padding-inline-start:0}.stack tr.grp td::before{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div>
+   <p class="t" style="color:var(--yel);font-weight:700;margin-bottom:8px">Storyboard · Tips Katering #1 · Draf 1</p>
+   <h1>Makanan tak cukup? Kira jemputan cara Kak Sam</h1>
+   <p class="lead" style="margin-top:14px">Video menegak 9:16 untuk Reels dan TikTok. Dibuka dengan soalan pengantin, diikuti formula tiga langkah: senaraikan jemputan, darab 3, tolak 20%. Ditutup dengan promosi 10 pasangan dan ajakan komen "part 2".</p>
+   <div class="kv">
+    <div><b>1:30</b>Versi A (penuh)</div>
+    <div><b>0:41</b>Versi B (pendek)</div>
+    <div><b>47</b>klip dianalisis</div>
+    <div><b>12</b>klip dipilih</div>
+   </div>
+  </div>
+  <div class="strip" id="strip"></div>
+ </div>
+</header>
+
+<nav class="nav scroll">
+ <a href="#versi-a">Versi A</a><a href="#versi-b">Versi B</a><a href="#gaya">Gaya dan audio</a><a href="#log">Log 47 klip</a><a href="#riset">Riset</a><a href="#soalan">Perlu disahkan</a>
+</nav>
+
+<section class="band" id="versi-a">
+ <div class="in">
+  <h2>Versi A: 10 babak, kira-kira 1 minit 30 saat</h2>
+  <p>Setiap babak menggunakan take terbaik. Bar di bawah menunjukkan panjang setiap babak.</p>
+  <div class="tl" id="tlA"></div>
+  <div class="ticks" id="tkA"></div>
+  <div class="scenes" id="scA"></div>
+ </div>
+</section>
+
+<section class="band" id="versi-b" style="background:var(--deep);color:#f4f7ef">
+ <div class="in">
+  <h2>Versi B: potongan 40 saat</h2>
+  <p style="color:#cfe1d3;max-width:70ch">Untuk TikTok dan iklan berbayar. Buang tajuk tip, nasihat dan sebahagian promosi; formula kekal penuh kerana itulah nilai video ini.</p>
+  <div class="vb" id="vbB"></div>
+ </div>
+</section>
+
+<section class="band" id="gaya">
+ <div class="in two">
+  <div class="box">
+   <h3>Gaya visual</h3>
+   <ul style="margin-top:10px">
+    <li>Kanvas 1080×1920, 30 fps. Klip DJI (60 fps) di-conform ke 30; klip iPhone 4K dikecilkan, jadi boleh punch-in sehingga 2× tanpa hilang kualiti.</li>
+    <li>Selang-seli sudut: close-up iPhone untuk babak emosi atau penjelasan, wide DJI untuk angka. Pada potongan langkah 3 (jump cut), buat punch-in 115% untuk sembunyikan potongan.</li>
+    <li>Warna jenama: hijau tua dan kuning (sama dengan logo Hira), padan dengan baju kurung hijau tosca Kak Sam.</li>
+    <li>Kapsyen Bahasa Melayu dibakar ke dalam video, 2 hingga 4 perkataan sebaris, kata kunci (500, 3, 20%, 1,200, 10 pasangan) diwarnakan kuning.</li>
+    <li>Kawasan selamat: teks di tengah, jauhkan 250 px dari bawah dan 200 px dari atas (butang aplikasi).</li>
+    <li>Kad angka beranimasi untuk 500 → ×3 → 1,500 → −20% → 1,200 PAX, muncul tepat pada perkataan.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Audio dan pembersihan</h3>
+   <ul style="margin-top:10px">
+    <li>Audio DJI direkod rendah (sekitar −31 hingga −34 LUFS); iPhone sekitar −18 hingga −23 LUFS. Normalkan semua ke −14 LUFS dan padankan tona antara dua kamera.</li>
+    <li>Kurangkan bunyi latar (kanak-kanak, angin, kenderaan) dengan noise reduction ringan.</li>
+    <li>Muzik latar ceria tanpa lirik, diturunkan (ducking) sekitar −20 dB di bawah suara.</li>
+    <li>Kesan bunyi "pop" pada setiap kad angka dan "ding" pada 1,200 PAX.</li>
+    <li>Privasi: intro (DJI 08:58) ada murid sekolah jauh di latar; kaburkan atau crop. Elakkan klip dengan wajah murid jelas (contohnya DJI 08:49, IMG_1862, IMG_1863).</li>
+    <li>Babak 8 (promosi): kamera terdongak ke langit selepas 21.0 s; potong sebelum itu.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="log" style="padding-top:0">
+ <div class="in">
+  <h2>Log analisis 47 klip</h2>
+  <p>Semua footage dirakam pada 17 Julai 2026, 08:49 hingga 11:03, di lima lokasi. DJI merakam sudut lebar (1080p, 60 fps). iPhone merakam close-up 4K, sesi berasingan selepas DJI, jadi bunyinya bukan rakaman serentak. Transkrip daripada Whisper.</p>
+  <div class="scroll">
+   <table class="stack" id="logT">
+    <thead><tr><th>Klip</th><th>Saat</th><th>Isi</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+   </table>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="riset" style="padding-top:0">
+ <div class="in two">
+  <div class="box">
+   <h3>Riset: kenapa topik ini laku</h3>
+   <ul style="margin-top:10px">
+    <li>Masalah sebenar: Persatuan Pengusaha Katering melaporkan kes tetamu melebihi tempahan, contohnya tempah 500 tetapi hadir 1,000 (<a href="https://www.kosmo.com.my/2023/01/08/tuan-rumah-tempah-makanan-500-orang-jemput-1000-tetamu/">Kosmo</a>). Hook "makanan tak cukup" terus kena pada ketakutan pengantin.</li>
+    <li>Formula biasa di internet: darab bilangan kad dengan anggaran ahli setiap kad, kemudian tolak yang tak hadir, biasanya sekitar 10% (<a href="https://skreact.siakapkeli.my/articles/buntu-nak-agak-formula-cara-kira-anggaran-jumlah-tetamu-hadir-ke-kenduri-kahwin-nanti">Siakap Keli</a>, <a href="https://www.hipwee.com/tips/5-kumpulan-rumus-jitu-siapkan-pernikahan-dari-cara-tentukan-jumlah-katering-sampai-tamu-undangan/">Hipwee</a>). Kak Sam tolak 20%, lebih berhati-hati, jadi teks skrin menyebutnya "cara Kak Sam".</li>
+    <li>Pada skrin, jelaskan "×3" sebagai purata 3 orang setiap jemputan (contohnya suami, isteri, anak) supaya penonton faham asalnya.</li>
+   </ul>
+  </div>
+  <div class="box">
+   <h3>Riset: struktur video pendek</h3>
+   <ul style="margin-top:10px">
+    <li>Penonton biasanya memutuskan untuk terus menonton dalam 3 saat pertama. Sebab itu hook soalan lelaki (2.7 s) diletak sebelum salam dan perkenalan.</li>
+    <li>Struktur hook, isi, payoff, CTA. Satu mesej sahaja setiap video; tips seterusnya disimpan untuk "part 2" (<a href="https://www.socialync.io/blog/short-form-video-structure-guide-2026.md">Socialync</a>, <a href="https://www.sendible.com/insights/video-hook-ideas">Sendible</a>).</li>
+    <li>"Komen part 2" menjana komen, yang membantu capaian, dan memberi idea siri seterusnya.</li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="soalan" style="background:var(--yel);color:#13261a">
+ <div class="in">
+  <h2>Perlu disahkan sebelum suntingan</h2>
+  <ol class="q">
+   <li><b>Nama pada lower-third.</b> Kak Sam menyebut "akak Katering Anda". Adakah itu nama jenama, atau patut ditulis "Kak Sam · Hira Catering"?</li>
+   <li><b>Butiran promosi.</b> Apa tawarannya (harga per pax atau diskaun), bila tamat, dan nombor WhatsApp untuk kad akhir?</li>
+   <li><b>Lelaki dalam hook (IMG_1893).</b> Siapa dia untuk label, contohnya "bakal pengantin", atau tanpa label?</li>
+   <li><b>Versi.</b> Siapkan A dan B, atau satu sahaja? Platform utama: TikTok, Reels atau kedua-dua?</li>
+   <li><b>Blooper.</b> Tambah 5 saat blooper di hujung (lupa skrip, "sorry ulang-ulang", pasang mic)? Ia menambah rasa mesra tetapi memanjangkan video.</li>
+  </ol>
+ </div>
+</section>
+
+<script>
+{
+const A=[
+ {n:"Hook",img:"s01",img2:"s01b",d:2.7,c:"#ffd21f",clip:"IMG_1893 · 0.40–3.10",shot:"Lelaki di studio pelamin bunga putih, medium shot, iPhone",say:"Habis tu, makanan tak cukup macam mana, Kak Sam?",os:"MAKANAN TAK CUKUP MASA KENDURI?",note:"Terus mula dengan soalan, tanpa logo. Zoom perlahan 100→108%. Ganti: IMG_1894 (ayat lain sedikit)."},
+ {n:"Intro",img:"s02",img2:"s02b",d:10.1,c:"#3fb6a8",clip:"DJI 08:58:02 · 0.00–3.70 + 5.50–11.90",shot:"Wide, Kak Sam di dataran sekolah, bercakap terus ke kamera",say:"Assalamualaikum. Akak Kak Sam, akak Katering Anda. … tips untuk bride to be yang tengah plan untuk buat majlis kahwin. Jom!",os:"Kak Sam · Katering Anda",note:"Jump cut buang \"Hari ini akak nak share satu\". Lower-third nama. Kaburkan murid di latar. Ganti close-up: IMG_1868 (audio paling jelas, tapi mata ke tepi)."},
+ {n:"Tajuk tip",img:"s03",d:4.8,c:"#9fd8cf",clip:"IMG_1873 · 1.30–3.60 + 4.90–7.40",shot:"Close-up iPhone, jari telunjuk diangkat",say:"Okay, tips pertama, macam mana kita nak tentukan jemputan?",os:"TIPS #1 · CARA KIRA JEMPUTAN",note:"Kad tajuk besar masuk dengan pop. Ganti: DJI 09:05:36 (wide)."},
+ {n:"Langkah 1",img:"s04",img2:"s04b",d:12.8,c:"#ffd21f",clip:"IMG_1874 · 9.90–22.70",shot:"Close-up iPhone di tangga merah jambu",say:"Cara yang paling tepat dan ideal, kita perlu senaraikan jumlah jemputan, kenalan, kawan-kawan, ahli keluarga.",os:"1. Senaraikan: keluarga · kawan · kenalan",note:"Senarai semak muncul satu demi satu ikut perkataan. Berhenti tepat sebelum 23.4 s (tersasul selepas itu)."},
+ {n:"Langkah 2",img:"s05",img2:"s05b",d:9.8,c:"#3fb6a8",clip:"DJI 09:09:53 · 28.10–37.90",shot:"Wide DJI, lokasi tangga yang sama (potong dari close-up ke wide)",say:"Contohnya jemputan kita 500. Daripada 500 itu kita kalikan dengan 3 orang. So kita akan dapat 1,500.",os:"500 jemputan × 3 orang = 1,500",note:"Kad angka bertindan: 500, kemudian ×3, kemudian 1,500. Nota kecil: purata 3 orang setiap jemputan."},
+ {n:"Langkah 3",img:"s06",img2:"s06b",d:11.9,c:"#ffd21f",clip:"DJI 09:09:53 · 38.80–46.30 + 53.60–57.95",shot:"Wide, punch-in 115% pada potongan kedua",say:"Itu kalau semua datanglah. Tapi mungkin ada jemputan kita yang tak dapat datang. … So kalau 1,500 kita tolak 20%, kita akan dapat 1,200.",os:"1,500 − 20% = 1,200 PAX",note:"Buang bahagian \"pengecualian… hidup hati\" (tersasul). Angka 1,200 PAX paling besar dalam video, dengan bunyi ding."},
+ {n:"Nasihat",img:"s07",img2:"s07b",d:14.9,c:"#9fd8cf",clip:"DJI 09:12:06 · 1.50–6.90 + 23.00–32.50",shot:"Wide, lokasi sama; senyum di hujung",say:"Tapi Kak Sam selalu beritahu customer, itu salah satu caralah. … Apa-apa pun bergantung kepada niat kita. InsyaAllah Allah lancarkan, mudahkan, dan makanan kita insyaAllah cukup.",os:"Ini anggaran · InsyaAllah cukup",note:"Muzik turun sedikit, lebih lembut. Pilihan: tambah 14.70–20.00 (\"last minute tak dapat hadir\") jika masa mengizinkan."},
+ {n:"Promosi",img:"s08",img2:"s08b",d:16.8,c:"#ffd21f",clip:"DJI 09:21:14 · 2.60–6.40 + 8.00–21.00",shot:"Wide, jalan deretan kedai; transisi swipe dari babak 7",say:"Alang-alang kita dah tahu berapa pax kita nak order, Kak Sam ada buat promosi tau. Tapi hanya untuk sepuluh pasangan pengantin sahaja. Cepat-cepat grab. WhatsApp Kak Sam sekarang. Okey, bye!",os:"PROMOSI · 10 PASANGAN SAHAJA · WhatsApp Kak Sam",note:"Kaunter \"10 pasangan\" dan ikon WhatsApp. Potong sebelum 21.0 s (kamera terdongak). Ganti: DJI 09:22:07."},
+ {n:"CTA komen",img:"s09",d:3.3,c:"#3fb6a8",clip:"DJI 09:26:11 · 1.30–4.60",shot:"Kaki tangga merah, isyarat finger heart",say:"Nak tips lagi dari Kak Sam? Komen part 2.",os:"Komen PART 2",note:"Gelembung komen dengan anak panah ke bawah."},
+ {n:"Logo",img:"s10",d:2.5,c:"#0b3a20",clip:"hira-logo-reveal-9x16.mp4 · 3.0–5.5",shot:"Logo Hira (sudah dirender dalam repo ini)",say:"",os:"Logo + nombor WhatsApp",note:"Guna semula logo reveal 9:16 yang sedia ada; letak nombor WhatsApp di bawah logo."}
+];
+const B=[["Hook",2.7],["Intro ringkas",3.7],["Senaraikan",9.2],["× 3",8.8],["− 20%",4.35],["Promosi",8.5],["CTA komen",3.3]];
+const LOG=[
+ ["Lokasi 1 · Dataran sekolah, pagi (DJI, wide)"],
+ ["DJI 08:49:08",7.6,"Berjalan ke dataran, murid berlari di latar, sembang tepi","bts","BTS"],
+ ["DJI 08:50:57",14.6,"Intro: \"…macam mana nak kira jemputan. Jom.\" Bersih, frame lebih jauh","alt","Ganti"],
+ ["DJI 08:53:52",3.4,"Rakan memasang mic pada tudung","bts","BTS"],
+ ["DJI 08:54:23",13.1,"Intro, terhenti sebelum \"Jom\"; murid lari di latar","alt","Ganti"],
+ ["DJI 08:55:08",17.4,"Intro penuh, hujung: \"dah tak jadilah yang tu\"","alt","Ganti"],
+ ["DJI 08:56:06",7.3,"\"Akak Kak Sam hari ni… ha, dah lupa\" sambil ketawa","bts","Blooper"],
+ ["DJI 08:56:21",18.5,"Intro penuh bersih, murid lalu pada saat awal","alt","Ganti kuat"],
+ ["DJI 08:57:23",7.1,"Intro terputus selepas nama","ng","NG"],
+ ["DJI 08:58:02",13.6,"Intro penuh paling ringkas, terus ke kamera","pick","Dipilih"],
+ ["DJI 08:59:26",1.5,"Membetulkan tudung","bts","BTS"],
+ ["DJI 08:59:50",17.4,"Intro penuh, berjalan ke depan, murid di latar","alt","Ganti"],
+ ["DJI 09:00:43",7.4,"Tersasul \"…lagi saya lagi saya\"","bts","Blooper"],
+ ["DJI 09:01:05",16.2,"Intro penuh, budak lari di latar pada awal","alt","Ganti"],
+ ["Lokasi 2 · Tangga merah jambu dan pokok pasu (DJI)"],
+ ["DJI 09:03:59",14.6,"Tip 1, \"nak jalan juga ke?… sampai sini je\"","ng","NG"],
+ ["DJI 09:04:19",15.8,"Tajuk tip, tersasul \"buat alamat\", diulang","ng","NG"],
+ ["DJI 09:05:12",10.5,"Rakan tunjuk skrip di telefon","bts","BTS"],
+ ["DJI 09:05:36",9.4,"Tajuk tip bersih: \"tips pertama, macam mana nak tentukan jemputan\"","alt","Ganti"],
+ ["DJI 09:06:15",7.5,"Latihan ayat \"cara yang ideal dan tepat\"","ng","NG"],
+ ["DJI 09:06:28",31.3,"Penerangan, tersasul di hujung \"ala tak boleh\"","ng","NG"],
+ ["DJI 09:07:57",9.0,"\"…okay sorry, ulang-ulang\"","bts","Blooper"],
+ ["DJI 09:08:11",57.6,"Penerangan penuh 500×3, −20%, 1,200; ada tersasul kecil","alt","Ganti"],
+ ["DJI 09:09:53",67.4,"Penerangan penuh paling lancar (langkah 2 dan 3)","pick","Dipilih"],
+ ["DJI 09:12:06",35.3,"Nasihat: angka tak boleh tepat, niat, insyaAllah cukup","pick","Dipilih"],
+ ["Lokasi 3 · Jalan deretan kedai (DJI)"],
+ ["DJI 09:15:00",3.8,"Bersedia, rakan masuk frame","bts","BTS"],
+ ["DJI 09:15:56",2.8,"Rakan membetulkan mic","bts","BTS"],
+ ["DJI 09:16:12",19.8,"Promosi, tersasul \"untuk Alang lupa\"","ng","NG"],
+ ["DJI 09:16:50",0.8,"Rakan tunjuk telefon","bts","BTS"],
+ ["DJI 09:17:15",20.9,"Promosi lengkap, hujung \"dah, tu je\"","alt","Ganti"],
+ ["DJI 09:18:23",7.5,"\"Cepat-cepat contact Kak Sam sekarang. Okay? Bye!\" berjalan ke kamera","alt","Ganti (outro)"],
+ ["DJI 09:19:36",20.1,"Promosi tanpa sebut \"10 pasangan\"","alt","Ganti"],
+ ["DJI 09:21:14",24.9,"Promosi paling lengkap; kamera terdongak selepas 21 s","pick","Dipilih"],
+ ["DJI 09:22:07",25.6,"Promosi lengkap, \"contact Kak Sam\"","alt","Ganti kuat"],
+ ["Lokasi 4 · Kaki tangga merah (DJI)"],
+ ["DJI 09:26:11",7.1,"\"Nak tips lagi dari Kak Sam? Komen part 2\" dengan finger heart","pick","Dipilih"],
+ ["DJI 09:26:30",5.0,"Sama, sebutan kurang jelas","alt","Ganti"],
+ ["iPhone 4K close-up · dataran dan tangga (09:30 hingga 11:03)"],
+ ["IMG_1859",12.4,"Intro ringkas \"…macam mana nak kira jemputan. Jom\", mata ke tepi","alt","Ganti (Versi B)"],
+ ["IMG_1861",14.8,"Intro, terhenti sebelum \"Jom\"","alt","Ganti"],
+ ["IMG_1862",20.9,"\"Hai Assalamualaikum\" dua kali, murid berlari di latar","ng","NG"],
+ ["IMG_1863",14.6,"\"Hari ni… ha, dah lupa\"; murid jelas di latar","bts","Blooper"],
+ ["IMG_1864",18.9,"Intro penuh close-up","alt","Ganti"],
+ ["IMG_1866",26.7,"Orang panggil \"Kak Sam\", kemudian intro penuh","alt","Ganti"],
+ ["IMG_1868",18.8,"Intro penuh, audio terbaik (−18 LUFS), mata ke tepi","alt","Ganti kuat"],
+ ["IMG_1870",18.3,"Intro penuh close-up, bersih","alt","Ganti"],
+ ["IMG_1872",14.6,"Tajuk tip, tersasul \"buat alamat\"","ng","NG"],
+ ["IMG_1873",12.5,"Tajuk tip bersih, jari telunjuk diangkat","pick","Dipilih"],
+ ["IMG_1874",29.1,"Langkah 1 senaraikan jemputan, bersih hingga 22.7 s","pick","Dipilih"],
+ ["Lokasi 5 · Studio pelamin bunga putih, malam (iPhone)"],
+ ["IMG_1893",3.8,"Lelaki: \"Habis tu, makanan tak cukup macam mana, Kak Sam?\"","pick","Dipilih (hook)"],
+ ["IMG_1894",3.7,"Lelaki: \"Habis tu, kalau makanan tak cukup…\"","alt","Ganti"]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mmss=t=>{const s=Math.round(t);return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+const tot=A.reduce((a,s)=>a+s.d,0);
+let t=0;
+document.getElementById("strip").innerHTML=["s01","s02","s04","s06","s08"].map((k,i)=>`<figure><img src="frames/${k}.jpg" alt=""><figcaption>${["Hook","Intro","Senarai","1,200","Promo"][i]}</figcaption></figure>`).join("");
+document.getElementById("tlA").innerHTML=A.map((s,i)=>`<span style="width:${s.d/tot*100}%;background:${s.c};${s.c=="#0b3a20"?"color:#fff":""}" title="${esc(s.n)}">${i+1}</span>`).join("");
+document.getElementById("tkA").innerHTML=[0,.25,.5,.75,1].map(f=>`<span>${mmss(f*tot)}</span>`).join("");
+document.getElementById("scA").innerHTML=A.map((s,i)=>{const a=t;t+=s.d;return `<article class="sc"><div class="ph"><img src="frames/${s.img}.jpg" alt="Babak ${i+1}">${s.img2?`<img src="frames/${s.img2}.jpg" alt="">`:""}</div><div><div class="t">Babak ${i+1} · ${mmss(a)}–${mmss(t)} · ${s.d.toFixed(1)} s</div><h3>${esc(s.n)}</h3><div class="clip">${esc(s.clip)}</div><div class="clip">${esc(s.shot)}</div>${s.say?`<div class="lbl">Dialog</div><p class="say">“${esc(s.say)}”</p>`:""}<div class="lbl">Teks skrin</div><span class="os">${esc(s.os)}</span><div class="lbl">Nota suntingan</div><p class="note">${esc(s.note)}</p></div></article>`}).join("");
+const btot=B.reduce((a,b)=>a+b[1],0);const bmax=Math.max(...B.map(b=>b[1]));
+document.getElementById("vbB").innerHTML=B.map(b=>`<div><span>${esc(b[0])}</span><i style="width:${b[1]/bmax*100}%;background:var(--yel)"></i><span>${b[1].toFixed(1)} s</span></div>`).join("")+`<div><b>Jumlah</b><span></span><b>${mmss(btot)}</b></div>`;
+document.querySelector("#logT tbody").innerHTML=LOG.map(r=>r.length==1?`<tr class="grp"><td colspan="4">${esc(r[0])}</td></tr>`:`<tr><td class="f">${esc(r[0])}</td><td>${r[1].toFixed(1)}</td><td>${esc(r[2])}</td><td class="v ${r[3]}">${esc(r[4])}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
