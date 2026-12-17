@@ -8,7 +8,8 @@
     "render:loop": "remotion render HexTunnelLoop out/hex-tunnel-loop.mp4 --gl=swangle",
     "render:hira": "remotion render HiraLogoReveal out/hira-logo-reveal.mp4 --gl=swangle --crf=16",
     "render:hira916": "remotion render HiraLogoReveal916 out/hira-logo-reveal-9x16.mp4 --gl=swangle --crf=16",
-    "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle"
+    "render:gif": "remotion render HexTunnelLoop out/hex-tunnel-loop.gif --codec=gif --gl=swangle",
+    "render:tips": "remotion render TipsKatering out/tips-katering-1-raw.mp4 --crf=17 --concurrency=4"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",

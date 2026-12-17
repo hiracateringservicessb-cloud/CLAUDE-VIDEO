@@ -6,3 +6,8 @@ threejs/dist/
 .DS_Store
 /hyperframes-hira/.hyperframes/
 /hyperframes-hira-916/.hyperframes/
+
+# Tips Katering: large intermediate media (rebuilt by storyboard-tips-katering/build)
+/remotion/public/tips/
+/remotion/out/tips-katering-*.mp4
+/storyboard-tips-katering/output/
