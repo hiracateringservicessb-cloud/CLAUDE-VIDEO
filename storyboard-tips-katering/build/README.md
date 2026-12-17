@@ -8,3 +8,12 @@
 ## Versi B (46 s)
 
 Sama seperti di atas, tetapi guna `cutB.py` (hasilnya disalin ke `remotion/public/tips/baseB.mp4`), `npm run render:tipsB`, dan `python3 mix.py out/tips-katering-1-B-raw.mp4 akhir-B.mp4 B`. Kapsyen dan masa Versi B ada dalam `CFG_B` di `src/tipsKateringData.ts`.
+
+## Versi C (58 s, hook dulu + B-roll grafik + muzik)
+
+1. `python3 cutC.py` memotong 12 segmen daripada folder `raw/` ke `editC/`. Kemudian encode semula `editC/base.mp4` (`-g 30`) dan salin hasilnya ke `remotion/public/tips/baseC.mp4`.
+2. `python3 synthC.py 58.3` menghasilkan `music.wav` dan SFX (whoosh, boom, sparkle, type). Semuanya dijana prosedural dan bebas royalti.
+3. `npm run render:tipsC` (dalam `remotion/`).
+4. `python3 mixC.py ../../remotion/out/tips-katering-1-C-raw.mp4 akhir-C.mp4`: suara, muzik dengan sidechain ducking, dan SFX, dinormalkan ke −14 LUFS.
+
+Kapsyen dan masa Versi C ada dalam `remotion/src/tipsKateringCData.ts`, dan grafik dalam `remotion/src/TipsKateringC.tsx`.
