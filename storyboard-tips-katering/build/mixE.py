@@ -80,7 +80,7 @@ for e in DATA["els"]:
         put(SPARK, e["t0"] + 0.05, 0.12)
 for s, _ in DATA["scenes"][1:]:
     put(WHOOSH, s - 0.2, 0.16)
-for t, g in [(34.4, 0.22), (47.15, 0.2), (42.55, 0.16)]:  # 1,200 PAX / PROMOSI! / MAKANAN CUKUP tick
+for t, g in [(13.45, 0.16), (43.55, 0.22), (48.1, 0.2)]:  # 1,000 TETAMU / = 1,200 PAX / recap tick
     put(DING, t, g)
 
 V = np.zeros((N, 2))
@@ -94,7 +94,7 @@ env = np.convolve(env, np.ones(win) / win, "same")
 duck = 1.0 / (1 + 9 * np.clip(env / 0.05, 0, 1))  # ~ -10 dB under speech
 duck = np.convolve(duck, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same")
 mus_gain = 10 ** (-17 / 20)
-end = int(56.75 * SR)
+end = int(DATA.get("voice_end", T) * SR)
 lift = np.ones(N)
 lift[end:] = np.linspace(1, 2.2, N - end)  # music up on the end card
 mix = V + M * (mus_gain * duck * lift)[:, None] + sfx

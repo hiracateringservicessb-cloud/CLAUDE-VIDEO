@@ -38,6 +38,8 @@ type El = {
   rot?: number;
   maxw?: number;
   d?: string;
+  head?: string;
+  cap?: string;
 };
 const ELS = DATA.els as El[];
 const SCENES = DATA.scenes as [number, number][];
@@ -251,6 +253,55 @@ const Note: React.FC<{ e: El; t: number }> = ({ e, t }) => {
   );
 };
 
+// newspaper clipping (real case from the research), pen writes on top of it
+const News: React.FC<{ e: El; t: number }> = ({ e, t }) => {
+  if (t < e.t0) return null;
+  const a = popIn(t, e.t0);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: e.x,
+        top: e.y,
+        width: e.w,
+        height: e.h,
+        background: "#f6f3ea",
+        boxShadow: "0 18px 36px rgba(0,0,0,0.18)",
+        transform: `rotate(${e.rot}deg) scale(${interpolate(a, [0, 1], [0.7, 1])})`,
+        opacity: Math.min(1, a * 3) * fadeUntil(e, t),
+        clipPath: "polygon(0 2%, 4% 0, 12% 1.5%, 22% 0, 35% 1.2%, 50% 0, 63% 1.4%, 77% 0, 90% 1.2%, 100% 0, 100% 97%, 94% 100%, 80% 98.5%, 66% 100%, 50% 98.4%, 35% 100%, 20% 98.6%, 8% 100%, 0 98%)",
+      }}
+    >
+      <div
+        style={{
+          margin: "34px 40px 0",
+          padding: "8px 0 10px",
+          borderTop: "5px solid #222",
+          borderBottom: "2px solid #222",
+          fontFamily: BRUSH,
+          fontSize: 56,
+          letterSpacing: 4,
+          color: "#222",
+          textAlign: "center",
+        }}
+      >
+        {e.head}
+      </div>
+      {[0, 1, 2, 3].map((k) => (
+        <div
+          key={k}
+          style={{ position: "absolute", left: 40, right: 40, top: 400 + k * 30, height: 8, borderRadius: 4, background: "rgba(0,0,0,0.09)" }}
+        />
+      ))}
+      <div
+        style={{ position: "absolute", left: 0, right: 0, bottom: 30, textAlign: "center", fontFamily: KALAM, fontSize: 34, color: "#666" }}
+      >
+        {e.cap}
+      </div>
+    </div>
+  );
+};
+
 const Highlight: React.FC<{ e: El; t: number }> = ({ e, t }) => {
   const p = prog(t, e);
   if (p <= 0) return null;
@@ -383,11 +434,13 @@ const Board: React.FC<{ sc: number; t: number }> = ({ sc, t }) => {
   const { dx, k } = board(sc, t);
   const els = ELS.map((e, i) => ({ e, i })).filter(({ e }) => e.sc === sc && (!e.until || t < e.until));
   const svgEls = els.filter(({ e }) => ["text", "path", "hl"].includes(e.k));
-  const domBelow = els.filter(({ e }) => e.k === "photo" || e.k === "note");
+  const domBelow = els.filter(({ e }) => e.k === "photo" || e.k === "note" || e.k === "news");
   const domAbove = els.filter(({ e }) => e.k === "pill" || e.k === "logo");
   return (
     <AbsoluteFill style={{ transform: `translateX(${dx}px) scale(${k})`, transformOrigin: "50% 50%" }}>
-      {domBelow.map(({ e, i }) => (e.k === "photo" ? <Photo key={i} e={e} t={t} /> : <Note key={i} e={e} t={t} />))}
+      {domBelow.map(({ e, i }) =>
+        e.k === "photo" ? <Photo key={i} e={e} t={t} /> : e.k === "news" ? <News key={i} e={e} t={t} /> : <Note key={i} e={e} t={t} />,
+      )}
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
         {svgEls.map(({ e, i }) =>
           e.k === "text" ? (

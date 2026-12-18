@@ -15,9 +15,9 @@ SEG=[ # id, clip, first word start, last word start
  ('q1','0953',1.80,2.56),('q2','0953',3.08,3.26),('q3','0953',4.36,6.12),
  ('s1a','0811',8.16,12.20),('s1b','0953',20.80,22.34),
  ('s2a','0953',28.24,29.34),('s2b','0953',29.94,30.54),('s2c','0953',32.44,33.94),('s2d','0953',35.30,36.52),
- ('s3a','0953',40.44,40.44),('s3b','0953',43.52,43.52),('s3c','0953',44.54,46.02),('s3d','0953',53.64,57.66),
- ('n1','1206',23.00,25.54),('n2','1206',27.82,32.24),
- ('p1','2114',2.68,5.18),('p2','2114',8.06,8.98),('p3','2114',9.90,13.66),('p4','2114',16.78,17.44),('p5','2114',19.00,19.78),
+ ('s3a','0953',40.44,40.44),('s3b','0953',43.52,43.52),('s3c','0953',44.54,46.02),
+ ('w1','1206',9.52,12.48),('w2','1206',12.70,12.70),('w3','1206',14.76,15.54),('w4a','1206',16.60,18.14),('w4b','1206',18.82,19.90),('w5','1206',21.04,22.56),
+ ('s3d','0953',53.64,57.66),('k1','0953',58.60,61.94),('k2','0953',62.86,62.98),
  ('c1','2611',1.40,2.74),('c2','2611',3.88,4.32),
 ]
 def words(c): return W[[k for k in W if k.startswith(CLIP[c].split('.')[0])][0]]
@@ -43,6 +43,15 @@ for sid,c,ws,we in SEG:
     prev_end=wl[i0-1][1] if i0>0 else 0; nxt=wl[i1+1][0] if i1+1<len(wl) else e+0.4
     t0=snap(a,s-0.05,max(prev_end,s-0.25),s+0.02)
     t1=snap(a,e+0.06,e-0.04,min(nxt,e+0.30))
+    # whisper stretches a word over a following pause: end where the voice really stops
+    fr=np.array([env(a,x) for x in np.arange(wl[i1][0],t1,0.01)])
+    thr=0.10*np.percentile([env(a,x) for x in np.arange(s,e,0.02)],90)
+    run=0
+    for q,v in enumerate(fr):
+        if q*0.01<0.18: continue
+        run=run+1 if v<thr else 0
+        if run>=14:
+            t1=min(t1,wl[i1][0]+(q-run)*0.01+0.08); break
     plan.append(dict(id=sid,clip=c,t0=round(t0,3),t1=round(t1,3),start=round(T,3),text=' '.join(w[2].strip() for w in wl[i0:i1+1])))
     T+=t1-t0
 json.dump(plan,open(E+'planE.json','w'),indent=1)
