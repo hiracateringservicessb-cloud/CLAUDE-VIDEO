@@ -1,0 +1,64 @@
+# Versi E cut: Kak Sam's most fluent words, stutters/pauses removed word by word.
+# Run from the work dir holding raw/, words*.json (or set TIPS_WORK). Writes editE/.
+import json, subprocess, numpy as np, os, sys
+S=os.environ.get('TIPS_WORK', '.') + '/'; R=S+'raw/'; E=S+'editE/'
+W={}
+for f in ['words.json','words2.json','words3.json']: W.update(json.load(open(S+f)))
+CLIP={'1893':'IMG_1893.MOV','1868':'IMG_1868.mov','0953':'DJI_20260717_090953_312_video.mp4','0811':'DJI_20260717_090811_357_video.mp4',
+ '1206':'DJI_20260717_091206_648_video.mp4','2114':'DJI_20260717_092114_075_video.mp4','2611':'DJI_20260717_092611_045_video.mp4'}
+# crop: cx, cy, w (fractions of display frame); output 1080x1350
+CROP={'1893':(0.50,0.48,0.85),'1868':(0.55,0.34,0.85),'0953':(0.47,0.435,0.60),'0811':(0.44,0.47,0.48),
+ '1206':(0.48,0.435,0.60),'2114':(0.525,0.50,0.40),'2611':(0.45,0.44,0.60)}
+SEG=[ # id, clip, first word start, last word start
+ ('h','1893',0.48,2.72),
+ ('i1','1868',3.80,6.40),('i2','1868',7.12,10.42),('i3','1868',15.74,15.74),
+ ('q1','0953',1.80,2.56),('q2','0953',3.08,3.26),('q3','0953',4.36,6.12),
+ ('s1a','0811',8.16,12.20),('s1b','0953',20.80,22.34),
+ ('s2a','0953',28.24,29.34),('s2b','0953',29.94,30.54),('s2c','0953',32.44,33.94),('s2d','0953',35.30,36.52),
+ ('s3a','0953',40.44,40.44),('s3b','0953',43.52,43.52),('s3c','0953',44.54,46.02),('s3d','0953',53.64,57.66),
+ ('n1','1206',23.00,25.54),('n2','1206',27.82,32.24),
+ ('p1','2114',2.68,5.18),('p2','2114',8.06,8.98),('p3','2114',9.90,13.66),('p4','2114',16.78,17.44),('p5','2114',19.00,19.78),
+ ('c1','2611',1.40,2.74),('c2','2611',3.88,4.32),
+]
+def words(c): return W[[k for k in W if k.startswith(CLIP[c].split('.')[0])][0]]
+def load(c):
+    p=E+'a_'+c+'.npy'
+    if not os.path.exists(p):
+        raw=subprocess.run(['ffmpeg','-v','error','-i',R+CLIP[c],'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True).stdout
+        np.save(p,np.frombuffer(raw,np.float32))
+    return np.load(p)
+def env(a,t,sr=16000,win=0.02):
+    i=int(t*sr); h=int(win*sr/2); s=a[max(0,i-h):i+h]; return float(np.sqrt(np.mean(s**2)+1e-12))
+def snap(a,t,lo,hi):
+    best=t;bv=1e9
+    for x in np.arange(lo,hi,0.005):
+        v=env(a,x)+abs(x-t)*0.002
+        if v<bv: bv=v;best=x
+    return best
+plan=[];T=0
+for sid,c,ws,we in SEG:
+    wl=words(c); a=load(c)
+    i0=min(range(len(wl)),key=lambda i:abs(wl[i][0]-ws)); i1=min(range(len(wl)),key=lambda i:abs(wl[i][0]-we))
+    s=wl[i0][0]; e=wl[i1][1]
+    prev_end=wl[i0-1][1] if i0>0 else 0; nxt=wl[i1+1][0] if i1+1<len(wl) else e+0.4
+    t0=snap(a,s-0.05,max(prev_end,s-0.25),s+0.02)
+    t1=snap(a,e+0.06,e-0.04,min(nxt,e+0.30))
+    plan.append(dict(id=sid,clip=c,t0=round(t0,3),t1=round(t1,3),start=round(T,3),text=' '.join(w[2].strip() for w in wl[i0:i1+1])))
+    T+=t1-t0
+json.dump(plan,open(E+'planE.json','w'),indent=1)
+for p in plan: print(p['id'],p['clip'],p['t0'],p['t1'],round(p['t1']-p['t0'],2),'|',p['text'])
+print('TOTAL',round(T,2))
+if '--render' in sys.argv:
+    lst=open(E+'list.txt','w')
+    for k,p in enumerate(plan):
+        cx,cy,w=CROP[p['clip']]
+        vf=(f"crop=iw*{w}:iw*{w}*1.25:iw*{cx}-iw*{w}/2:ih*{cy}-iw*{w}*1.25/2,scale=1080:1350:flags=lanczos,fps=30,"
+            "eq=saturation=1.08:contrast=1.04,format=yuv420p")
+        d=p['t1']-p['t0']
+        af=f"aresample=48000,highpass=f=90,afade=t=in:d=0.012,afade=t=out:st={d-0.02:.3f}:d=0.02"
+        out=E+f'seg{k:02d}.mp4'
+        subprocess.run(['ffmpeg','-v','error','-y','-ss',str(p['t0']),'-i',R+CLIP[p['clip']],'-t',f'{d:.3f}','-vf',vf,'-af',af,
+            '-c:v','libx264','-crf','16','-preset','fast','-c:a','pcm_s16le','-ac','1',out.replace('.mp4','.mov')],check=True)
+        lst.write(f"file '{out.replace('.mp4','.mov')}'\n")
+    lst.close()
+    subprocess.run(['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',E+'list.txt','-c','copy',E+'catE.mov'],check=True)

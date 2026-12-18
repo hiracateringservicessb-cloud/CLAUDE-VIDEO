@@ -12,7 +12,8 @@
     "render:tips": "remotion render TipsKatering out/tips-katering-1-raw.mp4 --crf=17 --concurrency=4",
     "render:tipsB": "remotion render TipsKateringB out/tips-katering-1-B-raw.mp4 --crf=17 --concurrency=4",
     "render:tipsC": "remotion render TipsKateringC out/tips-katering-1-C-raw.mp4 --crf=17 --concurrency=4",
-    "render:tipsD": "remotion render TipsKateringD out/tips-katering-1-D-raw.mp4 --crf=17 --concurrency=4"
+    "render:tipsD": "remotion render TipsKateringD out/tips-katering-1-D-raw.mp4 --crf=17 --concurrency=4",
+    "render:tipsE": "remotion render TipsKateringE out/tips-katering-1-E-raw.mp4 --crf=17 --concurrency=4"
   },
   "dependencies": {
     "@react-three/fiber": "^9.0.0",
