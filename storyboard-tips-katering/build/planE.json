@@ -3,7 +3,7 @@
   "id": "h",
   "clip": "1893",
   "t0": 0.495,
-  "t1": 3.028,
+  "t1": 3.062,
   "gap": 0.5333333333333333,
   "start": 0,
   "text": "Habis itu, makanan tak cukup macam mana Kak Sam?",
@@ -50,37 +50,37 @@
   "id": "i1",
   "clip": "1868",
   "t0": 3.8,
-  "t1": 6.733,
+  "t1": 6.767,
   "gap": 0.3,
-  "start": 3.067,
+  "start": 3.1,
   "text": "Assalamualaikum. Akak Kak Sam, akak Katering Anda.",
   "words": [
    [
-    3.067,
+    3.1,
     "Assalamualaikum."
    ],
    [
-    3.587,
+    3.62,
     "Akak"
    ],
    [
-    3.987,
+    4.02,
     "Kak"
    ],
    [
-    4.167,
+    4.2,
     "Sam,"
    ],
    [
-    4.947,
+    4.98,
     "akak"
    ],
    [
-    5.187,
+    5.22,
     "Katering"
    ],
    [
-    5.667,
+    5.7,
     "Anda."
    ]
   ]
@@ -89,150 +89,164 @@
   "id": "i2",
   "clip": "1868",
   "t0": 6.895,
-  "t1": 10.628,
+  "t1": 12.995,
   "gap": 0.6,
-  "start": 6.3,
-  "text": "Hari ni akak akan share satu tips untuk bride to be kat luar sana",
+  "start": 6.367,
+  "text": "Hari ni akak akan share satu tips untuk bride to be kat luar sana yang tengah plan untuk buat majlis perkahwinan.",
   "words": [
    [
-    6.525,
+    6.592,
     "Hari"
    ],
    [
-    6.645,
+    6.712,
     "ni"
    ],
    [
-    6.785,
+    6.852,
     "akak"
    ],
    [
-    7.085,
+    7.152,
     "akan"
    ],
    [
-    7.305,
+    7.372,
     "share"
    ],
    [
-    7.485,
+    7.552,
     "satu"
    ],
    [
-    7.805,
+    7.872,
     "tips"
    ],
    [
-    8.105,
+    8.172,
     "untuk"
    ],
    [
-    8.765,
+    8.832,
     "bride"
    ],
    [
-    9.025,
+    9.092,
     "to"
    ],
    [
-    9.245,
+    9.312,
     "be"
    ],
    [
-    9.365,
+    9.432,
     "kat"
    ],
    [
-    9.565,
+    9.632,
     "luar"
    ],
    [
-    9.825,
+    9.892,
     "sana"
-   ]
-  ]
- },
- {
-  "id": "q1",
-  "clip": "0953",
-  "t0": 1.725,
-  "t1": 2.758,
-  "gap": 0.0,
-  "start": 10.633,
-  "text": "mungkin ramai yang belum tahu",
-  "words": [
-   [
-    10.708,
-    "mungkin"
    ],
    [
-    10.908,
-    "ramai"
-   ],
-   [
-    11.188,
+    10.112,
     "yang"
    ],
    [
-    11.308,
-    "belum"
+    10.372,
+    "tengah"
    ],
    [
-    11.468,
-    "tahu"
-   ]
-  ]
- },
- {
-  "id": "q2",
-  "clip": "0953",
-  "t0": 3.1,
-  "t1": 3.4,
-  "gap": 0.0,
-  "start": 11.667,
-  "text": "macam mana",
-  "words": [
-   [
-    11.647,
-    "macam"
+    10.732,
+    "plan"
    ],
    [
-    11.827,
-    "mana"
-   ]
-  ]
- },
- {
-  "id": "q3",
-  "clip": "0953",
-  "t0": 4.375,
-  "t1": 6.475,
-  "gap": 1.5,
-  "start": 11.967,
-  "text": "nak kira jemputan untuk sesebuah majlis.",
-  "words": [
-   [
-    11.952,
-    "nak"
-   ],
-   [
-    12.172,
-    "kira"
-   ],
-   [
-    12.452,
-    "jemputan"
-   ],
-   [
-    12.972,
+    10.832,
     "untuk"
    ],
    [
-    13.272,
+    11.112,
+    "buat"
+   ],
+   [
+    11.272,
+    "majlis"
+   ],
+   [
+    11.772,
+    "perkahwinan."
+   ]
+  ]
+ },
+ {
+  "id": "q",
+  "clip": "0953",
+  "t0": 1.725,
+  "t1": 6.492,
+  "gap": 1.1,
+  "start": 13.067,
+  "text": "mungkin ramai yang belum tahu kan macam mana kita nak kira jemputan untuk sesebuah majlis.",
+  "words": [
+   [
+    13.142,
+    "mungkin"
+   ],
+   [
+    13.342,
+    "ramai"
+   ],
+   [
+    13.622,
+    "yang"
+   ],
+   [
+    13.742,
+    "belum"
+   ],
+   [
+    13.902,
+    "tahu"
+   ],
+   [
+    14.142,
+    "kan"
+   ],
+   [
+    14.422,
+    "macam"
+   ],
+   [
+    14.602,
+    "mana"
+   ],
+   [
+    14.782,
+    "kita"
+   ],
+   [
+    15.702,
+    "nak"
+   ],
+   [
+    15.922,
+    "kira"
+   ],
+   [
+    16.202,
+    "jemputan"
+   ],
+   [
+    16.722,
+    "untuk"
+   ],
+   [
+    17.022,
     "sesebuah"
    ],
    [
-    13.712,
+    17.462,
     "majlis."
    ]
   ]
@@ -243,47 +257,47 @@
   "t0": 8.105,
   "t1": 12.838,
   "gap": 0.13333333333333333,
-  "start": 15.567,
+  "start": 18.933,
   "text": "Tips yang paling tepat dan ideal adalah kita senaraikan jemputan",
   "words": [
    [
-    15.622,
+    18.988,
     "Tips"
    ],
    [
-    15.802,
+    19.168,
     "yang"
    ],
    [
-    16.062,
+    19.428,
     "paling"
    ],
    [
-    16.322,
+    19.688,
     "tepat"
    ],
    [
-    16.842,
+    20.208,
     "dan"
    ],
    [
-    17.282,
+    20.648,
     "ideal"
    ],
    [
-    17.742,
+    21.108,
     "adalah"
    ],
    [
-    18.122,
+    21.488,
     "kita"
    ],
    [
-    18.722,
+    22.088,
     "senaraikan"
    ],
    [
-    19.662,
+    23.028,
     "jemputan"
    ]
   ]
@@ -292,29 +306,29 @@
   "id": "s1b",
   "clip": "0953",
   "t0": 20.62,
-  "t1": 22.987,
-  "gap": 0.8,
-  "start": 20.433,
+  "t1": 23.02,
+  "gap": 0.6666666666666666,
+  "start": 23.8,
   "text": "kenalan kita, kawan -kawan kita.",
   "words": [
    [
-    20.613,
+    23.98,
     "kenalan"
    ],
    [
-    20.853,
+    24.22,
     "kita,"
    ],
    [
-    21.813,
+    25.18,
     "kawan"
    ],
    [
-    21.973,
+    25.34,
     "-kawan"
    ],
    [
-    22.153,
+    25.52,
     "kita."
    ]
   ]
@@ -323,21 +337,21 @@
   "id": "s2a",
   "clip": "0953",
   "t0": 28.08,
-  "t1": 29.547,
+  "t1": 29.58,
   "gap": 0.0,
-  "start": 23.6,
+  "start": 26.867,
   "text": "Contohnya jemputan kita",
   "words": [
    [
-    23.76,
+    27.027,
     "Contohnya"
    ],
    [
-    24.36,
+    27.627,
     "jemputan"
    ],
    [
-    24.86,
+    28.127,
     "kita"
    ]
   ]
@@ -346,21 +360,21 @@
   "id": "s2b",
   "clip": "0953",
   "t0": 29.94,
-  "t1": 30.773,
+  "t1": 30.807,
   "gap": 0.3333333333333333,
-  "start": 25.067,
+  "start": 28.367,
   "text": "adalah 500 pegs.",
   "words": [
    [
-    25.067,
+    28.367,
     "adalah"
    ],
    [
-    25.267,
+    28.567,
     "500"
    ],
    [
-    25.667,
+    28.967,
     "pegs."
    ]
   ]
@@ -369,30 +383,34 @@
   "id": "s2c",
   "clip": "0953",
   "t0": 32.44,
-  "t1": 34.207,
+  "t1": 34.607,
   "gap": 0.3,
-  "start": 26.233,
-  "text": "kita akan kailikan dengan 3",
+  "start": 29.567,
+  "text": "kita akan kailikan dengan 3 orang",
   "words": [
    [
-    26.233,
+    29.567,
     "kita"
    ],
    [
-    26.533,
+    29.867,
     "akan"
    ],
    [
-    26.853,
+    30.187,
     "kailikan"
    ],
    [
-    27.313,
+    30.647,
     "dengan"
    ],
    [
-    27.733,
+    31.067,
     "3"
+   ],
+   [
+    31.367,
+    "orang"
    ]
   ]
  },
@@ -400,29 +418,29 @@
   "id": "s2d",
   "clip": "0953",
   "t0": 35.315,
-  "t1": 36.948,
-  "gap": 0.8666666666666667,
-  "start": 28.3,
+  "t1": 36.982,
+  "gap": 0.7,
+  "start": 32.033,
   "text": "kita akan dapat 1 ,500.",
   "words": [
    [
-    28.285,
+    32.018,
     "kita"
    ],
    [
-    28.485,
+    32.218,
     "akan"
    ],
    [
-    28.765,
+    32.498,
     "dapat"
    ],
    [
-    29.065,
+    32.798,
     "1"
    ],
    [
-    29.505,
+    33.238,
     ",500."
    ]
   ]
@@ -432,65 +450,55 @@
   "clip": "0953",
   "t0": 40.385,
   "t1": 40.585,
-  "gap": 0.0,
-  "start": 30.8,
+  "gap": 0.1,
+  "start": 34.4,
   "text": "Tapi",
   "words": [
    [
-    30.855,
+    34.455,
     "Tapi"
    ]
   ]
  },
  {
-  "id": "s3b",
-  "clip": "0953",
-  "t0": 43.54,
-  "t1": 43.94,
-  "gap": 0.0,
-  "start": 31.0,
-  "text": "mungkin",
-  "words": []
- },
- {
   "id": "s3c",
   "clip": "0953",
   "t0": 44.52,
-  "t1": 46.42,
+  "t1": 46.453,
   "gap": 0.5333333333333333,
-  "start": 31.4,
+  "start": 34.7,
   "text": "jemputan kita itu ada yang tak dapat datang.",
   "words": [
    [
-    31.42,
+    34.72,
     "jemputan"
    ],
    [
-    32.02,
+    35.32,
     "kita"
    ],
    [
-    32.18,
+    35.48,
     "itu"
    ],
    [
-    32.3,
+    35.6,
     "ada"
    ],
    [
-    32.48,
+    35.78,
     "yang"
    ],
    [
-    32.58,
+    35.88,
     "tak"
    ],
    [
-    32.74,
+    36.04,
     "dapat"
    ],
    [
-    32.9,
+    36.2,
     "datang."
    ]
   ]
@@ -499,72 +507,61 @@
   "id": "w1",
   "clip": "1206",
   "t0": 9.535,
-  "t1": 12.668,
-  "gap": 0.13333333333333333,
-  "start": 33.833,
-  "text": "majlis kahwin ni kita tak boleh nak betul -betul tepat kuantiti dia",
+  "t1": 13.102,
+  "gap": 0.0,
+  "start": 37.167,
+  "text": "majlis kahwin ni kita tak boleh nak betul -betul tepat kuantiti dia sebab",
   "words": [
    [
-    33.818,
+    37.152,
     "majlis"
    ],
    [
-    34.178,
+    37.512,
     "kahwin"
    ],
    [
-    34.398,
+    37.732,
     "ni"
    ],
    [
-    34.538,
+    37.872,
     "kita"
    ],
    [
-    34.818,
+    38.152,
     "tak"
    ],
    [
-    34.998,
+    38.332,
     "boleh"
    ],
    [
-    35.178,
+    38.512,
     "nak"
    ],
    [
-    35.358,
+    38.692,
     "betul"
    ],
    [
-    35.638,
+    38.972,
     "-betul"
    ],
    [
-    35.898,
+    39.232,
     "tepat"
    ],
    [
-    36.238,
+    39.572,
     "kuantiti"
    ],
    [
-    36.778,
+    40.112,
     "dia"
-   ]
-  ]
- },
- {
-  "id": "w2",
-  "clip": "1206",
-  "t0": 12.7,
-  "t1": 13.067,
-  "gap": 0.0,
-  "start": 37.1,
-  "text": "sebab",
-  "words": [
+   ],
    [
-    37.1,
+    40.332,
     "sebab"
    ]
   ]
@@ -573,21 +570,21 @@
   "id": "w3",
   "clip": "1206",
   "t0": 14.775,
-  "t1": 16.175,
+  "t1": 16.208,
   "gap": 0.0,
-  "start": 37.467,
+  "start": 40.733,
   "text": "kadang -kadang ada",
   "words": [
    [
-    37.452,
+    40.718,
     "kadang"
    ],
    [
-    37.992,
+    41.258,
     "-kadang"
    ],
    [
-    38.232,
+    41.498,
     "ada"
    ]
   ]
@@ -596,41 +593,41 @@
   "id": "w4a",
   "clip": "1206",
   "t0": 16.615,
-  "t1": 18.548,
+  "t1": 18.582,
   "gap": 0.0,
-  "start": 38.867,
+  "start": 42.167,
   "text": "jemputan itu dia kata dia nak hadir tapi",
   "words": [
    [
-    38.852,
+    42.152,
     "jemputan"
    ],
    [
-    39.392,
+    42.692,
     "itu"
    ],
    [
-    39.532,
+    42.832,
     "dia"
    ],
    [
-    39.712,
+    43.012,
     "kata"
    ],
    [
-    39.872,
+    43.172,
     "dia"
    ],
    [
-    40.032,
+    43.332,
     "nak"
    ],
    [
-    40.152,
+    43.452,
     "hadir"
    ],
    [
-    40.392,
+    43.692,
     "tapi"
    ]
   ]
@@ -639,33 +636,33 @@
   "id": "w4b",
   "clip": "1206",
   "t0": 18.82,
-  "t1": 20.553,
+  "t1": 20.587,
   "gap": 0.3333333333333333,
-  "start": 40.8,
+  "start": 44.133,
   "text": "last minute dia tak dapat hadir.",
   "words": [
    [
-    40.8,
+    44.133,
     "last"
    ],
    [
-    41.3,
+    44.633,
     "minute"
    ],
    [
-    41.44,
+    44.773,
     "dia"
    ],
    [
-    41.6,
+    44.933,
     "tak"
    ],
    [
-    41.7,
+    45.033,
     "dapat"
    ],
    [
-    41.88,
+    45.213,
     "hadir."
    ]
   ]
@@ -675,36 +672,36 @@
   "clip": "1206",
   "t0": 21.04,
   "t1": 22.973,
-  "gap": 0.7333333333333333,
-  "start": 42.867,
+  "gap": 0.6,
+  "start": 46.233,
   "text": "benda itu kita memang tak boleh elak.",
   "words": [
    [
-    42.867,
+    46.233,
     "benda"
    ],
    [
-    43.247,
+    46.613,
     "itu"
    ],
    [
-    43.347,
+    46.713,
     "kita"
    ],
    [
-    43.607,
+    46.973,
     "memang"
    ],
    [
-    43.827,
+    47.193,
     "tak"
    ],
    [
-    44.047,
+    47.413,
     "boleh"
    ],
    [
-    44.387,
+    47.753,
     "elak."
    ]
   ]
@@ -713,73 +710,73 @@
   "id": "s3d",
   "clip": "0953",
   "t0": 53.505,
-  "t1": 58.072,
-  "gap": 0.9,
-  "start": 45.533,
+  "t1": 58.105,
+  "gap": 0.7,
+  "start": 48.767,
   "text": "So kalau seribu lima ratus kita tolak dua puluh persen kita akan dapat seribu dua ratus.",
   "words": [
    [
-    45.668,
+    48.902,
     "So"
    ],
    [
-    45.808,
+    49.042,
     "kalau"
    ],
    [
-    46.028,
+    49.262,
     "seribu"
    ],
    [
-    46.428,
+    49.662,
     "lima"
    ],
    [
-    46.648,
+    49.882,
     "ratus"
    ],
    [
-    46.888,
+    50.122,
     "kita"
    ],
    [
-    47.208,
+    50.442,
     "tolak"
    ],
    [
-    47.448,
+    50.682,
     "dua"
    ],
    [
-    47.608,
+    50.842,
     "puluh"
    ],
    [
-    47.728,
+    50.962,
     "persen"
    ],
    [
-    48.228,
+    51.462,
     "kita"
    ],
    [
-    48.648,
+    51.882,
     "akan"
    ],
    [
-    48.848,
+    52.082,
     "dapat"
    ],
    [
-    49.108,
+    52.342,
     "seribu"
    ],
    [
-    49.608,
+    52.842,
     "dua"
    ],
    [
-    49.688,
+    52.922,
     "ratus."
    ]
   ]
@@ -788,49 +785,49 @@
   "id": "k1",
   "clip": "0953",
   "t0": 58.525,
-  "t1": 62.425,
+  "t1": 62.458,
   "gap": 0.0,
-  "start": 51.0,
+  "start": 54.067,
   "text": "Jadi jumlah jeputan yang kita akan buat adalah sebanyak seribu",
   "words": [
    [
-    51.075,
+    54.142,
     "Jadi"
    ],
    [
-    51.435,
+    54.502,
     "jumlah"
    ],
    [
-    52.075,
+    55.142,
     "jeputan"
    ],
    [
-    52.575,
+    55.642,
     "yang"
    ],
    [
-    52.795,
+    55.862,
     "kita"
    ],
    [
-    53.095,
+    56.162,
     "akan"
    ],
    [
-    53.395,
+    56.462,
     "buat"
    ],
    [
-    53.575,
+    56.642,
     "adalah"
    ],
    [
-    53.935,
+    57.002,
     "sebanyak"
    ],
    [
-    54.415,
+    57.482,
     "seribu"
    ]
   ]
@@ -839,17 +836,17 @@
   "id": "k2",
   "clip": "0953",
   "t0": 62.86,
-  "t1": 63.827,
+  "t1": 63.86,
   "gap": 0.0,
-  "start": 54.9,
+  "start": 58.0,
   "text": "dua ratus.",
   "words": [
    [
-    54.9,
+    58.0,
     "dua"
    ],
    [
-    55.02,
+    58.12,
     "ratus."
    ]
   ]

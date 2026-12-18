@@ -29,10 +29,10 @@ def tw(seg, word, n=0):  # start of the n-th occurrence of a word
 
 
 VOICE_END = te("k2")
-TOTAL = round(VOICE_END + 3.2, 2)
-SC = [[0, ts("i1")], [ts("i1"), ts("q1")], [ts("q1"), tw("s1a", "adalah") - 0.02],
+TOTAL = round(VOICE_END + 2.9, 2)
+SC = [[0, ts("i1")], [ts("i1"), ts("q")], [ts("q"), tw("s1a", "adalah") - 0.02],
       [tw("s1a", "adalah") - 0.02, ts("k1") + 0.35], [ts("k1") + 0.35, VOICE_END + 0.55], [VOICE_END + 0.55, TOTAL]]
-ZOOMS = []  # [t0, t1, cx, cy, k]: punch in on a key point
+ZOOMS = []  # [t0, t1, cx, cy, k]: board punch-ins (unused now: they pushed content off the frame)
 
 
 def zoom(t0, t1, cx, cy, k=1.08):
@@ -50,9 +50,9 @@ def P(pts):
     return "M" + " L".join(f"{x:.1f},{y:.1f}" for x, y in pts)
 
 
-def text(sc, t0, t1, s, x, y, size, color=INK, font="brush", align="center", until=None, rot=0, maxw=960):
+def text(sc, t0, t1, s, x, y, size, color=INK, font="brush", align="center", until=None, rot=0, maxw=960, pop=0):
     els.append(dict(k="text", sc=sc, t0=t0, t1=t1, s=s, x=x, y=y, size=size, color=color,
-                    font=font, align=align, until=until, rot=rot, maxw=maxw))
+                    font=font, align=align, until=until, rot=rot, maxw=maxw, pop=pop))
 
 
 def path(sc, t0, t1, d, color=INK, w=7, until=None):
@@ -151,9 +151,8 @@ def hl(sc, t0, t1, x, y, w, h, color=YEL, until=None):
 # ---------------- 0 · HOOK (man: "Habis tu, makanan tak cukup macam mana Kak Sam?")
 photo(0, 0.0, 150, 150, 780, 975, -2)
 text(0, 0.1, 0.8, "MAKANAN", 540, 1300, 150)
-text(0, 0.85, 1.8, "TAK CUKUP?!", 540, 1475, 180, RED)
+text(0, 0.85, 1.8, "TAK CUKUP?!", 540, 1475, 180, RED, pop=1)
 wavy(0, 1.9, 2.3, 150, 930, 1515)
-zoom(2.0, SC[0][1] + 0.1, 540, 1380, 1.07)
 
 # ---------------- 1 · INTRO: topic promise + who's talking
 t = ts("i1")
@@ -166,18 +165,18 @@ hl(1, tw("i2", "untuk") - 0.05, tw("i2", "untuk") + 0.2, 205, 1510, 670, 82)
 text(1, tw("i2", "untuk"), tw("i2", "sana") + 0.2, "untuk bride-to-be", 540, 1572, 66, RED, "kalam")
 
 # ---------------- 2 · QUESTION + real case (research: Kosmo, 8 Jan 2023)
-t = ts("q1")
+t = ts("q")
+photo(2, t + 0.05, 270, 690, 540, 675, -1.5, until=te("q") + 0.15)
 box(2, t + 0.15, t + 0.55, 90, 200, 900, 420)
 text(2, t + 0.6, t + 1.3, "MACAM MANA NAK", 540, 370, 100)
-text(2, tw("q3", "kira"), tw("q3", "kira") + 0.8, "KIRA JEMPUTAN?", 540, 540, 124, RED)
-tn = te("q3") + 0.05
+text(2, tw("q", "kira"), tw("q", "kira") + 0.8, "KIRA JEMPUTAN?", 540, 540, 124, RED, pop=1)
+tn = te("q") + 0.05
 els.append(dict(k="news", sc=2, t0=tn, x=110, y=720, w=860, h=600, rot=-1.5,
                 head="KES SEBENAR", cap="Sumber: Kosmo, 8 Jan 2023"))
 text(2, tn + 0.2, tn + 0.85, "Tempah makanan 500 orang,", 540, 960, 66, INK, "kalam", maxw=760)
-text(2, tn + 0.95, tn + 1.65, "1,000 TETAMU DATANG!", 540, 1120, 112, RED, maxw=780)
+text(2, tn + 0.95, tn + 1.65, "1,000 TETAMU DATANG!", 540, 1120, 112, RED, maxw=780, pop=1)
 wavy(2, tn + 1.65, tn + 1.95, 200, 880, 1150, RED, 6, 7)
-zoom(tn + 1.0, tw("s1a", "tepat") - 0.3, 540, 1020, 1.1)
-text(2, tw("s1a", "tepat") - 0.15, tw("s1a", "tepat") + 0.7, "Kena kira TEPAT!", 540, 1500, 116, BLUE)
+text(2, tw("s1a", "tepat") - 0.15, tw("s1a", "tepat") + 0.7, "Kena kira TEPAT!", 540, 1500, 116, BLUE, pop=1)
 
 # ---------------- 3 · STEPS board (persistent step boxes on top)
 STEPS = [(40, "STEP 1", "SENARAI", BLUE, SC[3][0] + 0.12), (380, "STEP 2", "DARAB 3", RED, ts("s2a") + 0.08),
@@ -185,7 +184,7 @@ STEPS = [(40, "STEP 1", "SENARAI", BLUE, SC[3][0] + 0.12), (380, "STEP 2", "DARA
 for x, s1, s2, col, t0 in STEPS:
     box(3, t0, t0 + 0.3, x, 120, 320, 210)
     text(3, t0 + 0.32, t0 + 0.6, s1, x + 160, 200, 58, maxw=280)
-    text(3, t0 + 0.62, t0 + 1.02, s2, x + 160, 292, 70, col, maxw=280)
+    text(3, t0 + 0.62, t0 + 1.02, s2, x + 160, 292, 70, col, maxw=280, pop=1)
 
 # step 1: list everyone
 U1 = ts("s2a")
@@ -203,51 +202,50 @@ text(3, te("s1b") + 0.05, te("s1b") + 0.55, "SEMUA!", 810, 1130, 120, RED, until
 
 # step 2: x3
 U2 = ts("s3a")
-photo(3, ts("s2a") + 0.1, 60, 1200, 360, 450, -3, until=U2)
-text(3, tw("s2b", "500") - 0.05, tw("s2b", "500") + 0.55, "500 PAX", 320, 680, 185, INK, until=U2)
+photo(3, ts("s2a") + 0.1, 560, 1190, 440, 550, 2, until=U2)
+text(3, tw("s2b", "500") - 0.05, tw("s2b", "500") + 0.55, "500 PAX", 330, 680, 185, INK, until=U2, maxw=560)
 for i in range(3):
-    person(3, tw("s2b", "500") + 0.65 + i * 0.25, tw("s2b", "500") + 0.88 + i * 0.25, 600 + i * 165, 1220, 1.2, INK, 7, until=U2)
-text(3, tw("s2c", "3") - 0.4, tw("s2c", "3") + 0.15, "× 3", 830, 680, 185, RED, until=U2)
+    person(3, tw("s2b", "500") + 0.65 + i * 0.25, tw("s2b", "500") + 0.88 + i * 0.25, 135 + i * 150, 1290, 1.1, INK, 7, until=U2)
+text(3, tw("s2c", "3") - 0.4, tw("s2c", "3") + 0.15, "× 3", 820, 680, 185, RED, until=U2, pop=1)
 text(3, tw("s2c", "3") + 0.2, tw("s2c", "3") + 0.9, "1 jemputan ≈ 3 orang", 540, 805, 62, "#555555", "kalam", until=U2)
 t = tw("s2d", "1")
-text(3, t - 0.05, t + 0.55, "= 1,500", 540, 1070, 240, BLUE, until=U2)
+text(3, t - 0.05, t + 0.55, "= 1,500", 540, 1070, 240, BLUE, until=U2, pop=1)
 line(3, t + 0.55, t + 0.68, 260, 1110, 820, 1110, BLUE, 9, until=U2)
 line(3, t + 0.68, t + 0.8, 290, 1136, 790, 1136, BLUE, 7, until=U2)
-zoom(t + 0.7, U2 + 0.05, 540, 1000, 1.08)
 
 # step 3a: some guests won't come
 U3a = ts("w1")
+photo(3, ts("s3a") + 0.15, 300, 1050, 480, 600, -1.5, until=U3a)
 t = ts("s3a") + 1.1
 for i in range(5):
-    person(3, t + i * 0.12, t + 0.12 + i * 0.12, 150 + i * 195, 520, 1.3, INK, 7, until=U3a)
+    person(3, t + i * 0.12, t + 0.12 + i * 0.12, 140 + i * 180, 520, 1.3, INK, 7, until=U3a)
 tc = tw("s3c", "tak")
-cross(3, tc, tc + 0.3, 930, 620, 90, RED, 12, until=U3a)
-text(3, tc + 0.32, tc + 0.75, "tak datang", 900, 790, 60, RED, "kalam", until=U3a)
-text(3, tc + 0.8, tc + 1.35, "20%", 930, 920, 120, RED, until=U3a)
+cross(3, tc, tc + 0.3, 860, 620, 90, RED, 12, until=U3a)
+text(3, tc + 0.32, tc + 0.75, "tak datang", 860, 790, 60, RED, "kalam", until=U3a)
+text(3, tc + 0.8, tc + 1.35, "20%", 860, 920, 120, RED, until=U3a, pop=1)
 
 # step 3b: Kak Sam explains why (strong point, real footage)
 U3b = ts("s3d")
 photo(3, ts("w1") + 0.03, 190, 400, 700, 875, -1.5, until=U3b)
 t = tw("w1", "tak")
-text(3, t, t + 1.3, "TAK BOLEH 100% TEPAT", 540, 1415, 104, RED, until=U3b)
+text(3, t, t + 1.3, "TAK BOLEH 100% TEPAT", 540, 1415, 104, RED, until=U3b, pop=1)
 t = tw("w4b", "last")
 note(3, t - 0.2, 650, 370, 390, 250, 5, until=U3b)
 text(3, t - 0.05, t + 0.5, "LAST MINUTE", 845, 470, 66, INK, maxw=330, until=U3b, rot=5)
 text(3, t + 0.55, t + 1.1, "tak datang!", 845, 560, 64, RED, "kalam", until=U3b, rot=5)
-zoom(t, t + 1.6, 760, 520, 1.08)
 t = tw("w5", "memang")
-text(3, t - 0.1, t + 0.85, "Sebab tu TOLAK 20%", 540, 1545, 100, BLUE, until=U3b)
+text(3, t - 0.1, t + 0.85, "Sebab tu TOLAK 20%", 540, 1545, 100, BLUE, until=U3b, pop=1)
 
 # step 3c: the maths
 U3 = SC[3][1]
+photo(3, ts("s3d") + 0.1, 330, 1250, 420, 525, 1.5, until=U3)
 t = tw("s3d", "seribu")
 text(3, t - 0.05, tw("s3d", "persen") + 0.35, "1,500 − 20%", 540, 720, 165, INK, until=U3)
 text(3, tw("s3d", "persen") + 0.4, tw("s3d", "persen") + 1.2, "(biasanya ±80% je yang hadir)", 540, 845, 60, "#555555", "kalam", until=U3)
 t = tw("s3d", "seribu", 1)
-text(3, t - 0.1, t + 0.55, "= 1,200 PAX", 540, 1090, 205, RED, until=U3)
+text(3, t - 0.1, t + 0.55, "= 1,200 PAX", 540, 1090, 205, RED, until=U3, pop=1)
 hl(3, t + 0.55, t + 0.8, 110, 945, 860, 190, YEL, until=U3)
-ellipse(3, t + 0.6, t + 1.05, 540, 1030, 500, 150, RED, 9, until=U3)
-zoom(t + 0.6, U3, 540, 1000, 1.05)
+ellipse(3, t + 0.6, t + 1.05, 540, 1030, 480, 140, RED, 9, until=U3)
 
 # ---------------- 4 · RECAP formula
 t0r = SC[4][0]
@@ -260,10 +258,9 @@ for k, (t0, s_) in enumerate([(t0r + 0.85, "Senarai jemputan: 500"), (t0r + 1.6,
         arrow(4, t0 + 0.62, t0 + 0.74, 540, y0 + 156, 540, y0 + 210, INK, 6)
 t = tw("k2", "dua") - 0.45
 hl(4, t - 0.05, t + 0.2, 120, 1000, 840, 175, YEL)
-text(4, t, t + 0.7, "TEMPAH 1,200 PAX", 540, 1130, 140, GREEN, maxw=820)
-tick(4, t + 0.75, t + 1.05, 800, 1300, 2.0, GREEN, 12)
-photo(4, t0r + 0.1, 90, 1250, 300, 375, -3)
-zoom(t + 0.7, SC[4][1], 540, 1000, 1.05)
+text(4, t, t + 0.7, "TEMPAH 1,200 PAX", 540, 1130, 140, GREEN, maxw=820, pop=1)
+tick(4, t + 0.75, t + 1.05, 820, 1330, 2.0, GREEN, 12)
+photo(4, t0r + 0.1, 330, 1230, 420, 525, -1.5)
 
 # ---------------- 5 · END CARD (no CTA)
 t = SC[5][0]

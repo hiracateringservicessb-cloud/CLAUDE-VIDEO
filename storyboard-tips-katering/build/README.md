@@ -34,4 +34,4 @@ Gaya video contoh: tangan dengan marker melukis di papan putih, suara Kak Sam se
 1. `python3 cutE.py --render` (dalam folder kerja yang ada `raw/` dan `words*.json`): pilih perkataan paling lancar, buang gagap, potong footage 4:5 ke `editE/`. Kemudian tukar `editE/catE.mov` ke `remotion/public/tips/baseE.mp4` (`-an -g 30`) dan proses suara ke `editE/voiceE.wav`.
 2. Salin `editE/planE.json` ke `build/planE.json` (masa setiap perkataan), kemudian `python3 genE.py`: tulis `remotion/src/tipsKateringEData.json` (semua tulisan, garisan, gambar, nota).
 3. `npm run render:tipsE` dalam `remotion/`. Aset: `public/tips/wb/hand.png` (tangan marker, Canva), fon Caveat Brush dan Kalam (OFL).
-4. `python3 musicE.py editE/musicE.wav <total dari tipsKateringEData.json>` dan `python3 mixE.py editE ../../remotion/out/tips-katering-1-E-raw.mp4 ../output/tips-katering-1-versi-E3.mp4`.
+4. `python3 musicE.py editE/musicE.wav <total dari tipsKateringEData.json>` dan `python3 mixE.py editE ../../remotion/out/tips-katering-1-E-raw.mp4 ../output/tips-katering-1-versi-E4.mp4`.

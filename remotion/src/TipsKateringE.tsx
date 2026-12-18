@@ -157,8 +157,16 @@ const PenText: React.FC<{ e: El; t: number; i: number }> = ({ e, t, i }) => {
   if (p <= 0) return null;
   const L = layout(e);
   const id = `clipT${i}`;
+  // emphasis: once written, the word bounces in place (scale about its own centre, stays inside the frame)
+  let k = 1;
+  if ((e as unknown as { pop?: number }).pop && t > e.t1!) {
+    const u = t - e.t1!;
+    k = 1 + 0.1 * Math.sin(Math.min(u / 0.42, 1) * Math.PI) * Math.exp(-u * 1.5);
+  }
+  const cx = L.left + L.w / 2, cy = e.y! - L.size * 0.32;
+  const tr = [e.rot ? `rotate(${e.rot} ${e.x} ${e.y})` : "", k !== 1 ? `translate(${cx} ${cy}) scale(${k}) translate(${-cx} ${-cy})` : ""].join(" ").trim();
   return (
-    <g opacity={fadeUntil(e, t)} transform={e.rot ? `rotate(${e.rot} ${e.x} ${e.y})` : undefined}>
+    <g opacity={fadeUntil(e, t)} transform={tr || undefined}>
       <clipPath id={id}>
         <rect x={L.left - 12} y={e.y! - L.size * 1.25} width={(L.w + 24) * p} height={L.size * 1.75} />
       </clipPath>

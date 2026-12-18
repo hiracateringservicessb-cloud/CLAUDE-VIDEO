@@ -8,17 +8,17 @@ for f in ['words.json','words2.json','words3.json']: W.update(json.load(open(S+f
 CLIP={'1893':'IMG_1893.MOV','1868':'IMG_1868.mov','0953':'DJI_20260717_090953_312_video.mp4','0811':'DJI_20260717_090811_357_video.mp4',
  '1206':'DJI_20260717_091206_648_video.mp4','2114':'DJI_20260717_092114_075_video.mp4','2611':'DJI_20260717_092611_045_video.mp4'}
 # crop: cx, cy, w (fractions of display frame); output 1080x1350
-CROP={'1893':(0.50,0.48,0.85),'1868':(0.55,0.34,0.85),'0953':(0.47,0.435,0.60),'0811':(0.44,0.47,0.48),
- '1206':(0.48,0.435,0.60),'2114':(0.525,0.50,0.40),'2611':(0.45,0.44,0.60)}
-SEG=[ # id, clip, first word start, last word start, pause after (s) - pauses slow the pace so each point lands
+CROP={'1893':(0.50,0.48,0.85),'1868':(0.55,0.34,0.85),'0953':(0.47,0.40,0.48),'0811':(0.44,0.47,0.48),
+ '1206':(0.48,0.40,0.48),'2114':(0.525,0.50,0.40),'2611':(0.45,0.44,0.60)}
+SEG=[ # id, clip, first word start, last word start, pause after (s) - pauses only at sentence ends
  ('h','1893',0.48,2.72,0.55),
- ('i1','1868',3.80,6.40,0.3),('i2','1868',7.12,10.42,0.6),
- ('q1','0953',1.80,2.56,0),('q2','0953',3.08,3.26,0),('q3','0953',4.36,6.12,1.5),
- ('s1a','0811',8.16,12.20,0.15),('s1b','0953',20.80,22.34,0.8),
- ('s2a','0953',28.24,29.34,0),('s2b','0953',29.94,30.54,0.35),('s2c','0953',32.44,33.94,0.3),('s2d','0953',35.30,36.52,0.85),
- ('s3a','0953',40.44,40.44,0),('s3b','0953',43.52,43.52,0),('s3c','0953',44.54,46.02,0.55),
- ('w1','1206',9.52,12.48,0.15),('w2','1206',12.70,12.70,0),('w3','1206',14.76,15.54,0),('w4a','1206',16.60,18.14,0),('w4b','1206',18.82,19.90,0.35),('w5','1206',21.04,22.56,0.75),
- ('s3d','0953',53.64,57.66,0.9),('k1','0953',58.60,61.94,0),('k2','0953',62.86,62.98,0),
+ ('i1','1868',3.80,6.40,0.3),('i2','1868',7.12,12.30,0.6),
+ ('q','0953',1.80,6.12,1.1),
+ ('s1a','0811',8.16,12.20,0.12),('s1b','0953',20.80,22.34,0.65),
+ ('s2a','0953',28.24,29.34,0),('s2b','0953',29.94,30.54,0.35),('s2c','0953',32.44,34.24,0.3),('s2d','0953',35.30,36.52,0.7),
+ ('s3a','0953',40.44,40.44,0.1),('s3c','0953',44.54,46.02,0.55),
+ ('w1','1206',9.52,12.70,0),('w3','1206',14.76,15.54,0),('w4a','1206',16.60,18.14,0),('w4b','1206',18.82,19.90,0.35),('w5','1206',21.04,22.56,0.6),
+ ('s3d','0953',53.64,57.66,0.7),('k1','0953',58.60,61.94,0),('k2','0953',62.86,62.98,0),
 ]
 def words(c): return W[[k for k in W if k.startswith(CLIP[c].split('.')[0])][0]]
 def load(c):
@@ -52,7 +52,10 @@ for sid,c,ws,we,gap in SEG:
         run=run+1 if v<thr else 0
         if run>=14:
             t1=min(t1,wl[i1][0]+(q-run)*0.01+0.08); break
-    t1=t0+int((t1-t0)*30)/30; gap=round(gap*30)/30  # whole frames: keeps lips in sync after concat
+    import math
+    up=t0+math.ceil((t1-t0)*30)/30
+    t1=up if up<=nxt-0.02 else t0+int((t1-t0)*30)/30   # whole frames: keeps lips in sync after concat
+    gap=round(gap*30)/30
     plan.append(dict(id=sid,clip=c,t0=round(t0,3),t1=round(t1,3),gap=gap,start=round(T,3),text=' '.join(w[2].strip() for w in wl[i0:i1+1]),
         words=[[round(T+w[0]-t0,3),w[2].strip()] for w in wl if w[0]>=t0-0.02 and w[0]<t1]))
     T+=t1-t0+gap
@@ -66,7 +69,7 @@ if '--render' in sys.argv:
         vf=(f"crop=iw*{w}:iw*{w}*1.25:iw*{cx}-iw*{w}/2:ih*{cy}-iw*{w}*1.25/2,scale=1080:1350:flags=lanczos,fps=30,"
             "eq=saturation=1.08:contrast=1.04,format=yuv420p")
         d=p['t1']-p['t0']; dv=d+p['gap']
-        af=(f"aresample=48000,highpass=f=90,atrim=0:{d:.3f},afade=t=in:d=0.012,afade=t=out:st={d-0.02:.3f}:d=0.02,"
+        af=(f"aresample=48000,highpass=f=90,atrim=0:{d:.3f},afade=t=in:d=0.025,afade=t=out:st={d-0.06:.3f}:d=0.06,"
             f"apad=whole_dur={dv:.3f}")
         out=E+f'seg{k:02d}.mp4'
         subprocess.run(['ffmpeg','-v','error','-y','-ss',str(p['t0']),'-t',f'{d:.3f}','-i',R+CLIP[p['clip']],'-vf',vf+(f",tpad=stop_mode=clone:stop_duration={p['gap']:.3f}" if p['gap'] else ''),'-af',af,
