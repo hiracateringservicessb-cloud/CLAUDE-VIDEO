@@ -160,7 +160,7 @@ photo(1, t + 0.05, 180, 300, 720, 900, 1.5)
 text(1, t + 0.2, t + 0.95, "CARA KIRA PAX", 540, 205, 128, RED)
 text(1, tw("i1", "kak"), tw("i1", "kak") + 0.7, "KAK SAM", 540, 1370, 135)
 text(1, tw("i1", "katering"), tw("i1", "katering") + 0.65, "Katering Anda", 470, 1462, 64, BLUE, "kalam")
-els.append(dict(k="logo", sc=1, t0=tw("i1", "katering") + 0.7, x=770, y=1375, w=150))
+els.append(dict(k="logo", sc=1, t0=tw("i1", "katering") + 0.7, x=805, y=1320, w=165))
 hl(1, tw("i2", "untuk") - 0.05, tw("i2", "untuk") + 0.2, 205, 1510, 670, 82)
 text(1, tw("i2", "untuk"), tw("i2", "sana") + 0.2, "untuk bride-to-be", 540, 1572, 66, RED, "kalam")
 
@@ -264,10 +264,9 @@ photo(4, t0r + 0.1, 330, 1230, 420, 525, -1.5)
 
 # ---------------- 5 · END CARD (no CTA)
 t = SC[5][0]
-els.append(dict(k="logo", sc=5, t0=t + 0.15, x=360, y=470, w=360))
-text(5, t + 0.4, t + 1.0, "Katering Anda", 540, 1080, 130, INK)
-wavy(5, t + 1.0, t + 1.25, 250, 830, 1115, RED, 6, 7)
-text(5, t + 1.3, t + 1.85, "Kak Sam · Cara Kira PAX", 540, 1230, 62, BLUE, "kalam")
+els.append(dict(k="logo", sc=5, t0=t + 0.15, x=260, y=470, w=560))
+text(5, t + 0.45, t + 1.45, "Your Best Event Planner", 540, 1320, 112, "#0f6b2f", maxw=900, pop=1)
+wavy(5, t + 1.45, t + 1.75, 170, 910, 1362, "#d4a017", 7, 7)
 
 data = dict(total=TOTAL, voice_end=VOICE_END, scenes=SC, zooms=ZOOMS, els=els)
 json.dump(data, open(OUT, "w"), indent=0)

@@ -383,7 +383,7 @@ const Logo: React.FC<{ e: El; t: number }> = ({ e, t }) => {
   const a = popIn(t, e.t0);
   return (
     <Img
-      src={staticFile("hira-logo.png")}
+      src={staticFile("hira-catering-logo.png")}
       style={{
         position: "absolute",
         left: e.x,
