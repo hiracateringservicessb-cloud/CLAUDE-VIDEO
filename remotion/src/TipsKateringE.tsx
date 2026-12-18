@@ -116,22 +116,37 @@ const penPoint = (e: El, p: number) => {
   return rotPt(x, y, e.x!, e.y!, e.rot ?? 0);
 };
 
-// board transform for scene `sc` at time t: horizontal slide + slow push-in
+// board transform for scene `sc` at time t: horizontal slide + slow push-in + punch-in zooms
+const ZOOMS = (DATA as unknown as { zooms?: number[][] }).zooms ?? [];
+const zoomAt = (t: number) => {
+  for (const [a, b, cx, cy, k] of ZOOMS) {
+    if (t >= a - 0.01 && t <= b + 0.5) {
+      const zin = interpolate(t, [a, a + 0.55], [0, 1], { ...clamp, easing: eio });
+      const zout = interpolate(t, [b, b + 0.45], [1, 0], { ...clamp, easing: eio });
+      return { z: 1 + (k - 1) * Math.min(zin, zout), cx, cy };
+    }
+  }
+  return { z: 1, cx: W / 2, cy: H / 2 };
+};
 const board = (sc: number, t: number) => {
   const [s, e] = SCENES[sc];
   let dx = 0;
   if (sc > 0) dx = interpolate(t, [s - TR / 2, s + TR / 2], [W, 0], { ...clamp, easing: eio });
   if (sc < SCENES.length - 1) dx += interpolate(t, [e - TR / 2, e + TR / 2], [0, -W], { ...clamp, easing: eio });
   const k = interpolate(t, [s, e], [1, 1.03], clamp);
-  return { dx, k };
+  const { z, cx, cy } = zoomAt(t);
+  const sc_ = z * k;
+  const tx = (z * W * (1 - k)) / 2 + cx * (1 - z) + dx;
+  const ty = (z * H * (1 - k)) / 2 + cy * (1 - z);
+  return { s: sc_, tx, ty };
 };
 const visibleScene = (sc: number, t: number) => {
   const [s, e] = SCENES[sc];
   return t >= (sc > 0 ? s - TR / 2 : -1) && t <= (sc < SCENES.length - 1 ? e + TR / 2 : 1e9);
 };
 const toScreen = (sc: number, t: number, p: { x: number; y: number }) => {
-  const { dx, k } = board(sc, t);
-  return { x: W / 2 + (p.x - W / 2) * k + dx, y: H / 2 + (p.y - H / 2) * k };
+  const b = board(sc, t);
+  return { x: b.s * p.x + b.tx, y: b.s * p.y + b.ty };
 };
 const fadeUntil = (e: El, t: number) =>
   e.until ? interpolate(t, [e.until - 0.22, e.until], [1, 0], clamp) : 1;
@@ -431,13 +446,13 @@ const Hand: React.FC<{ t: number }> = ({ t }) => {
 
 // ---------- board ----------
 const Board: React.FC<{ sc: number; t: number }> = ({ sc, t }) => {
-  const { dx, k } = board(sc, t);
+  const b = board(sc, t);
   const els = ELS.map((e, i) => ({ e, i })).filter(({ e }) => e.sc === sc && (!e.until || t < e.until));
   const svgEls = els.filter(({ e }) => ["text", "path", "hl"].includes(e.k));
   const domBelow = els.filter(({ e }) => e.k === "photo" || e.k === "note" || e.k === "news");
   const domAbove = els.filter(({ e }) => e.k === "pill" || e.k === "logo");
   return (
-    <AbsoluteFill style={{ transform: `translateX(${dx}px) scale(${k})`, transformOrigin: "50% 50%" }}>
+    <AbsoluteFill style={{ transform: `translate(${b.tx}px, ${b.ty}px) scale(${b.s})`, transformOrigin: "0 0" }}>
       {domBelow.map(({ e, i }) =>
         e.k === "photo" ? <Photo key={i} e={e} t={t} /> : e.k === "news" ? <News key={i} e={e} t={t} /> : <Note key={i} e={e} t={t} />,
       )}

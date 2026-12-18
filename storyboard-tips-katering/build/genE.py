@@ -10,10 +10,35 @@ OUT = os.path.join(HERE, "../../remotion/src/tipsKateringEData.json")
 INK, RED, BLUE, GREEN, ORANGE = "#1c1c1c", "#e0342f", "#1f6fd6", "#25a244", "#f08a00"
 YEL = "#ffe04a"
 
-# board scenes [start, end]
-SC = [[0, 2.56], [2.56, 9.85], [9.85, 15.45], [15.45, 44.4], [44.4, 48.88], [48.88, 54.2]]
-TOTAL = 54.2
-VOICE_END = 51.62
+# word timings of the edited voice track (written by cutE.py)
+PLAN = {p["id"]: p for p in json.load(open(os.path.join(HERE, "planE.json")))}
+
+
+def ts(seg):  # segment start
+    return PLAN[seg]["start"]
+
+
+def te(seg):  # end of the spoken part of a segment
+    p = PLAN[seg]
+    return p["start"] + p["t1"] - p["t0"]
+
+
+def tw(seg, word, n=0):  # start of the n-th occurrence of a word
+    hits = [t for t, w in PLAN[seg]["words"] if w.lower().strip(",.?!").startswith(word.lower())]
+    return hits[n]
+
+
+VOICE_END = te("k2")
+TOTAL = round(VOICE_END + 3.2, 2)
+SC = [[0, ts("i1")], [ts("i1"), ts("q1")], [ts("q1"), tw("s1a", "adalah") - 0.02],
+      [tw("s1a", "adalah") - 0.02, ts("k1") + 0.35], [ts("k1") + 0.35, VOICE_END + 0.55], [VOICE_END + 0.55, TOTAL]]
+ZOOMS = []  # [t0, t1, cx, cy, k]: punch in on a key point
+
+
+def zoom(t0, t1, cx, cy, k=1.08):
+    ZOOMS.append([round(t0, 3), round(t1, 3), cx, cy, k])
+
+
 els = []
 
 
@@ -125,107 +150,128 @@ def hl(sc, t0, t1, x, y, w, h, color=YEL, until=None):
 
 # ---------------- 0 · HOOK (man: "Habis tu, makanan tak cukup macam mana Kak Sam?")
 photo(0, 0.0, 150, 150, 780, 975, -2)
-text(0, 0.12, 0.85, "MAKANAN", 540, 1300, 150)
-text(0, 0.9, 1.85, "TAK CUKUP?!", 540, 1475, 175, RED)
-wavy(0, 1.95, 2.4, 150, 930, 1515)
+text(0, 0.1, 0.8, "MAKANAN", 540, 1300, 150)
+text(0, 0.85, 1.8, "TAK CUKUP?!", 540, 1475, 180, RED)
+wavy(0, 1.9, 2.3, 150, 930, 1515)
+zoom(2.0, SC[0][1] + 0.1, 540, 1380, 1.07)
 
-# ---------------- 1 · INTRO (Kak Sam close-up)
-photo(1, 2.6, 180, 250, 720, 900, 1.5)
-text(1, 2.8, 3.4, "TIPS KATERING #1", 540, 175, 92, BLUE)
-text(1, 3.48, 4.25, "KAK SAM", 540, 1325, 135)
-text(1, 4.6, 5.3, "Katering Anda", 470, 1420, 64, BLUE, "kalam")
-els.append(dict(k="logo", sc=1, t0=5.3, x=770, y=1330, w=150))
-hl(1, 7.0, 7.25, 205, 1468, 670, 82)
-text(1, 7.05, 8.6, "untuk bride-to-be", 540, 1530, 66, RED, "kalam")
-text(1, 9.38, 9.8, "JOM!", 905, 330, 110, RED, rot=12)
+# ---------------- 1 · INTRO: topic promise + who's talking
+t = ts("i1")
+photo(1, t + 0.05, 180, 300, 720, 900, 1.5)
+text(1, t + 0.2, t + 0.95, "CARA KIRA PAX", 540, 205, 128, RED)
+text(1, tw("i1", "kak"), tw("i1", "kak") + 0.7, "KAK SAM", 540, 1370, 135)
+text(1, tw("i1", "katering"), tw("i1", "katering") + 0.65, "Katering Anda", 470, 1462, 64, BLUE, "kalam")
+els.append(dict(k="logo", sc=1, t0=tw("i1", "katering") + 0.7, x=770, y=1375, w=150))
+hl(1, tw("i2", "untuk") - 0.05, tw("i2", "untuk") + 0.2, 205, 1510, 670, 82)
+text(1, tw("i2", "untuk"), tw("i2", "sana") + 0.2, "untuk bride-to-be", 540, 1572, 66, RED, "kalam")
 
 # ---------------- 2 · QUESTION + real case (research: Kosmo, 8 Jan 2023)
-box(2, 10.0, 10.45, 90, 200, 900, 420)
-text(2, 10.5, 11.2, "MACAM MANA NAK", 540, 370, 100)
-text(2, 11.25, 12.0, "KIRA JEMPUTAN?", 540, 540, 124, RED)
-els.append(dict(k="news", sc=2, t0=11.9, x=110, y=720, w=860, h=600, rot=-1.5,
+t = ts("q1")
+box(2, t + 0.15, t + 0.55, 90, 200, 900, 420)
+text(2, t + 0.6, t + 1.3, "MACAM MANA NAK", 540, 370, 100)
+text(2, tw("q3", "kira"), tw("q3", "kira") + 0.8, "KIRA JEMPUTAN?", 540, 540, 124, RED)
+tn = te("q3") + 0.05
+els.append(dict(k="news", sc=2, t0=tn, x=110, y=720, w=860, h=600, rot=-1.5,
                 head="KES SEBENAR", cap="Sumber: Kosmo, 8 Jan 2023"))
-text(2, 12.1, 12.75, "Tempah makanan 500 orang,", 540, 960, 66, INK, "kalam", maxw=760)
-text(2, 12.8, 13.5, "1,000 TETAMU DATANG!", 540, 1120, 112, RED, maxw=780)
-wavy(2, 13.5, 13.8, 200, 880, 1150, RED, 6, 7)
-text(2, 13.95, 14.75, "Kena kira TEPAT!", 540, 1500, 110, BLUE)
+text(2, tn + 0.2, tn + 0.85, "Tempah makanan 500 orang,", 540, 960, 66, INK, "kalam", maxw=760)
+text(2, tn + 0.95, tn + 1.65, "1,000 TETAMU DATANG!", 540, 1120, 112, RED, maxw=780)
+wavy(2, tn + 1.65, tn + 1.95, 200, 880, 1150, RED, 6, 7)
+zoom(tn + 1.0, tw("s1a", "tepat") - 0.3, 540, 1020, 1.1)
+text(2, tw("s1a", "tepat") - 0.15, tw("s1a", "tepat") + 0.7, "Kena kira TEPAT!", 540, 1500, 116, BLUE)
 
 # ---------------- 3 · STEPS board (persistent step boxes on top)
-STEPS = [(40, "STEP 1", "SENARAI", BLUE, 15.6), (380, "STEP 2", "DARAB 3", RED, 20.55), (720, "STEP 3", "TOLAK 20%", GREEN, 26.33)]
+STEPS = [(40, "STEP 1", "SENARAI", BLUE, SC[3][0] + 0.12), (380, "STEP 2", "DARAB 3", RED, ts("s2a") + 0.08),
+         (720, "STEP 3", "TOLAK 20%", GREEN, ts("s3a") + 0.05)]
 for x, s1, s2, col, t0 in STEPS:
     box(3, t0, t0 + 0.3, x, 120, 320, 210)
     text(3, t0 + 0.32, t0 + 0.6, s1, x + 160, 200, 58, maxw=280)
     text(3, t0 + 0.62, t0 + 1.02, s2, x + 160, 292, 70, col, maxw=280)
 
-# step 1 main
-U1 = 20.46
-photo(3, 15.5, 600, 440, 420, 525, 3, until=U1)
-box(3, 16.7, 17.15, 55, 440, 500, 800, INK, 7, until=U1)
-box(3, 17.15, 17.3, 225, 416, 160, 50, INK, 6, until=U1)
-for k, (t0, s_) in enumerate([(17.38, "Keluarga"), (18.25, "Kenalan"), (19.42, "Kawan-kawan")]):
+# step 1: list everyone
+U1 = ts("s2a")
+photo(3, SC[3][0] + 0.08, 600, 440, 420, 525, 3, until=U1)
+t = SC[3][0] + 1.15
+box(3, t, t + 0.4, 55, 440, 500, 800, INK, 7, until=U1)
+box(3, t + 0.4, t + 0.52, 225, 416, 160, 50, INK, 6, until=U1)
+for k, (t0, s_) in enumerate([(max(t + 0.6, tw("s1a", "jemputan") - 0.1), "Keluarga"), (tw("s1b", "kenalan"), "Kenalan"),
+                              (tw("s1b", "kawan"), "Kawan-kawan")]):
     yy = 620 + k * 200
     tick(3, t0, t0 + 0.15, 100, yy - 20, 1.0, GREEN, 9, until=U1)
-    text(3, t0 + 0.15, t0 + 0.72, s_, 165, yy, 78, INK, "kalam", "left", until=U1, maxw=370)
-    line(3, t0 + 0.72, t0 + 0.82, 90, yy + 40, 520, yy + 40, "#9a9a9a", 3, until=U1)
-text(3, 19.95, 20.4, "SEMUA!", 810, 1130, 110, RED, until=U1)
+    text(3, t0 + 0.15, t0 + 0.75, s_, 165, yy, 78, INK, "kalam", "left", until=U1, maxw=370)
+    line(3, t0 + 0.75, t0 + 0.85, 90, yy + 40, 520, yy + 40, "#9a9a9a", 3, until=U1)
+text(3, te("s1b") + 0.05, te("s1b") + 0.55, "SEMUA!", 810, 1130, 120, RED, until=U1)
 
-# step 2 main
-U2 = 26.25
-photo(3, 20.55, 60, 1200, 360, 450, -3, until=U2)
-text(3, 22.1, 22.65, "500 PAX", 320, 680, 185, INK, until=U2)
+# step 2: x3
+U2 = ts("s3a")
+photo(3, ts("s2a") + 0.1, 60, 1200, 360, 450, -3, until=U2)
+text(3, tw("s2b", "500") - 0.05, tw("s2b", "500") + 0.55, "500 PAX", 320, 680, 185, INK, until=U2)
 for i in range(3):
-    person(3, 22.72 + i * 0.25, 22.95 + i * 0.25, 600 + i * 165, 1220, 1.2, INK, 7, until=U2)
-text(3, 23.55, 24.15, "× 3", 830, 680, 185, RED, until=U2)
-text(3, 24.2, 24.95, "1 jemputan ≈ 3 orang", 540, 805, 60, "#555555", "kalam", until=U2)
-text(3, 25.3, 25.85, "= 1,500", 540, 1070, 240, BLUE, until=U2)
-line(3, 25.85, 25.98, 260, 1110, 820, 1110, BLUE, 9, until=U2)
-line(3, 25.98, 26.1, 290, 1136, 790, 1136, BLUE, 7, until=U2)
+    person(3, tw("s2b", "500") + 0.65 + i * 0.25, tw("s2b", "500") + 0.88 + i * 0.25, 600 + i * 165, 1220, 1.2, INK, 7, until=U2)
+text(3, tw("s2c", "3") - 0.4, tw("s2c", "3") + 0.15, "× 3", 830, 680, 185, RED, until=U2)
+text(3, tw("s2c", "3") + 0.2, tw("s2c", "3") + 0.9, "1 jemputan ≈ 3 orang", 540, 805, 62, "#555555", "kalam", until=U2)
+t = tw("s2d", "1")
+text(3, t - 0.05, t + 0.55, "= 1,500", 540, 1070, 240, BLUE, until=U2)
+line(3, t + 0.55, t + 0.68, 260, 1110, 820, 1110, BLUE, 9, until=U2)
+line(3, t + 0.68, t + 0.8, 290, 1136, 790, 1136, BLUE, 7, until=U2)
+zoom(t + 0.7, U2 + 0.05, 540, 1000, 1.08)
 
 # step 3a: some guests won't come
-U3a = 28.8
+U3a = ts("w1")
+t = ts("s3a") + 1.1
 for i in range(5):
-    person(3, 27.35 + i * 0.12, 27.47 + i * 0.12, 150 + i * 195, 520, 1.3, INK, 7, until=U3a)
-cross(3, 28.02, 28.3, 930, 620, 90, RED, 12, until=U3a)
-text(3, 28.32, 28.72, "tak datang", 900, 790, 56, RED, "kalam", until=U3a)
+    person(3, t + i * 0.12, t + 0.12 + i * 0.12, 150 + i * 195, 520, 1.3, INK, 7, until=U3a)
+tc = tw("s3c", "tak")
+cross(3, tc, tc + 0.3, 930, 620, 90, RED, 12, until=U3a)
+text(3, tc + 0.32, tc + 0.75, "tak datang", 900, 790, 60, RED, "kalam", until=U3a)
+text(3, tc + 0.8, tc + 1.35, "20%", 930, 920, 120, RED, until=U3a)
 
 # step 3b: Kak Sam explains why (strong point, real footage)
-U3b = 39.41
-photo(3, 28.85, 190, 400, 700, 875, -1.5, until=U3b)
-text(3, 30.25, 31.65, "TAK BOLEH 100% TEPAT", 540, 1415, 104, RED, until=U3b)
-note(3, 35.55, 650, 370, 390, 250, 5, until=U3b)
-text(3, 35.7, 36.25, "LAST MINUTE", 845, 470, 66, INK, maxw=330, until=U3b, rot=5)
-text(3, 36.3, 36.85, "tak datang!", 845, 560, 64, RED, "kalam", until=U3b, rot=5)
-text(3, 38.1, 39.05, "Sebab tu TOLAK 20%", 540, 1545, 96, BLUE, until=U3b)
+U3b = ts("s3d")
+photo(3, ts("w1") + 0.03, 190, 400, 700, 875, -1.5, until=U3b)
+t = tw("w1", "tak")
+text(3, t, t + 1.3, "TAK BOLEH 100% TEPAT", 540, 1415, 104, RED, until=U3b)
+t = tw("w4b", "last")
+note(3, t - 0.2, 650, 370, 390, 250, 5, until=U3b)
+text(3, t - 0.05, t + 0.5, "LAST MINUTE", 845, 470, 66, INK, maxw=330, until=U3b, rot=5)
+text(3, t + 0.55, t + 1.1, "tak datang!", 845, 560, 64, RED, "kalam", until=U3b, rot=5)
+zoom(t, t + 1.6, 760, 520, 1.08)
+t = tw("w5", "memang")
+text(3, t - 0.1, t + 0.85, "Sebab tu TOLAK 20%", 540, 1545, 100, BLUE, until=U3b)
 
 # step 3c: the maths
-U3 = 44.4
-text(3, 39.9, 41.6, "1,500 − 20%", 540, 720, 165, INK, until=U3)
-text(3, 41.7, 42.6, "(biasanya ±80% je yang hadir)", 540, 840, 54, "#555555", "kalam", until=U3)
-text(3, 42.95, 43.55, "= 1,200 PAX", 540, 1080, 205, RED, until=U3)
-hl(3, 43.55, 43.8, 110, 935, 860, 190, YEL, until=U3)
-ellipse(3, 43.6, 44.05, 540, 1020, 500, 150, RED, 9, until=U3)
+U3 = SC[3][1]
+t = tw("s3d", "seribu")
+text(3, t - 0.05, tw("s3d", "persen") + 0.35, "1,500 − 20%", 540, 720, 165, INK, until=U3)
+text(3, tw("s3d", "persen") + 0.4, tw("s3d", "persen") + 1.2, "(biasanya ±80% je yang hadir)", 540, 845, 60, "#555555", "kalam", until=U3)
+t = tw("s3d", "seribu", 1)
+text(3, t - 0.1, t + 0.55, "= 1,200 PAX", 540, 1090, 205, RED, until=U3)
+hl(3, t + 0.55, t + 0.8, 110, 945, 860, 190, YEL, until=U3)
+ellipse(3, t + 0.6, t + 1.05, 540, 1030, 500, 150, RED, 9, until=U3)
+zoom(t + 0.6, U3, 540, 1000, 1.05)
 
 # ---------------- 4 · RECAP formula
-text(4, 44.55, 45.2, "FORMULA KAK SAM", 540, 230, 112, BLUE)
-for k, (t0, s_) in enumerate([(45.25, "Senarai jemputan: 500"), (46.0, "× 3 orang = 1,500"), (46.75, "− 20% tak datang")]):
+t0r = SC[4][0]
+text(4, t0r + 0.1, t0r + 0.75, "FORMULA KAK SAM", 540, 230, 112, BLUE)
+for k, (t0, s_) in enumerate([(t0r + 0.85, "Senarai jemputan: 500"), (t0r + 1.6, "× 3 orang = 1,500"), (t0r + 2.35, "− 20% tak datang")]):
     y0 = 320 + k * 215
     box(4, t0, t0 + 0.22, 160, y0, 760, 150, INK, 6)
     text(4, t0 + 0.22, t0 + 0.62, s_, 540, y0 + 98, 70, INK, "kalam", maxw=700)
     if k < 2:
         arrow(4, t0 + 0.62, t0 + 0.74, 540, y0 + 156, 540, y0 + 210, INK, 6)
-hl(4, 47.35, 47.6, 120, 1000, 840, 175, YEL)
-text(4, 47.4, 48.05, "TEMPAH 1,200 PAX", 540, 1130, 140, GREEN, maxw=820)
-tick(4, 48.1, 48.4, 800, 1300, 2.0, GREEN, 12)
-photo(4, 44.5, 90, 1250, 300, 375, -3)
+t = tw("k2", "dua") - 0.45
+hl(4, t - 0.05, t + 0.2, 120, 1000, 840, 175, YEL)
+text(4, t, t + 0.7, "TEMPAH 1,200 PAX", 540, 1130, 140, GREEN, maxw=820)
+tick(4, t + 0.75, t + 1.05, 800, 1300, 2.0, GREEN, 12)
+photo(4, t0r + 0.1, 90, 1250, 300, 375, -3)
+zoom(t + 0.7, SC[4][1], 540, 1000, 1.05)
 
-# ---------------- 5 · CTA + end
-photo(5, 48.95, 240, 210, 600, 750, 2)
-text(5, 49.2, 50.1, "NAK TIPS LAGI?", 540, 1110, 120)
-text(5, 50.9, 51.55, 'KOMEN "PART 2"', 500, 1270, 128, RED)
-arrow(5, 51.55, 51.9, 860, 1310, 960, 1450, RED, 9)
-els.append(dict(k="logo", sc=5, t0=52.0, x=440, y=1340, w=200))
-text(5, 52.1, 52.9, "Kak Sam · Katering Anda", 540, 1610, 58, INK, "kalam")
+# ---------------- 5 · END CARD (no CTA)
+t = SC[5][0]
+els.append(dict(k="logo", sc=5, t0=t + 0.15, x=360, y=470, w=360))
+text(5, t + 0.45, t + 1.2, "Katering Anda", 540, 1080, 130, INK)
+wavy(5, t + 1.2, t + 1.5, 250, 830, 1115, RED, 6, 7)
+text(5, t + 1.55, t + 2.25, "Kak Sam · Cara Kira PAX", 540, 1230, 62, BLUE, "kalam")
 
-data = dict(total=TOTAL, voice_end=VOICE_END, scenes=SC, els=els)
+data = dict(total=TOTAL, voice_end=VOICE_END, scenes=SC, zooms=ZOOMS, els=els)
 json.dump(data, open(OUT, "w"), indent=0)
 print("wrote", OUT, len(els), "elements")

@@ -80,8 +80,12 @@ for e in DATA["els"]:
         put(SPARK, e["t0"] + 0.05, 0.12)
 for s, _ in DATA["scenes"][1:]:
     put(WHOOSH, s - 0.2, 0.16)
-for t, g in [(13.45, 0.16), (43.55, 0.22), (48.1, 0.2)]:  # 1,000 TETAMU / = 1,200 PAX / recap tick
-    put(DING, t, g)
+# ding on the key numbers: "1,000 TETAMU", "= 1,200 PAX", recap tick
+for e in DATA["els"]:
+    if e["k"] == "text" and e["s"] in ("1,000 TETAMU DATANG!", "= 1,200 PAX", "= 1,500"):
+        put(DING, e["t1"] - 0.05, 0.18)
+    if e["k"] == "path" and e["sc"] == 4 and e["t0"] > DATA["scenes"][4][0] + 2.5 and e["color"] == "#25a244":
+        put(DING, e["t0"], 0.18)
 
 V = np.zeros((N, 2))
 V[: min(N, len(voice))] = voice[:N]
