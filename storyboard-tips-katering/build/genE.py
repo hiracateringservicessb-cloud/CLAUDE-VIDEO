@@ -196,9 +196,9 @@ for k, (t0, s_) in enumerate([(max(t + 0.6, tw("s1a", "jemputan") - 0.1), "Kelua
                               (tw("s1b", "kawan"), "Kawan-kawan")]):
     yy = 620 + k * 200
     tick(3, t0, t0 + 0.15, 100, yy - 20, 1.0, GREEN, 9, until=U1)
-    text(3, t0 + 0.15, t0 + 0.75, s_, 165, yy, 78, INK, "kalam", "left", until=U1, maxw=370)
-    line(3, t0 + 0.75, t0 + 0.85, 90, yy + 40, 520, yy + 40, "#9a9a9a", 3, until=U1)
-text(3, te("s1b") + 0.05, te("s1b") + 0.55, "SEMUA!", 810, 1130, 120, RED, until=U1)
+    text(3, t0 + 0.15, t0 + 0.6, s_, 165, yy, 78, INK, "kalam", "left", until=U1, maxw=370)
+    line(3, t0 + 0.6, t0 + 0.7, 90, yy + 40, 520, yy + 40, "#9a9a9a", 3, until=U1)
+text(3, tw("s1b", "kawan") + 0.72, tw("s1b", "kawan") + 1.12, "SEMUA!", 810, 1130, 120, RED, until=U1)
 
 # step 2: x3
 U2 = ts("s3a")
@@ -214,7 +214,7 @@ line(3, t + 0.55, t + 0.68, 260, 1110, 820, 1110, BLUE, 9, until=U2)
 line(3, t + 0.68, t + 0.8, 290, 1136, 790, 1136, BLUE, 7, until=U2)
 
 # step 3a: some guests won't come
-U3a = ts("w1")
+U3a = tw("w1", "tak") - 0.1
 photo(3, ts("s3a") + 0.15, 300, 1050, 480, 600, -1.5, until=U3a)
 t = ts("s3a") + 1.1
 for i in range(5):
@@ -226,7 +226,7 @@ text(3, tc + 0.8, tc + 1.35, "20%", 860, 920, 120, RED, until=U3a, pop=1)
 
 # step 3b: Kak Sam explains why (strong point, real footage)
 U3b = ts("s3d")
-photo(3, ts("w1") + 0.03, 190, 400, 700, 875, -1.5, until=U3b)
+photo(3, U3a + 0.03, 190, 400, 700, 875, -1.5, until=U3b)
 t = tw("w1", "tak")
 text(3, t, t + 1.3, "TAK BOLEH 100% TEPAT", 540, 1415, 104, RED, until=U3b, pop=1)
 t = tw("w4b", "last")
@@ -265,9 +265,9 @@ photo(4, t0r + 0.1, 330, 1230, 420, 525, -1.5)
 # ---------------- 5 · END CARD (no CTA)
 t = SC[5][0]
 els.append(dict(k="logo", sc=5, t0=t + 0.15, x=360, y=470, w=360))
-text(5, t + 0.45, t + 1.2, "Katering Anda", 540, 1080, 130, INK)
-wavy(5, t + 1.2, t + 1.5, 250, 830, 1115, RED, 6, 7)
-text(5, t + 1.55, t + 2.25, "Kak Sam · Cara Kira PAX", 540, 1230, 62, BLUE, "kalam")
+text(5, t + 0.4, t + 1.0, "Katering Anda", 540, 1080, 130, INK)
+wavy(5, t + 1.0, t + 1.25, 250, 830, 1115, RED, 6, 7)
+text(5, t + 1.3, t + 1.85, "Kak Sam · Cara Kira PAX", 540, 1230, 62, BLUE, "kalam")
 
 data = dict(total=TOTAL, voice_end=VOICE_END, scenes=SC, zooms=ZOOMS, els=els)
 json.dump(data, open(OUT, "w"), indent=0)
