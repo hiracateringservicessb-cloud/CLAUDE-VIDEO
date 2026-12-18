@@ -17,3 +17,12 @@ Sama seperti di atas, tetapi guna `cutB.py` (hasilnya disalin ke `remotion/publi
 4. `python3 mixC.py ../../remotion/out/tips-katering-1-C-raw.mp4 akhir-C.mp4`: suara, muzik dengan sidechain ducking, dan SFX, dinormalkan ke −14 LUFS.
 
 Kapsyen dan masa Versi C ada dalam `remotion/src/tipsKateringCData.ts`, dan grafik dalam `remotion/src/TipsKateringC.tsx`.
+
+## Versi D (57 s, bersih & premium)
+
+1. `python3 cutD.py` memotong 10 segmen dengan gred warna hangat (saturasi rendah sedikit, highlight kekuningan), ditambah 3.5 s kad akhir hitam. Encode semula `editD/base.mp4` (`-g 30`) dan salin hasilnya ke `remotion/public/tips/baseD.mp4`.
+2. B-roll AI (ElevenLabs, gpt-image-2.5, 2K) ada di `remotion/public/tips/broll/`: `kosong.png` (hidangan habis), `jemputan.png` (kad jemputan) dan `keluarga.png` (keluarga 3 orang). Setiap satu dilabel "Gambar hiasan" dalam video.
+3. Muzik: ElevenLabs Music v2.5, instrumental 62 s (`musicD.mp3`, tidak disimpan dalam git kerana saiznya).
+4. `npm run render:tipsD`, kemudian `python3 mixD.py ../../remotion/out/tips-katering-1-D-raw.mp4 akhir-D.mp4`.
+
+Fon: Playfair Display dan Montserrat (fail tempatan di `remotion/public/fonts/`).

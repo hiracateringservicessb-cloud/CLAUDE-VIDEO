@@ -5,6 +5,7 @@ import { TipsKatering, TipsKateringB } from "./TipsKatering";
 import { CFG_A, CFG_B } from "./tipsKateringData";
 import { TipsKateringC } from "./TipsKateringC";
 import { TOTAL_C } from "./tipsKateringCData";
+import { TipsKateringD, TOTAL_D } from "./TipsKateringD";
 import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
 import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
 
@@ -70,6 +71,15 @@ export const RemotionRoot: React.FC = () => {
         id="TipsKateringC"
         component={TipsKateringC}
         durationInFrames={Math.floor(TOTAL_C * 30)}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+      {/* Tips Katering #1 (Versi D): clean / premium, AI B-roll, music */}
+      <Composition
+        id="TipsKateringD"
+        component={TipsKateringD}
+        durationInFrames={Math.floor(TOTAL_D * 30)}
         fps={30}
         width={1080}
         height={1920}
