@@ -88,12 +88,12 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 - **9:16 (1080×1920, Reels/TikTok/Shorts)**: Remotion `HiraLogoReveal916` → `npm run render:hira916`; HyperFrames `hyperframes-hira-916/`
 - Logo: `remotion/public/hira-logo.png`, `hyperframes-hira/assets/hira-logo.png`
 
-## Intro staf gaya World Cup (`PlayerIntro`, 9:16, 6 s)
+## Intro staf gaya World Cup (`PlayerIntro`, 9:16, 4.2 s)
 
 Gaya diambil daripada `analysis/CHADI-RIAD-ANALYSIS.md`. Lapisan imej (klip staf, latar) dan hasil render
 **tidak** disimpan dalam repo ini kerana ia public. `remotion/scripts/player_intro_layers.py` membina lapisan
-daripada frame + matte, `player_intro_sfx.py` menjana bunyi. Nama dan jawatan ialah props komposisi.
-Font League Spartan dan emoji Noto (`1F440.svg`, `1F929.svg`) perlu berada dalam `remotion/public/player-intro/`.
+daripada frame + matte, `player_intro_sfx.py` menjana bunyi. Nama ialah prop komposisi.
+Font League Spartan perlu berada dalam `remotion/public/player-intro/`.
 
 ## Output yang dirender
 

@@ -6,7 +6,7 @@ fg : frames_dir = subject frames (60 fps), alpha_dir = mattes -> out/fg (graded,
 import sys, glob, os, cv2, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1)
-MODE,F,A,OUT=sys.argv[1:5]; N=182; DROP=84
+MODE,F,A,OUT=sys.argv[1:5]; N=182 if sys.argv[1]=='bg' else 126
 fs=sorted(glob.glob(F+'/*'))
 def bg(i):
     x=cv2.imread(fs[i]); cv2.imwrite(f'{OUT}/bg/{i:03d}.jpg',cv2.resize(x,(1080,1920),interpolation=cv2.INTER_CUBIC),[1,93])
@@ -56,8 +56,8 @@ def light(x,a):
     x+= x*(np.clip(.55-u,0,1)*np.array([-.06,.02,.18])+np.clip(u-.45,0,1)*np.array([.20,.10,-.08]))
     return np.clip(x,0,1)
 def src(i):
-    # skip the long blink; arms cross at 1:1, then ease into slow motion
-    return float(np.interp(i,[0,24,DROP,N-1],[29,53,88,136]))
+    # 60 fps source on a 30 fps timeline: arms cross in real time, then half speed into the smile
+    return float(np.interp(i,[0,16,42,N-1],[29,61,90,136]))
 def fg(i):
     p=min(src(i),136.); n=int(p); r=p-n
     x,a=load(n)
