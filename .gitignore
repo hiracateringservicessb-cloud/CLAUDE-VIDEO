@@ -6,3 +6,7 @@ threejs/dist/
 .DS_Store
 /hyperframes-hira/.hyperframes/
 /hyperframes-hira-916/.hyperframes/
+
+# PlayerIntro: staff footage and renders stay out of the public repo
+remotion/public/player-intro/
+remotion/out/player-intro*

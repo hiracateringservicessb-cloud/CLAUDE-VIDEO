@@ -1,12 +1,23 @@
 import { Composition } from "remotion";
 import { HexTunnel } from "./HexTunnel";
 import { HiraLogoReveal } from "./HiraLogoReveal";
+import { PlayerIntro, INTRO_FPS, INTRO_FRAMES } from "./PlayerIntro";
 import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
 import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* World-Cup style staff intro, vertical 9:16 */}
+      <Composition
+        id="PlayerIntro"
+        component={PlayerIntro}
+        durationInFrames={INTRO_FRAMES}
+        fps={INTRO_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ name: "Nama", role: "Jawatan" }}
+      />
       {/* One seamless loop: 36 frames @ 25 fps = 1.44 s (same as the GIF) */}
       <Composition
         id="HexTunnelLoop"
