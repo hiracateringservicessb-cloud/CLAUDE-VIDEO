@@ -14,7 +14,7 @@ import {
 export const INTRO_FPS = 30;
 export const INTRO_FRAMES = 126; // 9 beats of 14 frames (~129 BPM)
 const DROP = 42; // name reveal
-const CLOSE = 70; // close-up
+const CLOSE = 70; // name in front
 const FINAL = 98; // poster shot
 
 export type PlayerIntroProps = { name: string };
@@ -34,7 +34,7 @@ const font = { fontFamily: "LeagueSpartan", fontWeight: 900, lineHeight: 1, whit
 const METAL =
   "linear-gradient(180deg, #FFFDE8 14%, #FFE75A 30%, #FFC400 45%, #B96A00 50%, #F7A800 56%, #FFE13A 70%, #FFF7C0 84%)";
 
-/** Extruded gold lettering. Letters slam in one after another from frame `at`. */
+/** Extruded gold lettering. Letters snap in from above and below, one after another, from frame `at`. */
 const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number }> = ({ text, size, at, skew = 0 }) => {
   const frame = useCurrentFrame();
   const t = frame - at;
@@ -48,11 +48,11 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
     <div style={{ ...font, fontSize: size, display: "flex", transform: `skewX(${skew}deg)` }}>
       {[...text].map((c, i) => {
         const k = t - i * 0.7;
-        const s = interpolate(k, [0, 3, 5, 8], [2.1, 0.94, 1.03, 1], clamp);
+        const y = interpolate(k, [0, 3, 5, 8], [0.9, -0.07, 0.03, 0], clamp) * (i % 2 ? -size : size);
         // sweep position expressed in this letter's own box
         const local = (sweep - (i / text.length) * 100) * text.length;
         return (
-          <span key={i} style={{ position: "relative", scale: String(s), opacity: interpolate(k, [-1, 1], [0, 1], clamp) }}>
+          <span key={i} style={{ position: "relative", translate: `0 ${y}px`, opacity: interpolate(k, [-1, 1], [0, 1], clamp) }}>
             <span
               style={{
                 color: "#8a4a00",
@@ -112,11 +112,8 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
   const u = frame - cut; // frames since the last cut
   const hard = shot === 1 ? 1 : 0.55; // the drop hits hardest
 
-  // vertical zoom-blur on every cut
-  const blurY = shot ? hard * interpolate(u, [0, 1, 3, 5, 7], [170, 110, 45, 12, 0], clamp) : 0;
-  const zoom = shot ? 1 + hard * interpolate(u, [0, 1, 3, 5, 7], [1.5, 0.6, 0.18, 0.05, 0], clamp) : 1;
-  const bounceY = shot ? hard * interpolate(u, [0, 1, 2, 3, 5, 7], [-150, -110, 80, -45, 14, 0], clamp) : 0;
-  const tilt = shot && u === 0 ? (shot === 2 ? -8 : 8) : 0;
+  // every cut: flash + short vertical smear. No camera zoom anywhere, framing stays constant.
+  const blurY = shot ? hard * interpolate(u, [0, 1, 3, 5, 7], [120, 80, 34, 9, 0], clamp) : 0;
 
   const s = t / INTRO_FPS;
   const w = 2 * Math.PI;
@@ -125,13 +122,6 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
   const shakeY = amp * (7 * Math.sin(w * 3.8 * s + 0.6) + 4 * Math.sin(w * 6 * s + 2));
   const shakeR = amp * 0.4 * Math.sin(w * 1.8 * s);
   const beat = dropped ? Math.exp(-(t % 14) / 3.5) : Math.exp(-(frame % 14) / 4) * 0.5;
-
-  const cam = [
-    interpolate(frame, [0, DROP], [1.02, 1.13], { ...clamp, easing: Easing.in(Easing.quad) }),
-    interpolate(u, [0, 28], [1.07, 1.12]),
-    interpolate(u, [0, 28], [1.42, 1.54]),
-    interpolate(u, [0, 28], [1.12, 1.07]),
-  ][shot];
 
   const flash = shot ? hard * interpolate(u, [0, 1, 6], [0.8, 0.4, 0], clamp) : interpolate(frame, [0, 5], [0.55, 0], clamp);
   const bgFrame = Math.min(181, Math.round(frame * 1.4));
@@ -151,7 +141,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
 
       <AbsoluteFill
         style={{
-          transform: `translate(${shakeX}px, ${shakeY + bounceY}px) rotate(${shakeR + tilt}deg) scale(${zoom * (amp ? 1.025 : 1)})`,
+          transform: `translate(${shakeX}px, ${shakeY}px) rotate(${shakeR}deg) scale(1.03)`,
           filter: blurY > 0 ? "url(#smear)" : undefined,
         }}
       >
@@ -162,7 +152,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
               width: "100%",
               height: "100%",
               filter: `brightness(${(dropped ? 1.45 : 1.15) + 0.4 * beat})`,
-              scale: String(shot === 2 ? 1.5 : 1.12),
+              scale: "1.12",
             }}
           />
 
@@ -174,7 +164,6 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
                   fontSize: 1080,
                   color: `rgba(255,190,20,${interpolate(lt, [0, 3], [0.55, 0.05], clamp)})`,
                   WebkitTextStroke: "7px #FFCB2E",
-                  scale: String(interpolate(lt, [0, step], [1.12, 0.98])),
                   opacity: interpolate(lt, [0, 1, step], [0.6, 1, 0.55], clamp),
                   filter: "drop-shadow(0 0 30px rgba(255,130,0,0.85))",
                 }}
@@ -208,7 +197,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
                   scale: `1 ${1 + 5 * beat}`,
                 }}
               />
-              <AbsoluteFill style={{ alignItems: "center", top: 328, scale: String(1 + 0.035 * beat) , transformOrigin: "50% 120px" }}>
+              <AbsoluteFill style={{ alignItems: "center", top: 328 }}>
                 <GoldName text={text} size={172} at={cut + 1} />
               </AbsoluteFill>
             </>
@@ -220,8 +209,8 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
               position: "absolute",
               width: "100%",
               height: "100%",
-              transformOrigin: shot === 2 ? "46% 52%" : "50% 100%",
-              scale: String(cam * (1 + 0.012 * beat)),
+              transformOrigin: "50% 100%",
+              scale: "1.06",
             }}
           />
           <AbsoluteFill
@@ -231,16 +220,16 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
           <AbsoluteFill
             style={{
               mixBlendMode: "screen",
-              maskImage: `radial-gradient(ellipse ${shot === 2 ? "360px 430px" : "250px 300px"} at 47% 41%, transparent 70%, #000 100%)`,
+              maskImage: `radial-gradient(ellipse 250px 300px at 47% 41%, transparent 70%, #000 100%)`,
             }}
           >
             <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
           </AbsoluteFill>
 
-          {/* close-up: the name moves in front of the subject */}
+          {/* second shot: the name moves in front of the subject */}
           {shot === 2 ? (
             <AbsoluteFill
-              style={{ alignItems: "center", top: 1275, rotate: "-5deg", translate: `${interpolate(u, [0, 28], [-14, 14])}px 0`, scale: String(1 + 0.035 * beat) , transformOrigin: "50% 110px" }}
+              style={{ alignItems: "center", top: 1275, rotate: "-5deg", transformOrigin: "50% 110px", translate: `${interpolate(u, [0, 28], [-14, 14])}px 0` }}
             >
               <GoldName text={text} size={174} at={cut + 1} skew={-9} />
             </AbsoluteFill>
