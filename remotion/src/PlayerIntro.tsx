@@ -14,8 +14,8 @@ export const INTRO_FPS = 30;
 export const INTRO_FRAMES = 126; // 9 beats of 14 frames (~129 BPM)
 const DROP = 42; // the one big hit: logo lights up, name lands
 
-/** `clip`: folder in public/player-intro with the cut-out frames. `size`: lettering size, `scale`: subject scale. */
-export type PlayerIntroProps = { name: string; clip: string; size: number; scale: number };
+/** `clip`: folder in public/player-intro with the cut-out frames. `size`: lettering size, `scale`: subject scale, `face`: where embers stay away. */
+export type PlayerIntroProps = { name: string; clip: string; size: number; scale: number; face: string };
 
 const dir = (f: string) => staticFile(`player-intro/${f}`);
 const pad = (n: number) => String(n).padStart(3, "0");
@@ -78,7 +78,7 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scale }) => {
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scale, face }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -155,7 +155,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scal
         <AbsoluteFill
           style={{
             mixBlendMode: "screen",
-            maskImage: "radial-gradient(ellipse 250px 300px at 47% 41%, transparent 70%, #000 100%)",
+            maskImage: `radial-gradient(ellipse 250px 300px at ${face}, transparent 70%, #000 100%)`,
           }}
         >
           <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
