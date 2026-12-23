@@ -10,3 +10,4 @@ led-arches/dist/
 # rakaman orang sebenar: simpan di luar repo
 remotion/public/person-cutout.webm
 remotion/out/led-arches-person.mp4
+__pycache__/

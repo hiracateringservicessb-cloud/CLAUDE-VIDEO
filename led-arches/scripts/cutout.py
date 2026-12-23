@@ -44,12 +44,14 @@ fr = list(range(1, N+1, 6)); c = []
 for i in fr:
     a = A(soft, i)[::4, ::4] > 128; t = np.where(a.sum(1) > 10)[0][0]; h = np.where(a[t+15:t+290].any(0))[0]
     hd = np.where(a[t+10:t+60].any(0))[0]; c.append(4*(.5*(h[0]+h[-1])/2+.5*(hd[0]+hd[-1])/2))
-P = np.polyfit(fr, c, min(4, len(fr)-1)); print('anjakan x', [round(549-np.polyval(P, i)) for i in (1, 40, 80, 119)])
+P = np.polyfit(fr, c, min(4, len(fr)-1)); np.save(f'{out}/dx.npy', np.array([549-np.polyval(P, i) for i in range(N+1)])); print('anjakan x', [round(549-np.polyval(P, i)) for i in (1, 40, 80, 119)])
 for i in idx:
     a, top = alpha(i); rgb = A(src, i)
     # warna tepi diambil dari dalam badan supaya cahaya pejabat tidak melekat
     inn = a > .97; d, (iy, ix) = nd.distance_transform_edt(~inn, return_indices=True); rgb = rgb[iy, ix]*(d[...,None] > 0)+rgb*(d[...,None] <= 0)
     dx = 549-np.polyval(P, i); a = nd.shift(a, (0, dx), order=1); rgb = np.stack([nd.shift(rgb[...,k], (0, dx), order=1, mode='nearest') for k in range(3)], 2)
+    if bg == '-':                                                      # mentah: tanpa cahaya pentas (untuk pencahayaan semula)
+        Image.fromarray(np.dstack([rgb.clip(0,255), a*255]).round().astype(np.uint8), 'RGBA').save(f'{out}/{i:03d}.png', compress_level=1); continue
     # cahaya pentas membalut tepi
     g = A(bg, i)[..., :3]; g = np.stack([nd.gaussian_filter(g[...,k], 14) for k in range(3)], 2); g = np.asarray(Image.fromarray(g.clip(0,255).astype(np.uint8)).resize((1080,1920), Image.BICUBIC), np.float32)
     small = np.asarray(Image.fromarray((a*255).astype(np.uint8)).resize((270,480)), np.float32)/255
