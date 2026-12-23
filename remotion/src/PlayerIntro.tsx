@@ -14,7 +14,8 @@ export const INTRO_FPS = 30;
 export const INTRO_FRAMES = 126; // 9 beats of 14 frames (~129 BPM)
 const DROP = 42; // the one big hit: logo lights up, name lands
 
-export type PlayerIntroProps = { name: string };
+/** `clip`: folder in public/player-intro with the cut-out frames. `size`: lettering size, `scale`: subject scale. */
+export type PlayerIntroProps = { name: string; clip: string; size: number; scale: number };
 
 const dir = (f: string) => staticFile(`player-intro/${f}`);
 const pad = (n: number) => String(n).padStart(3, "0");
@@ -77,7 +78,7 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scale }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -144,8 +145,8 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
         />
 
         <Img
-          src={dir(`fg/${pad(frame)}.png`)}
-          style={{ position: "absolute", width: "100%", height: "100%", transformOrigin: "50% 100%", scale: "1.06" }}
+          src={dir(`${clip}/${pad(frame)}.png`)}
+          style={{ position: "absolute", width: "100%", height: "100%", transformOrigin: "50% 100%", scale: String(scale) }}
         />
         <AbsoluteFill
           style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 62%, rgba(4,7,10,0.35) 78%, rgba(4,7,10,0.94) 100%)" }}
@@ -162,7 +163,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
 
         {dropped ? (
           <AbsoluteFill style={{ alignItems: "center", top: 1330 }}>
-            <GoldName text={name.toUpperCase()} size={172} at={DROP + 1} />
+            <GoldName text={name.toUpperCase()} size={size} at={DROP + 1} />
           </AbsoluteFill>
         ) : null}
         <AbsoluteFill style={{ backgroundColor: "#fff6df", opacity: flash }} />

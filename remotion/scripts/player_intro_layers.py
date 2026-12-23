@@ -1,13 +1,17 @@
 """Builds PlayerIntro image layers.
-usage: player_intro_layers.py bg|fg  <frames_dir> <alpha_dir|-> <out_dir>
+usage: player_intro_layers.py bg|fg  <frames_dir> <alpha_dir|-> <out_dir> [output frames...]
 bg : frames_dir = 720x1280 smoke loop frames -> out/bg, out/embers
 fg : frames_dir = subject frames (60 fps), alpha_dir = mattes -> out/fg (graded, relit, retimed)
+env RETIME="0:29,16:61,42:90,125:136"  output frame : source frame (60 fps source, 30 fps output)
+env HEADFIX="50,100"  two clean source frames; removes someone peeking out behind the head between them
 """
 import sys, glob, os, cv2, numpy as np
 from concurrent.futures import ProcessPoolExecutor
 cv2.setNumThreads(1)
 MODE,F,A,OUT=sys.argv[1:5]; N=182 if sys.argv[1]=='bg' else 126
 fs=sorted(glob.glob(F+'/*'))
+RT=[tuple(map(float,k.split(':'))) for k in os.environ.get('RETIME','0:1,125:126').split(',')]
+HF=[int(k) for k in os.environ['HEADFIX'].split(',')] if os.environ.get('HEADFIX') else None; LAST=RT[-1][1]
 def bg(i):
     x=cv2.imread(fs[i]); cv2.imwrite(f'{OUT}/bg/{i:03d}.jpg',cv2.resize(x,(1080,1920),interpolation=cv2.INTER_CUBIC),[1,93])
     y=cv2.imread(fs[i+241]).astype(np.float32)            # other part of the loop, so layers do not match
@@ -21,15 +25,15 @@ def outline(a):
     th=np.radians(ANG); rr=np.arange(60,330,.5)
     px=cv2.remap(a.astype(np.float32),(cx+np.outer(np.cos(th),rr)).astype(np.float32),(cy-np.outer(np.sin(th),rr)).astype(np.float32),1)
     return cx,cy,cv2.GaussianBlur(rr[np.argmax(px<127,axis=1)].reshape(-1,1),(1,5),0,borderType=cv2.BORDER_REPLICATE).ravel()
-REF=[outline(cv2.imread(f'{A}/{n:03d}.png',0))[2] for n in (50,100)] if MODE=='fg' else None
+REF=[outline(cv2.imread(f'{A}/{n:03d}.png',0))[2] for n in HF] if HF else None
 def clean_alpha(n):
     a=cv2.imread(f'{A}/{n:03d}.png',0)
     m=(a>40).astype(np.uint8); k,l,st,_=cv2.connectedComponentsWithStats(m)
     if k>2: a=np.where(cv2.dilate((l==1+st[1:,4].argmax()).astype(np.uint8),np.ones((9,9)))>0,a,0)
-    # a colleague's scarf peeks out behind the head (upper left) in frames 52-98. Take the head
-    # outline from clean frames 50 and 100 and scale it to this frame's clean angles.
-    if 50<n<100:
-        cx,cy,r=outline(a); g=(n-50)/50; ref=REF[0]*(1-g)+REF[1]*g; q=r/ref; d=ANG
+    # a colleague's scarf peeks out behind the head (upper left) for a while. Take the head
+    # outline from the two clean HEADFIX frames and scale it to this frame's clean angles.
+    if HF and HF[0]<n<HF[1]:
+        cx,cy,r=outline(a); g=(n-HF[0])/(HF[1]-HF[0]); ref=REF[0]*(1-g)+REF[1]*g; q=r/ref; d=ANG
         lo=np.median(q[(d>58)&(d<72)]); hi=np.median(q[(d>160)&(d<172)])
         lim=ref*np.interp(d,[72,162],[lo,hi])
         Y,X=np.mgrid[:a.shape[0],:a.shape[1]].astype(np.float32); D=np.degrees(np.arctan2(cy-Y,X-cx)); R=np.hypot(X-cx,Y-cy)
@@ -56,12 +60,11 @@ def light(x,a):
     x+= x*(np.clip(.55-u,0,1)*np.array([-.06,.02,.18])+np.clip(u-.45,0,1)*np.array([.20,.10,-.08]))
     return np.clip(x,0,1)
 def src(i):
-    # 60 fps source on a 30 fps timeline: arms cross in real time, then half speed into the smile
-    return float(np.interp(i,[0,16,42,N-1],[29,61,90,136]))
+    return float(np.interp(i,*zip(*RT)))
 def fg(i):
-    p=min(src(i),136.); n=int(p); r=p-n
+    p=min(src(i),LAST); n=int(p); r=p-n
     x,a=load(n)
-    if r>.02 and n<136:
+    if r>.02 and n<LAST:
         y,b=load(n+1); g=lambda z:cv2.cvtColor((np.clip(z,0,1)*255).astype(np.uint8),cv2.COLOR_BGR2GRAY)
         d=cv2.DISOpticalFlow_create(1); f=d.calc(g(x),g(y),None); q=d.calc(g(y),g(x),None)
         Y,X=np.mgrid[:x.shape[0],:x.shape[1]].astype(np.float32)
