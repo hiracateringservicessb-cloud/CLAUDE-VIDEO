@@ -22,6 +22,8 @@ const DROP = 42; // the one big hit: logo lights up, name lands
 export type PlayerIntroProps = {
   people: { name: string; clip: string; scale: number; x: number; face: string }[];
   size: number; // lettering size
+  lift: number; // raise the people by this many px; their lower edge then dissolves into fog
+  logo: { width: number; top: number };
 };
 
 const dir = (f: string) => staticFile(`player-intro/${f}`);
@@ -85,7 +87,7 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, logo: mark }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -102,6 +104,8 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
   const logoOpacity = dropped ? 0.27 + 0.1 * beat + 0.45 * hit : interpolate(frame, [0, 16, DROP], [0, 0.16, 0.26], clamp);
   const logoSweep = interpolate(dropped ? (t - 14) % 42 : frame - 14, [0, 20], [-30, 130], clamp);
   const logo = staticFile("hira-logo.png");
+  const logoY = mark.top + mark.width * 0.36;
+  const ring = 1250 * (1 - Math.pow(1 - Math.min(1, Math.max(0, t / 24)), 2.2)) + 40;
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#05070a" }}>
@@ -122,14 +126,54 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
           style={{ width: "100%", height: "100%", filter: `brightness(${(dropped ? 1.35 : 1.1) + 0.25 * beat})`, scale: "1.12" }}
         />
 
+        {/* slow golden light rays fanning out from behind the logo */}
+        <AbsoluteFill
+          style={{
+            mixBlendMode: "screen",
+            opacity: dropped ? 0.4 + 0.2 * beat + 0.4 * hit : interpolate(frame, [0, DROP], [0, 0.2], clamp),
+            maskImage: `radial-gradient(circle 1150px at 540px ${logoY}px, #000 15%, transparent 100%)`,
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: 540 - 1700,
+              top: logoY - 1700,
+              width: 3400,
+              height: 3400,
+              rotate: `${frame * 0.22}deg`,
+              filter: "blur(7px)",
+              background:
+                "repeating-conic-gradient(rgba(255,176,40,0.5) 0deg, rgba(255,150,20,0) 5deg, rgba(255,150,20,0) 13deg, rgba(255,190,70,0.32) 17deg, rgba(255,150,20,0) 21deg, rgba(255,176,40,0.5) 30deg)",
+            }}
+          />
+        </AbsoluteFill>
+        {/* light wave released by the hit */}
+        {dropped && t < 24 ? (
+          <div
+            style={{
+              position: "absolute",
+              left: 540 - ring,
+              top: logoY - ring,
+              width: ring * 2,
+              height: ring * 2,
+              borderRadius: "50%",
+              border: `${interpolate(t, [0, 24], [34, 3])}px solid #ffd873`,
+              boxShadow: "0 0 70px #ff9a1f, inset 0 0 70px #ff9a1f",
+              filter: "blur(3px)",
+              opacity: interpolate(t, [0, 24], [0.85, 0], clamp),
+            }}
+          />
+        ) : null}
+
         {/* see-through brand logo on the back wall */}
         <div
           style={{
             position: "absolute",
-            left: 50,
-            top: 95,
-            width: 980,
-            height: 656,
+            left: 540 - mark.width / 2,
+            top: mark.top,
+            width: mark.width,
+            height: mark.width * 0.67,
             opacity: logoOpacity,
             filter: `drop-shadow(0 0 ${26 + 40 * beat}px rgba(255,205,0,${dropped ? 0.5 : 0.3}))`,
           }}
@@ -151,6 +195,9 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
           style={{ position: "absolute", width: "100%", height: "100%", mixBlendMode: "screen", opacity: 0.55, scale: "-1.35 1.35" }}
         />
 
+        <AbsoluteFill
+          style={{ top: -lift, maskImage: lift ? "linear-gradient(to bottom, #000 83%, transparent 99%)" : undefined }}
+        >
         {people.map((p, i) => (
           <Img
             key={p.clip}
@@ -166,8 +213,24 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
             }}
           />
         ))}
+        </AbsoluteFill>
         <AbsoluteFill
           style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 62%, rgba(4,7,10,0.35) 78%, rgba(4,7,10,0.94) 100%)" }}
+        />
+        {/* low fog in front of the people */}
+        <Img
+          src={dir(`bg/${pad(bgFrame)}.jpg`)}
+          style={{
+            position: "absolute",
+            top: 0,
+            width: "100%",
+            height: "100%",
+            mixBlendMode: "screen",
+            opacity: lift ? 0.75 : 0,
+            filter: "brightness(1.5)",
+            scale: "-1.6 1.6",
+            maskImage: "linear-gradient(to bottom, transparent 64%, #000 76%)",
+          }}
         />
         {/* foreground embers, kept off the face */}
         <AbsoluteFill

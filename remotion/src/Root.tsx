@@ -16,7 +16,7 @@ export const RemotionRoot: React.FC = () => {
         fps={INTRO_FPS}
         width={1080}
         height={1920}
-        defaultProps={{ people: [{ name: "Nama", clip: "fg", scale: 1.06, x: 0, face: "47% 41%" }], size: 172 }}
+        defaultProps={{ people: [{ name: "Nama", clip: "fg", scale: 1.06, x: 0, face: "47% 41%" }], size: 172, lift: 0, logo: { width: 980, top: 95 } }}
       />
       {/* One seamless loop: 36 frames @ 25 fps = 1.44 s (same as the GIF) */}
       <Composition
