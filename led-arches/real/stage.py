@@ -148,6 +148,7 @@ else:
     D = np.load(A[4]); FR = [int(x) for x in A[5].split(',')]
     for ob in S.objects:
         if ob.type == 'MESH': ob.is_holdout = True
+        if ob.name.startswith('wash'): ob.visible_volume_scatter = False      # elak tompok putih dalam kabus
     o, t = volume('fog', (-10.5, 5.2, .012), (10.5, 29, 1.7)); N = t.nodes; K = t.links.new; o.is_holdout = False
     g = nd('ShaderNodeNewGeometry'); mp = nd('ShaderNodeMapping'); K(g.outputs['Position'], mp.inputs['Vector'])
     wp = nd('ShaderNodeTexNoise', noise_dimensions='4D', _Scale=.55, _Detail=2.); K(mp.outputs[0], wp.inputs['Vector'])

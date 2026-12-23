@@ -11,3 +11,4 @@ led-arches/dist/
 remotion/public/person-cutout.webm
 remotion/out/led-arches-person.mp4
 __pycache__/
+led-arches/real/out/

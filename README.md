@@ -131,3 +131,10 @@ Topeng: `led-arches/scripts/matte.py` (BiRefNet lite), kemudian `led-arches/scri
 (bersihkan tepi, tutup lubang, stabilkan di tengah, balutan cahaya pentas).
 Fail WebM dan video akhir tidak disimpan dalam repo kerana mengandungi rakaman orang sebenar.
 Render: `cd remotion && npm run render:person`.
+
+### Versi landscape realistik (`led-arches/real`)
+
+Pentas 3D dalam Blender Cycles (1920×1080). Setiap separuh gerbang ialah laluan cahaya sendiri, jadi satu render
+pentas diwarnakan semula bagi 119 frame ikut data LED rujukan. Turutan: `colors.py` → `stage.py base` → `denoise.py`
+→ `stage.py fog` → `scripts/cutout.py` dengan latar `-` → `normals.py` → `smooth.py` → `comp.py` → ffmpeg.
+Rakaman orang dan video akhir tidak disimpan dalam repo.

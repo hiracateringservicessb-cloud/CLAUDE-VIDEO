@@ -20,7 +20,7 @@ def fogf(f):
     q = np.dstack([cv2.GaussianBlur(cv2.medianBlur(q[..., k].copy(), 5), (0, 0), 1.2) for k in range(4)]); return cv2.resize(q, (bw, bh), interpolation=cv2.INTER_CUBIC)
 def person(f, z, ox, oy):
     p = cv2.imread(f'{WK}/cutn/{f:03d}.png', -1).astype(np.float32)/255; a = p[..., 3]; c = lin(p[..., 2::-1])
-    d = np.load(f'{WK}/dep/o/{f:03d}.npy').astype(np.float32); d = cv2.bilateralFilter(d, 9, .35, 5); d = cv2.resize(d, (1080, 1920), interpolation=cv2.INTER_CUBIC)
+    d = np.load(f'{WK}/dep/s/{f:03d}.npy').astype(np.float32); d = cv2.bilateralFilter(d, 9, .35, 5); d = cv2.resize(d, (1080, 1920), interpolation=cv2.INTER_CUBIC)
     d = cv2.warpAffine(d, np.float32([[1, 0, dx[f]], [0, 1, 0]]), (1080, 1920), borderMode=cv2.BORDER_REPLICATE)
     inn = (a > .9).astype(np.float32); wt = G(inn, 5)+1e-3; d = np.where(inn > 0, d, G(d*inn, 5)/wt); d = G(d, 9.)      # kedalaman badan sahaja, tiada lompatan di tepi
     gx, gy = cv2.Sobel(d, cv2.CV_32F, 1, 0, ksize=3)/8, cv2.Sobel(d, cv2.CV_32F, 0, 1, ksize=3)/8; K = 62.
