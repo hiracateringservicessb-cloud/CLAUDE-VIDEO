@@ -28,8 +28,8 @@ export type PlayerIntroProps = {
   stage?: number; // y of a glowing stage ring around the people; also widens the background
 };
 
-const dir = (f: string) => staticFile(`player-intro/${f}`);
-const pad = (n: number) => String(n).padStart(3, "0");
+export const dir = (f: string) => staticFile(`player-intro/${f}`);
+export const pad = (n: number) => String(n).padStart(3, "0");
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 
 const fontHandle = delayRender("League Spartan");
@@ -39,7 +39,7 @@ face.load().then(() => {
   continueRender(fontHandle);
 });
 
-const font = { fontFamily: "LeagueSpartan", fontWeight: 900, lineHeight: 1, whiteSpace: "pre" } as const;
+export const font = { fontFamily: "LeagueSpartan", fontWeight: 900, lineHeight: 1, whiteSpace: "pre" } as const;
 const METAL =
   "linear-gradient(180deg, #FFFDE8 14%, #FFE75A 30%, #FFC400 45%, #B96A00 50%, #F7A800 56%, #FFE13A 70%, #FFF7C0 84%)";
 
