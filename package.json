@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "build:threejs": "esbuild threejs/main.js --bundle --format=esm --outfile=threejs/dist/main.js",
+    "build:led": "esbuild led-arches/main.js --bundle --format=esm --outfile=led-arches/dist/main.js",
     "dev:threejs": "npm run build:threejs && npx serve threejs",
     "build:hyperframes": "esbuild hyperframes/src/three-global.js --bundle --minify --format=iife --outfile=hyperframes/assets/three.min.js && esbuild hyperframes/src/entry.js --bundle --minify --format=iife --outfile=hyperframes/assets/hex-tunnel.js",
     "build": "npm run build:threejs && npm run build:hyperframes && npm run build:hyperframes-hira",

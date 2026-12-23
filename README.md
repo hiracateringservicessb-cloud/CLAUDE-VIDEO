@@ -110,3 +110,16 @@ mkdir -p ref && ffmpeg -i ref.gif -vsync 0 ref/f%02d.png
 ```bash
 node analysis/scripts/capture-threejs.mjs mine 540 && python3 analysis/scripts/compare.py ref mine
 ```
+
+## Gerbang LED (tiruan pin 406520303891418647, 4.96 s, 9:16)
+
+Satu shot, 119 frame @ 24 fps, 1080×1920. Storyboard dan analisis:
+`storyboard-led-arches/index.html`.
+
+- `shared/ledArches.js` — enjin Three.js (3 pas shader: cahaya udara, pantulan, gambar akhir), fungsi tulen nombor frame
+- `shared/ledArchesData.js` — geometri tiub dan warna cahaya setiap tiub bagi setiap frame, dijana oleh `led-arches/scripts/fit.py`
+- `led-arches/scripts/audio.py` — sintesis dengung (52 Hz ke 77 Hz pada saat 4.0)
+- `led-arches/scripts/verify.py` — banding render dengan rujukan
+- Render: `cd remotion && npm run render:led` → `remotion/out/led-arches.mp4`
+
+Asap, kabus dan riak lantai adalah prosedural: bentuk dan masanya mengikut rujukan, tetapi bukan gulungan yang sama.
