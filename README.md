@@ -123,3 +123,11 @@ Satu shot, 119 frame @ 24 fps, 1080×1920. Storyboard dan analisis:
 - Render: `cd remotion && npm run render:led` → `remotion/out/led-arches.mp4`
 
 Asap, kabus dan riak lantai adalah prosedural: bentuk dan masanya mengikut rujukan, tetapi bukan gulungan yang sama.
+
+### Versi dengan orang (`LedArchesPerson`)
+
+Pentas dan audio yang sama, ditambah `remotion/public/person-cutout.webm` (WebM telus, 119 frame).
+Topeng: `led-arches/scripts/matte.py` (BiRefNet lite), kemudian `led-arches/scripts/cutout.py`
+(bersihkan tepi, tutup lubang, stabilkan di tengah, balutan cahaya pentas).
+Fail WebM dan video akhir tidak disimpan dalam repo kerana mengandungi rakaman orang sebenar.
+Render: `cd remotion && npm run render:person`.

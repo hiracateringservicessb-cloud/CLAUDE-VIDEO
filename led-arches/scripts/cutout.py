@@ -31,8 +31,13 @@ def alpha(i):
     skin = rgb[...,0]-rgb[...,2] > 30
     a = np.maximum(a, s*near*low*skin*(s < .97)*.9)
     a = nd.gaussian_filter(a, .8); a = np.clip((a-.18)/.74, 0, 1)      # kecutkan ~1px supaya tiada pinggir putih
+    # tiada celah sebenar di dalam siluet: setiap lubang ialah tangan yang tersilap dibuang
+    m = nd.binary_closing(np.pad(a > .5, 14), iterations=6)[14:-14, 14:-14]; full = nd.binary_fill_holes(m)
+    core = nd.binary_erosion(np.pad(full, ((0, 12), (0, 0)), mode='edge'), iterations=10)[:H]
+    if (core & (a < .5)).any(): HOLE.append(i)
+    a[core] = 1
     return a.astype(np.float32), top
-INFO = {}
+INFO = {}; HOLE = []
 idx = [int(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else range(1, N+1)
 # kestabilan: pusat kepala pada setiap frame -> polinomial licin -> tengah terowong x=549
 fr = list(range(1, N+1, 6)); c = []
@@ -52,4 +57,4 @@ for i in idx:
     rim = np.clip((1-inside)*1.5, 0, 1)[...,None]
     x = rgb*(.93-.16*rim)+(255-rgb)*np.clip(g*1.7/255, 0, 1)*rim*.62
     Image.fromarray(np.dstack([x.clip(0,255), a*255]).round().astype(np.uint8), 'RGBA').save(f'{out}/{i:03d}.png', compress_level=1)
-print('siap', len(list(idx)), {k: v for k, v in INFO.items() if v[2] < 110})
+print('siap', len(list(idx)), {k: v for k, v in INFO.items() if v[2] < 110}, 'lubang ditutup', HOLE)
