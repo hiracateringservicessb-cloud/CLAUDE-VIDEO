@@ -2,6 +2,7 @@ import { Composition } from "remotion";
 import { HexTunnel } from "./HexTunnel";
 import { HiraLogoReveal } from "./HiraLogoReveal";
 import { LedArches } from "./LedArches";
+import { LedArchesPerson } from "./LedArchesPerson";
 import { LED_FPS, LED_FRAMES } from "../../shared/ledArches.js";
 import { REVEAL_FRAMES } from "../../shared/hiraReveal.js";
 import { FPS, LOOP_FRAMES } from "../../shared/hexTunnel.js";
@@ -13,6 +14,15 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="LedArches"
         component={LedArches}
+        durationInFrames={LED_FRAMES}
+        fps={LED_FPS}
+        width={1080}
+        height={1920}
+      />
+      {/* Pentas yang sama + orang di hadapan, latar pejabat dibuang */}
+      <Composition
+        id="LedArchesPerson"
+        component={LedArchesPerson}
         durationInFrames={LED_FRAMES}
         fps={LED_FPS}
         width={1080}
