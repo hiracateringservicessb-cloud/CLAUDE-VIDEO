@@ -24,6 +24,7 @@ export type PlayerIntroProps = {
   size: number; // lettering size
   lift: number; // raise the people by this many px; their lower edge then dissolves into fog
   logo: { width: number; top: number };
+  stage?: number; // y of a glowing stage ring around the people; also widens the background
 };
 
 const dir = (f: string) => staticFile(`player-intro/${f}`);
@@ -87,7 +88,26 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, logo: mark }) => {
+/** Half of a glowing golden ring lying on the floor; draws itself on from the middle. */
+const StageRing: React.FC<{ y: number; front: boolean; open: number; glow: number }> = ({ y, front, open, glow }) => (
+  <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible", mixBlendMode: "screen", opacity: 0.55 + 0.45 * glow }}>
+    {[
+      { rx: 505, ry: 112, w: 7, c: "#ffe9a8" },
+      { rx: 560, ry: 134, w: 2.5, c: "#ffb52e" },
+      { rx: 440, ry: 90, w: 2, c: "#ff9a1f" },
+    ].map(({ rx, ry, w, c }) => {
+      const d = `M ${540 - rx * open} ${y} A ${rx * open} ${ry * open} 0 0 ${front ? 0 : 1} ${540 + rx * open} ${y}`;
+      return (
+        <g key={rx} fill="none">
+          <path d={d} stroke="#ff8c1a" strokeWidth={w * 5} opacity={0.5} style={{ filter: "blur(14px)" }} />
+          <path d={d} stroke={c} strokeWidth={w} style={{ filter: "blur(0.8px)" }} />
+        </g>
+      );
+    })}
+  </svg>
+);
+
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, logo: mark, stage }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -104,6 +124,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
   const logoOpacity = dropped ? 0.27 + 0.1 * beat + 0.45 * hit : interpolate(frame, [0, 16, DROP], [0, 0.16, 0.26], clamp);
   const logoSweep = interpolate(dropped ? (t - 14) % 42 : frame - 14, [0, 20], [-30, 130], clamp);
   const logo = staticFile("hira-logo.png");
+  const ringOpen = 1 - Math.pow(1 - interpolate(t, [0, 10], [0, 1], clamp), 3);
   const logoY = mark.top + mark.width * 0.36;
   const ring = 1250 * (1 - Math.pow(1 - Math.min(1, Math.max(0, t / 24)), 2.2)) + 40;
 
@@ -123,7 +144,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
       >
         <Img
           src={dir(`bg/${pad(bgFrame)}.jpg`)}
-          style={{ width: "100%", height: "100%", filter: `brightness(${(dropped ? 1.35 : 1.1) + 0.25 * beat})`, scale: "1.12" }}
+          style={{ width: "100%", height: "100%", filter: `brightness(${(dropped ? 1.35 : 1.1) + 0.25 * beat})`, scale: stage ? "1.0" : "1.12" }}
         />
 
         {/* slow golden light rays fanning out from behind the logo */}
@@ -195,8 +216,25 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
           style={{ position: "absolute", width: "100%", height: "100%", mixBlendMode: "screen", opacity: 0.55, scale: "-1.35 1.35" }}
         />
 
+        {stage && dropped ? (
+          <>
+            <div
+              style={{
+                position: "absolute",
+                left: 0,
+                top: stage - 420,
+                width: 1080,
+                height: 620,
+                mixBlendMode: "screen",
+                opacity: ringOpen * (0.45 + 0.35 * beat),
+                background: "radial-gradient(ellipse 540px 300px at 50% 68%, rgba(255,150,30,0.75), rgba(255,110,0,0) 100%)",
+              }}
+            />
+            <StageRing y={stage} front={false} open={ringOpen} glow={Math.max(beat, hit)} />
+          </>
+        ) : null}
         <AbsoluteFill
-          style={{ top: -lift, maskImage: lift ? "linear-gradient(to bottom, #000 83%, transparent 99%)" : undefined }}
+          style={{ top: -lift, maskImage: lift ? `linear-gradient(to bottom, #000 ${stage ? 88 : 83}%, transparent 99%)` : undefined }}
         >
         {people.map((p, i) => (
           <Img
@@ -232,6 +270,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
             maskImage: "linear-gradient(to bottom, transparent 64%, #000 76%)",
           }}
         />
+        {stage && dropped ? <StageRing y={stage} front open={ringOpen} glow={Math.max(beat, hit)} /> : null}
         {/* foreground embers, kept off the face */}
         <AbsoluteFill
           style={{
@@ -242,7 +281,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
             maskComposite: "intersect",
           }}
         >
-          <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
+          <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: stage ? "1.15" : "1.7" }} />
         </AbsoluteFill>
 
         {dropped ? (
