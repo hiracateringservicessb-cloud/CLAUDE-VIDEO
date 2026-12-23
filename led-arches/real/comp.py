@@ -4,7 +4,7 @@ import sys, os, numpy as np, cv2, OpenEXR
 from comp_common import tone
 cv2.setNumThreads(1); WK, BASE, FOG, DRV, OUT = sys.argv[1:6]; FR = [int(x) for x in sys.argv[6].split(',')]; SC = float(sys.argv[7]) if len(sys.argv) > 7 else 1.
 W, H = int(1920*SC), int(1080*SC); os.makedirs(OUT, exist_ok=True)
-b = np.load(BASE); D = np.load(DRV); dx = np.load(f'{WK}/cutn/dx.npy'); GR = [f'g{a}{s}' for a in range(8) for s in 'LR']
+b = np.load(BASE); D = np.load(DRV); dx = np.load(f'{WK}/cutm/dx.npy'); GR = [f'g{a}{s}' for a in range(8) for s in 'LR']
 B = np.stack([b[k].astype(np.float32) for k in GR]); BW = b['w'].astype(np.float32)*.5+b['h'].astype(np.float32)*.55+b['b'].astype(np.float32); bh, bw = BW.shape[:2]
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 lin = lambda x: np.where(x <= .04045, x/12.92, ((x+.055)/1.055)**2.4).astype(np.float32)
@@ -19,7 +19,7 @@ def fogf(f):
     if q is None: return None
     q = np.dstack([cv2.GaussianBlur(cv2.medianBlur(q[..., k].copy(), 5), (0, 0), 1.2) for k in range(4)]); return cv2.resize(q, (bw, bh), interpolation=cv2.INTER_CUBIC)
 def person(f, z, ox, oy):
-    p = cv2.imread(f'{WK}/cutn/{f:03d}.png', -1).astype(np.float32)/255; a = p[..., 3]; c = lin(p[..., 2::-1])
+    p = cv2.imread(f'{WK}/cutm/{f:03d}.png', -1).astype(np.float32)/255; a = p[..., 3]; c = lin(p[..., 2::-1])
     d = np.load(f'{WK}/dep/s/{f:03d}.npy').astype(np.float32); d = cv2.bilateralFilter(d, 9, .35, 5); d = cv2.resize(d, (1080, 1920), interpolation=cv2.INTER_CUBIC)
     d = cv2.warpAffine(d, np.float32([[1, 0, dx[f]], [0, 1, 0]]), (1080, 1920), borderMode=cv2.BORDER_REPLICATE)
     inn = (a > .9).astype(np.float32); wt = G(inn, 5)+1e-3; d = np.where(inn > 0, d, G(d*inn, 5)/wt); d = G(d, 9.)      # kedalaman badan sahaja, tiada lompatan di tepi

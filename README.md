@@ -136,5 +136,5 @@ Render: `cd remotion && npm run render:person`.
 
 Pentas 3D dalam Blender Cycles (1920×1080). Setiap separuh gerbang ialah laluan cahaya sendiri, jadi satu render
 pentas diwarnakan semula bagi 119 frame ikut data LED rujukan. Turutan: `colors.py` → `stage.py base` → `denoise.py`
-→ `stage.py fog` → `scripts/cutout.py` dengan latar `-` → `normals.py` → `smooth.py` → `comp.py` → ffmpeg.
+→ `stage.py fog` → `scripts/cutout.py` dengan latar `-` → `notch.py` → `normals.py` → `smooth.py` → `comp.py` → ffmpeg.
 Rakaman orang dan video akhir tidak disimpan dalam repo.
