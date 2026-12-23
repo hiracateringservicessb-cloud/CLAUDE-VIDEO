@@ -1,7 +1,6 @@
 import {
   AbsoluteFill,
   Audio,
-  Easing,
   Img,
   continueRender,
   delayRender,
@@ -13,9 +12,7 @@ import {
 // World-Cup style staff intro. Style notes: analysis/CHADI-RIAD-ANALYSIS.md
 export const INTRO_FPS = 30;
 export const INTRO_FRAMES = 126; // 9 beats of 14 frames (~129 BPM)
-const DROP = 42; // name reveal
-const CLOSE = 70; // name in front
-const FINAL = 98; // poster shot
+const DROP = 42; // the one big hit: logo lights up, name lands
 
 export type PlayerIntroProps = { name: string };
 
@@ -80,56 +77,23 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-/** Hollow repeated name sliding sideways, used as texture behind the subject. */
-const OutlineRow: React.FC<{ text: string; top: number; speed: number; size: number; opacity: number }> = (p) => {
-  const frame = useCurrentFrame();
-  return (
-    <div
-      style={{
-        ...font,
-        position: "absolute",
-        top: p.top,
-        left: -900 + p.speed * (frame - DROP),
-        fontSize: p.size,
-        color: "transparent",
-        WebkitTextStroke: "4px #FFC928",
-        opacity: p.opacity,
-        filter: "drop-shadow(0 0 14px rgba(255,140,0,0.8))",
-      }}
-    >
-      {Array(5).fill(p.text).join(" ")}
-    </div>
-  );
-};
-
 export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
   const frame = useCurrentFrame();
-  const text = name.toUpperCase();
   const t = frame - DROP;
   const dropped = t >= 0;
-  const shot = frame >= FINAL ? 3 : frame >= CLOSE ? 2 : dropped ? 1 : 0;
-  const cut = [0, DROP, CLOSE, FINAL][shot];
-  const u = frame - cut; // frames since the last cut
-  const hard = shot === 1 ? 1 : 0.55; // the drop hits hardest
 
-  // every cut: flash + short vertical smear. No camera zoom anywhere, framing stays constant.
-  const blurY = shot ? hard * interpolate(u, [0, 1, 3, 5, 7], [120, 80, 34, 9, 0], clamp) : 0;
-
-  const s = t / INTRO_FPS;
-  const w = 2 * Math.PI;
-  const amp = shot ? interpolate(u, [4, 8], [0, 1], clamp) : 0;
-  const shakeX = amp * (8 * Math.sin(w * 2.4 * s) + 5 * Math.sin(w * 6 * s + 1));
-  const shakeY = amp * (7 * Math.sin(w * 3.8 * s + 0.6) + 4 * Math.sin(w * 6 * s + 2));
-  const shakeR = amp * 0.4 * Math.sin(w * 1.8 * s);
-  const beat = dropped ? Math.exp(-(t % 14) / 3.5) : Math.exp(-(frame % 14) / 4) * 0.5;
-
-  const flash = shot ? hard * interpolate(u, [0, 1, 6], [0.8, 0.4, 0], clamp) : interpolate(frame, [0, 5], [0.55, 0], clamp);
+  // one shot, no camera zoom: a flash, a short smear and a shake that dies out
+  const blurY = dropped ? interpolate(t, [0, 1, 3, 5, 7], [120, 80, 34, 9, 0], clamp) : 0;
+  const flash = dropped ? interpolate(t, [0, 1, 7], [0.8, 0.45, 0], clamp) : 0;
+  const hit = dropped ? Math.exp(-t / 7) : 0;
+  const shakeX = hit * 20 * Math.sin(t * 2.3);
+  const shakeY = hit * 24 * Math.cos(t * 2.9);
+  const beat = dropped ? Math.exp(-(t % 14) / 4) : 0;
   const bgFrame = Math.min(181, Math.round(frame * 1.4));
 
-  // before the drop: the name is spelled out by giant letters behind the subject
-  const step = DROP / text.length;
-  const li = Math.min(text.length - 1, Math.floor(frame / step));
-  const lt = frame - li * step;
+  const logoOpacity = dropped ? 0.27 + 0.1 * beat + 0.45 * hit : interpolate(frame, [0, 16, DROP], [0, 0.16, 0.26], clamp);
+  const logoSweep = interpolate(dropped ? (t - 14) % 42 : frame - 14, [0, 20], [-30, 130], clamp);
+  const logo = staticFile("hira-logo.png");
 
   return (
     <AbsoluteFill style={{ backgroundColor: "#05070a" }}>
@@ -141,106 +105,68 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name }) => {
 
       <AbsoluteFill
         style={{
-          transform: `translate(${shakeX}px, ${shakeY}px) rotate(${shakeR}deg) scale(1.03)`,
-          filter: blurY > 0 ? "url(#smear)" : undefined,
+          transform: `translate(${shakeX}px, ${shakeY}px) scale(1.04)`,
+          filter: `${blurY > 0 ? "url(#smear) " : ""}${dropped ? "contrast(1.08) saturate(1.1)" : ""}` || undefined,
         }}
       >
-        <AbsoluteFill style={{ filter: dropped ? "contrast(1.1) saturate(1.12)" : undefined }}>
-          <Img
-            src={dir(`bg/${pad(bgFrame)}.jpg`)}
-            style={{
-              width: "100%",
-              height: "100%",
-              filter: `brightness(${(dropped ? 1.45 : 1.15) + 0.4 * beat})`,
-              scale: "1.12",
-            }}
-          />
+        <Img
+          src={dir(`bg/${pad(bgFrame)}.jpg`)}
+          style={{ width: "100%", height: "100%", filter: `brightness(${(dropped ? 1.35 : 1.1) + 0.25 * beat})`, scale: "1.12" }}
+        />
 
-          {!dropped ? (
-            <AbsoluteFill style={{ alignItems: "center", top: 150 }}>
-              <div
-                style={{
-                  ...font,
-                  fontSize: 1080,
-                  color: `rgba(255,190,20,${interpolate(lt, [0, 3], [0.55, 0.05], clamp)})`,
-                  WebkitTextStroke: "7px #FFCB2E",
-                  opacity: interpolate(lt, [0, 1, step], [0.6, 1, 0.55], clamp),
-                  filter: "drop-shadow(0 0 30px rgba(255,130,0,0.85))",
-                }}
-              >
-                {text[li]}
-              </div>
-            </AbsoluteFill>
-          ) : null}
-
-          {shot === 1 || shot === 3 ? (
-            <>
-              <OutlineRow text={text} top={120} speed={-7} size={190} opacity={shot === 3 ? 1 : 0.6} />
-              {shot === 3 ? (
-                <>
-                  <OutlineRow text={text} top={590} speed={6} size={190} opacity={0.9} />
-                  <OutlineRow text={text} top={820} speed={-7} size={190} opacity={0.7} />
-                  <OutlineRow text={text} top={1050} speed={6} size={190} opacity={0.5} />
-                </>
-              ) : null}
-              {/* light streak behind the name */}
-              <div
-                style={{
-                  position: "absolute",
-                  left: -200,
-                  top: 432,
-                  width: 1480,
-                  height: 16,
-                  background: "radial-gradient(ellipse at 50% 50%, #fff 0%, #ffd23c 25%, rgba(255,120,0,0) 70%)",
-                  filter: "blur(5px)",
-                  opacity: 0.35 + 0.65 * beat,
-                  scale: `1 ${1 + 5 * beat}`,
-                }}
-              />
-              <AbsoluteFill style={{ alignItems: "center", top: 328 }}>
-                <GoldName text={text} size={172} at={cut + 1} />
-              </AbsoluteFill>
-            </>
-          ) : null}
-
-          <Img
-            src={dir(`fg/${pad(frame)}.png`)}
+        {/* see-through brand logo on the back wall */}
+        <div
+          style={{
+            position: "absolute",
+            left: 50,
+            top: 95,
+            width: 980,
+            height: 656,
+            opacity: logoOpacity,
+            filter: `drop-shadow(0 0 ${26 + 40 * beat}px rgba(255,205,0,${dropped ? 0.5 : 0.3}))`,
+          }}
+        >
+          <Img src={logo} style={{ width: "100%", height: "100%" }} />
+          <div
             style={{
               position: "absolute",
-              width: "100%",
-              height: "100%",
-              transformOrigin: "50% 100%",
-              scale: "1.06",
+              inset: 0,
+              maskImage: `url(${logo})`,
+              maskSize: "100% 100%",
+              background: `linear-gradient(110deg, transparent ${logoSweep - 14}%, rgba(255,255,255,0.9) ${logoSweep}%, transparent ${logoSweep + 14}%)`,
             }}
           />
-          <AbsoluteFill
-            style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 66%, rgba(4,7,10,0.3) 82%, rgba(4,7,10,0.92) 100%)" }}
-          />
-          {/* foreground embers, kept off the face */}
-          <AbsoluteFill
-            style={{
-              mixBlendMode: "screen",
-              maskImage: `radial-gradient(ellipse 250px 300px at 47% 41%, transparent 70%, #000 100%)`,
-            }}
-          >
-            <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
-          </AbsoluteFill>
+        </div>
+        {/* smoke drifting in front of the logo */}
+        <Img
+          src={dir(`bg/${pad(181 - Math.round(frame * 1.2))}.jpg`)}
+          style={{ position: "absolute", width: "100%", height: "100%", mixBlendMode: "screen", opacity: 0.55, scale: "-1.35 1.35" }}
+        />
 
-          {/* second shot: the name moves in front of the subject */}
-          {shot === 2 ? (
-            <AbsoluteFill
-              style={{ alignItems: "center", top: 1275, rotate: "-5deg", transformOrigin: "50% 110px", translate: `${interpolate(u, [0, 28], [-14, 14])}px 0` }}
-            >
-              <GoldName text={text} size={174} at={cut + 1} skew={-9} />
-            </AbsoluteFill>
-          ) : null}
-
-          <AbsoluteFill style={{ backgroundColor: "#fff6df", opacity: flash }} />
+        <Img
+          src={dir(`fg/${pad(frame)}.png`)}
+          style={{ position: "absolute", width: "100%", height: "100%", transformOrigin: "50% 100%", scale: "1.06" }}
+        />
+        <AbsoluteFill
+          style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 62%, rgba(4,7,10,0.35) 78%, rgba(4,7,10,0.94) 100%)" }}
+        />
+        {/* foreground embers, kept off the face */}
+        <AbsoluteFill
+          style={{
+            mixBlendMode: "screen",
+            maskImage: "radial-gradient(ellipse 250px 300px at 47% 41%, transparent 70%, #000 100%)",
+          }}
+        >
+          <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
         </AbsoluteFill>
-      </AbsoluteFill>
 
-      {/* watermark: never shakes or blurs */}
-      <Img src={staticFile("hira-logo.png")} style={{ position: "absolute", left: 540 - 105, top: 1510, width: 210 }} />
+        {dropped ? (
+          <AbsoluteFill style={{ alignItems: "center", top: 1330 }}>
+            <GoldName text={name.toUpperCase()} size={172} at={DROP + 1} />
+          </AbsoluteFill>
+        ) : null}
+        <AbsoluteFill style={{ backgroundColor: "#fff6df", opacity: flash }} />
+      </AbsoluteFill>
       <Audio src={dir("sfx.wav")} />
     </AbsoluteFill>
   );

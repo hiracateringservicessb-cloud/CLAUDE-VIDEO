@@ -16,11 +16,9 @@ def hit(f,g):                                                                   
     add(f,flt(noise(1.0),'lowpass',5500)*np.exp(-t(1.0)/.18),.32*g)
 def whoosh(f,d,g):
     r=t(d/30); add(f,flt(noise(d/30),'bandpass',[500,7000])[:len(r)]*(r/r[-1])**2.5,g)
-for i in range(8):                                                                        # one tick per giant letter
-    f=i*42/8; add(f,flt(noise(.07),'highpass',1800)*np.exp(-t(.07)/.014),.10+.02*i); add(f,kick(.12,240+25*i,110),.16+.02*i)
 for b in (0,14,28): add(b,kick(.3),.5)
-r=t(28/30); add(14,np.sin(2*np.pi*(180*r+300*r**2))*(r/r[-1])**2,.10); whoosh(14,28,.26); whoosh(60,10,.16); whoosh(88,10,.16)
-hit(42,1); hit(70,.6); hit(98,.75)
+r=t(28/30); add(14,np.sin(2*np.pi*(180*r+300*r**2))*(r/r[-1])**2,.10); whoosh(14,28,.26)
+hit(42,1.1)
 for b in range(42,126,14):
     add(b,kick(),.75); add(b+10.5,kick(.22),.45)
     add(b+7,flt(noise(.18),'bandpass',[900,5000])*np.exp(-t(.18)/.05),.26)
