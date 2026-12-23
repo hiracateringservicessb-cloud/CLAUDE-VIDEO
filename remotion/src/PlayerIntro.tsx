@@ -24,6 +24,7 @@ export type PlayerIntroProps = {
   size: number; // lettering size
   lift: number; // raise the people by this many px; their lower edge then dissolves into fog
   logo: { width: number; top: number };
+  desk?: { top: number; height: number }; // lit desk hiding the lower edge of the people, plus spotlights
   stage?: number; // y of a glowing stage ring around the people; also widens the background
 };
 
@@ -88,6 +89,37 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
+/** Swaying spotlights from above. */
+const Spots: React.FC<{ level: number }> = ({ level }) => {
+  const frame = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ mixBlendMode: "screen", opacity: level }}>
+      {[
+        [60, -27, "255,190,90"],
+        [330, -9, "255,225,170"],
+        [750, 9, "255,225,170"],
+        [1020, 27, "120,215,235"],
+      ].map(([x, a, c], i) => (
+        <div
+          key={i}
+          style={{
+            position: "absolute",
+            left: Number(x) - 260,
+            top: -120,
+            width: 520,
+            height: 1750,
+            transformOrigin: "50% 0",
+            rotate: `${Number(a) + 5 * Math.sin(frame / 15 + i * 1.7)}deg`,
+            clipPath: "polygon(47% 0, 53% 0, 100% 100%, 0 100%)",
+            background: `linear-gradient(to bottom, rgba(${c},0.75), rgba(${c},0.16) 60%, rgba(${c},0))`,
+            filter: "blur(16px)",
+          }}
+        />
+      ))}
+    </AbsoluteFill>
+  );
+};
+
 /** Half of a glowing golden ring lying on the floor; draws itself on from the middle. */
 const StageRing: React.FC<{ y: number; front: boolean; open: number; glow: number }> = ({ y, front, open, glow }) => (
   <svg width={1080} height={1920} style={{ position: "absolute", overflow: "visible", mixBlendMode: "screen", opacity: 0.55 + 0.45 * glow }}>
@@ -107,7 +139,7 @@ const StageRing: React.FC<{ y: number; front: boolean; open: number; glow: numbe
   </svg>
 );
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, logo: mark, stage }) => {
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, logo: mark, stage, desk }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -187,6 +219,8 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
           />
         ) : null}
 
+        {desk ? <Spots level={dropped ? 0.42 + 0.2 * beat + 0.35 * hit : interpolate(frame, [0, DROP], [0.05, 0.22], clamp)} /> : null}
+
         {/* see-through brand logo on the back wall */}
         <div
           style={{
@@ -234,7 +268,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
           </>
         ) : null}
         <AbsoluteFill
-          style={{ top: -lift, maskImage: lift ? `linear-gradient(to bottom, #000 ${stage ? 88 : 83}%, transparent 99%)` : undefined }}
+          style={{ top: -lift, maskImage: lift && !desk ? `linear-gradient(to bottom, #000 ${stage ? 88 : 83}%, transparent 99%)` : undefined }}
         >
         {people.map((p, i) => (
           <Img
@@ -255,6 +289,28 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
         <AbsoluteFill
           style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 62%, rgba(4,7,10,0.35) 78%, rgba(4,7,10,0.94) 100%)" }}
         />
+        {desk ? (
+          <div
+            style={{
+              position: "absolute",
+              left: 30,
+              top: desk.top,
+              width: 1020,
+              height: desk.height,
+              filter: `drop-shadow(0 0 ${14 + 26 * beat}px rgba(255,160,30,${dropped ? 0.85 : 0.3}))`,
+            }}
+          >
+            <div style={{ position: "absolute", inset: 0, clipPath: "polygon(0 0, 100% 0, 95.5% 100%, 4.5% 100%)", background: "linear-gradient(180deg, #ffe9a0, #d98a00 55%, #7a4300)", opacity: dropped ? 1 : 0.45 }} />
+            <div
+              style={{
+                position: "absolute",
+                inset: "9px 7px 4px",
+                clipPath: "polygon(0 0, 100% 0, 95.5% 100%, 4.5% 100%)",
+                background: `radial-gradient(ellipse 60% 110% at 50% 0%, rgba(255,170,50,${dropped ? 0.3 + 0.2 * beat : 0.08}), transparent), repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 14px, transparent 14px 40px), linear-gradient(180deg, #1a1614, #07090c)`,
+              }}
+            />
+          </div>
+        ) : null}
         {/* low fog in front of the people */}
         <Img
           src={dir(`bg/${pad(bgFrame)}.jpg`)}
@@ -267,7 +323,7 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
             opacity: lift ? 0.75 : 0,
             filter: "brightness(1.5)",
             scale: "-1.6 1.6",
-            maskImage: "linear-gradient(to bottom, transparent 64%, #000 76%)",
+            maskImage: `linear-gradient(to bottom, transparent ${desk ? 81 : 64}%, #000 ${desk ? 92 : 76}%)`,
           }}
         />
         {stage && dropped ? <StageRing y={stage} front open={ringOpen} glow={Math.max(beat, hit)} /> : null}
