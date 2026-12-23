@@ -10,3 +10,4 @@ threejs/dist/
 # PlayerIntro: staff footage and renders stay out of the public repo
 remotion/public/player-intro/
 remotion/out/player-intro*
+remotion/out/solo-*

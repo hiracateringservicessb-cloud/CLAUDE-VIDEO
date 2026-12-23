@@ -1,17 +1,17 @@
 import { AbsoluteFill, Audio, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { dir, font, pad } from "./PlayerIntro";
 
-// Group intro in brand colours: silhouettes in front of a neon ring, lights on at the drop.
+// Solo or group intro in brand colours: silhouettes in front of a neon ring, lights on at the drop.
 const DROP = 42;
 const YELLOW = "#FFD400";
 const INK = "#04150c";
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const RING = { x: 540, y: 860, r: 500 };
 
 export type TeamIntroProps = {
   /** back to front; `order` is the position of the name tag from left to right */
   people: { name: string; clip: string; scale: number; x: number; y: number; order: number; face: string }[];
   tagSize: number;
+  ringY: number; // centre of the neon ring; the logo follows it
 };
 
 const Streaks: React.FC<{ level: number }> = ({ level }) => {
@@ -44,9 +44,9 @@ const Streaks: React.FC<{ level: number }> = ({ level }) => {
   );
 };
 
-const NeonRing: React.FC<{ draw: number; power: number }> = ({ draw, power }) => {
+const NeonRing: React.FC<{ y: number; draw: number; power: number }> = ({ y, draw, power }) => {
   const frame = useCurrentFrame();
-  const { x, y, r } = RING;
+  const [x, r] = [540, 500];
   const dash = { pathLength: 1, strokeDasharray: `${draw / 2} 1`, strokeLinecap: "round" as const };
   // two halves grow from the bottom and meet at the top
   const arcs = [`M ${x} ${y + r} A ${r} ${r} 0 0 1 ${x} ${y - r}`, `M ${x} ${y + r} A ${r} ${r} 0 0 0 ${x} ${y - r}`];
@@ -74,7 +74,7 @@ const NeonRing: React.FC<{ draw: number; power: number }> = ({ draw, power }) =>
   );
 };
 
-export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize }) => {
+export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize, ringY }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const on = t >= 0;
@@ -85,7 +85,7 @@ export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize }) => {
   const draw = interpolate(frame, [4, DROP - 4], [0, 1], clamp);
   const bgFrame = Math.min(181, Math.round(frame * 1.4));
   const logo = staticFile("hira-logo.png");
-  const logoBox = { left: 185, top: 382, width: 710, height: 476 } as const;
+  const logoBox = { left: 185, top: ringY - 478, width: 710, height: 476 } as const;
   const sweep = interpolate((t - 8) % 42, [0, 18], [-30, 130], clamp);
   const tags = [...people].sort((a, b) => a.order - b.order);
 
@@ -135,7 +135,7 @@ export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize }) => {
             />
           ) : null}
         </div>
-        <NeonRing draw={draw} power={Math.max(beat, hit)} />
+        <NeonRing y={ringY} draw={draw} power={Math.max(beat, hit)} />
 
         {/* the team: silhouettes first, fully lit at the drop */}
         <AbsoluteFill style={{ top: -330, maskImage: "linear-gradient(to bottom, #000 91%, transparent 99.5%)" }}>
@@ -165,7 +165,7 @@ export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize }) => {
             mixBlendMode: "screen",
             opacity: on ? 1 : 0.6,
             filter: "sepia(1) saturate(4) hue-rotate(-4deg)",
-            maskImage: people.map((p) => `radial-gradient(ellipse 170px 210px at ${p.face}, transparent 70%, #000 100%)`).join(","),
+            maskImage: people.map((p) => `radial-gradient(ellipse ${310 * p.scale}px ${385 * p.scale}px at ${p.face}, transparent 70%, #000 100%)`).join(","),
             maskComposite: "intersect",
           }}
         >
@@ -174,7 +174,7 @@ export const TeamIntro: React.FC<TeamIntroProps> = ({ people, tagSize }) => {
 
         {/* name tags: one slanted strip, sliding in one after another */}
         {on ? (
-          <div style={{ position: "absolute", left: 0, top: 1566, width: 1080, display: "flex", justifyContent: "center", gap: 14 }}>
+          <div style={{ position: "absolute", left: 0, top: 1613 - tagSize * 0.78, width: 1080, display: "flex", justifyContent: "center", gap: 14 }}>
             {tags.map((p, i) => {
               const k = t - 2 - i * 3;
               const slide = interpolate(k, [0, 5, 8, 11], [i === 1 ? 260 : 900, -16, 5, 0], clamp) * (i === 0 ? -1 : 1);
