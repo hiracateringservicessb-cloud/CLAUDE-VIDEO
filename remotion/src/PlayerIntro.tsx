@@ -14,8 +14,15 @@ export const INTRO_FPS = 30;
 export const INTRO_FRAMES = 126; // 9 beats of 14 frames (~129 BPM)
 const DROP = 42; // the one big hit: logo lights up, name lands
 
-/** `clip`: folder in public/player-intro with the cut-out frames. `size`: lettering size, `scale`: subject scale, `face`: where embers stay away. */
-export type PlayerIntroProps = { name: string; clip: string; size: number; scale: number; face: string };
+/**
+ * One person or a group in the same shot, listed back to front (and left to right for the names).
+ * `clip`: folder in public/player-intro with the cut-out frames, `scale`: size from the bottom edge,
+ * `x`: sideways shift in px, `face`: where the embers stay away.
+ */
+export type PlayerIntroProps = {
+  people: { name: string; clip: string; scale: number; x: number; face: string }[];
+  size: number; // lettering size
+};
 
 const dir = (f: string) => staticFile(`player-intro/${f}`);
 const pad = (n: number) => String(n).padStart(3, "0");
@@ -78,7 +85,7 @@ const GoldName: React.FC<{ text: string; size: number; at: number; skew?: number
   );
 };
 
-export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scale, face }) => {
+export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size }) => {
   const frame = useCurrentFrame();
   const t = frame - DROP;
   const dropped = t >= 0;
@@ -144,10 +151,21 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scal
           style={{ position: "absolute", width: "100%", height: "100%", mixBlendMode: "screen", opacity: 0.55, scale: "-1.35 1.35" }}
         />
 
-        <Img
-          src={dir(`${clip}/${pad(frame)}.png`)}
-          style={{ position: "absolute", width: "100%", height: "100%", transformOrigin: "50% 100%", scale: String(scale) }}
-        />
+        {people.map((p, i) => (
+          <Img
+            key={p.clip}
+            src={dir(`${p.clip}/${pad(frame)}.png`)}
+            style={{
+              position: "absolute",
+              width: "100%",
+              height: "100%",
+              transformOrigin: "50% 100%",
+              translate: `${p.x}px 0`,
+              scale: String(p.scale),
+              filter: i ? "drop-shadow(-14px 6px 22px rgba(0,0,0,0.55))" : undefined,
+            }}
+          />
+        ))}
         <AbsoluteFill
           style={{ background: "linear-gradient(to bottom, rgba(4,7,10,0) 62%, rgba(4,7,10,0.35) 78%, rgba(4,7,10,0.94) 100%)" }}
         />
@@ -155,15 +173,20 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ name, clip, size, scal
         <AbsoluteFill
           style={{
             mixBlendMode: "screen",
-            maskImage: `radial-gradient(ellipse 250px 300px at ${face}, transparent 70%, #000 100%)`,
+            maskImage: people
+              .map((p) => `radial-gradient(ellipse 250px 300px at ${p.face}, transparent 70%, #000 100%)`)
+              .join(","),
+            maskComposite: "intersect",
           }}
         >
           <Img src={dir(`embers/${pad(bgFrame)}.jpg`)} style={{ width: "100%", height: "100%", scale: "1.7" }} />
         </AbsoluteFill>
 
         {dropped ? (
-          <AbsoluteFill style={{ alignItems: "center", top: 1330 }}>
-            <GoldName text={name.toUpperCase()} size={size} at={DROP + 1} />
+          <AbsoluteFill style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "center", gap: size * 0.45, top: 1416 - size / 2 }}>
+            {people.map((p, i) => (
+              <GoldName key={p.clip} text={p.name.toUpperCase()} size={size} at={DROP + 1 + i * 4} />
+            ))}
           </AbsoluteFill>
         ) : null}
         <AbsoluteFill style={{ backgroundColor: "#fff6df", opacity: flash }} />

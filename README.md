@@ -92,7 +92,7 @@ terapung perlahan dengan cahaya berdenyut setiap rentak. Masa dikongsi dalam
 
 Gaya diambil daripada `analysis/CHADI-RIAD-ANALYSIS.md`. Lapisan imej (klip staf, latar) dan hasil render
 **tidak** disimpan dalam repo ini kerana ia public. `remotion/scripts/player_intro_layers.py` membina lapisan
-daripada frame + matte, `player_intro_sfx.py` menjana bunyi. Nama ialah prop komposisi.
+daripada frame + matte, `player_intro_sfx.py` menjana bunyi. Prop `people` menerima seorang atau beberapa orang dalam shot yang sama (nama, klip, skala, anjakan).
 Font League Spartan perlu berada dalam `remotion/public/player-intro/`.
 
 ## Output yang dirender
