@@ -17,10 +17,10 @@ const DROP = 42; // the one big hit: logo lights up, name lands
 /**
  * One person or a group in the same shot, listed back to front (and left to right for the names).
  * `clip`: folder in public/player-intro with the cut-out frames, `scale`: size from the bottom edge,
- * `x`: sideways shift in px, `face`: where the embers stay away.
+ * `x`/`y`: shift in px, `label`: centre of the name (default: all names in one row), `face`: where the embers stay away.
  */
 export type PlayerIntroProps = {
-  people: { name: string; clip: string; scale: number; x: number; face: string }[];
+  people: { name: string; clip: string; scale: number; x: number; y?: number; face: string; label?: { x: number; y: number } }[];
   size: number; // lettering size
   lift: number; // raise the people by this many px; their lower edge then dissolves into fog
   logo: { width: number; top: number };
@@ -207,9 +207,9 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
               width: "100%",
               height: "100%",
               transformOrigin: "50% 100%",
-              translate: `${p.x}px 0`,
+              translate: `${p.x}px ${p.y ?? 0}px`,
               scale: String(p.scale),
-              filter: i ? "drop-shadow(-14px 6px 22px rgba(0,0,0,0.55))" : undefined,
+              filter: i ? "drop-shadow(0 6px 24px rgba(0,0,0,0.55))" : undefined,
             }}
           />
         ))}
@@ -247,9 +247,16 @@ export const PlayerIntro: React.FC<PlayerIntroProps> = ({ people, size, lift, lo
 
         {dropped ? (
           <AbsoluteFill style={{ flexDirection: "row", alignItems: "flex-start", justifyContent: "center", gap: size * 0.45, top: 1416 - size / 2 }}>
-            {people.map((p, i) => (
-              <GoldName key={p.clip} text={p.name.toUpperCase()} size={size} at={DROP + 1 + i * 4} />
-            ))}
+            {people.map((p, i) => {
+              const el = <GoldName key={p.clip} text={p.name.toUpperCase()} size={size} at={DROP + 1 + i * 4} />;
+              return p.label ? (
+                <div key={p.clip} style={{ position: "absolute", left: p.label.x, top: p.label.y - 1416, translate: "-50% 0" }}>
+                  {el}
+                </div>
+              ) : (
+                el
+              );
+            })}
           </AbsoluteFill>
         ) : null}
         <AbsoluteFill style={{ backgroundColor: "#fff6df", opacity: flash }} />
