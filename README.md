@@ -140,3 +140,6 @@ pentas diwarnakan semula bagi 119 frame ikut data LED rujukan. Turutan: `colors.
 Rakaman orang dan video akhir tidak disimpan dalam repo.
 Papan nama (pilihan): `NAMA=... FON=Anton-Regular.ttf` pada `stage.py base` membina huruf LED tergantung, satu laluan
 cahaya setiap huruf; `comp.py` menghidupkannya satu demi satu (`name_env`).
+
+Klip lain: `cutgen.py <kerja> <frame> <frame tangan diangkat>` menggantikan `cutout.py`/`notch.py`. Pilihan `comp.py`:
+`PUSAT` (kedudukan kepala, mesti sama dengan cutgen), `EXPO`, `LOKAL` (kontras kain), `KULIT` (kurangkan cahaya tepi pada kulit).

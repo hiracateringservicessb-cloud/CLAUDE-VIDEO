@@ -2,7 +2,7 @@
 comp.py <kerja> <base.npz> <fogdir> <drive.npy> <outdir> <f0,f1,...> [skala]"""
 import sys, os, numpy as np, cv2, OpenEXR
 from comp_common import tone
-cv2.setNumThreads(1); EX = float(os.environ.get("EXPO", ".62")); WK, BASE, FOG, DRV, OUT = sys.argv[1:6]; FR = [int(x) for x in sys.argv[6].split(',')]; SC = float(sys.argv[7]) if len(sys.argv) > 7 else 1.
+cv2.setNumThreads(1); REF = int(os.environ.get('PUSAT', 549)); EX, LOC = float(os.environ.get("EXPO", ".62")), float(os.environ.get("LOKAL", ".35")); WK, BASE, FOG, DRV, OUT = sys.argv[1:6]; FR = [int(x) for x in sys.argv[6].split(',')]; SC = float(sys.argv[7]) if len(sys.argv) > 7 else 1.
 W, H = int(1920*SC), int(1080*SC); os.makedirs(OUT, exist_ok=True)
 b = np.load(BASE); D = np.load(DRV); dx = np.load(f'{WK}/cutm/dx.npy'); GR = [f'g{a}{s}' for a in range(8) for s in 'LR']
 B = np.stack([b[k].astype(np.float32) for k in GR]); BW = b['w'].astype(np.float32)*.5+b['h'].astype(np.float32)*.55+b['b'].astype(np.float32); bh, bw = BW.shape[:2]
@@ -45,9 +45,9 @@ def person(f, z, ox, oy):
     if NK: gl = GOLD*float(name_env(f).mean())*.30; cl = cl+gl; cr = cr+gl; al = al+gl*.25                                  # cahaya papan nama dari belakang
     y = c.mean(-1, keepdims=True); c = np.maximum(y+(c-y)*np.array([1.10, 1.10, 1.10], np.float32), 0); sheen = c*1.05+y*.12+.018
     rim = rl[..., None]*cl*2.5+rr[..., None]*cr*2.5+top[..., None]*(dv[7].mean(0)*.6+dv[0].mean(0)*.4)*1.3
-    rim = rim*np.clip((1-inf)*2.4+.16, 0, 1)[..., None]; loc = np.clip(y/np.maximum(G(y[..., 0], 26)[..., None], .02), .5, 1.6)**.35    # rim hanya dekat tepi; kontras tempatan kain
+    rim = rim*np.clip((1-inf)*2.4+.16, 0, 1)[..., None]; rim = rim*(1-float(os.environ.get('KULIT', 0))*G(np.clip(((c[..., 0]-c[..., 2])/np.maximum(y[..., 0], .02)-.10)/.16, 0, 1), 7))[..., None]; loc = np.clip(y/np.maximum(G(y[..., 0], 26)[..., None], .02), .5, 1.6)**LOC    # rim hanya dekat tepi; kontras tempatan kain
     out = c*loc*lit*EX+sheen*rim*.95+.07*(fr**3)[..., None]*(cl*rl[..., None]+cr*rr[..., None])
-    s = .745*SC*z; M = np.float32([[s, 0, W/2+ox-549*s], [0, s, H-1912*s+oy+ (z-1)*0]])
+    s = .745*SC*z; M = np.float32([[s, 0, W/2+ox-REF*s], [0, s, H-1912*s+oy+ (z-1)*0]])
     A = cv2.INTER_AREA if s < .5 else cv2.INTER_LINEAR
     pm = np.dstack([out*a[..., None], a]); pm = G(pm, .45/s*.55) if s < 1 else pm; return cv2.warpAffine(pm, M, (W, H), flags=A if A == cv2.INTER_LINEAR else cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); vg = 1-.34*np.clip(((xx/W-.5)**2*2.3+(yy/H-.5)**2*1.7), 0, 1)[..., None]
