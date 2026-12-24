@@ -1,7 +1,7 @@
 """Pentas gerbang LED sebenar dalam Blender Cycles.
 stage.py base <out.exr> <samples> <pct>      : pentas, satu laluan cahaya (light group) bagi setiap separuh gerbang
 stage.py fog  <outdir>  <samples> <pct> <drive.npy> <f0,f1,..> : kabus rendah sahaja (alfa), warna LED ikut frame"""
-import bpy, sys, math, random
+import bpy, sys, math, random, os
 from mathutils import Vector
 A = sys.argv[1:]; MODE, OUT, SPP, PCT = A[0], A[1], int(A[2]), int(A[3]); random.seed(4)
 bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene
@@ -120,6 +120,14 @@ for x in (-6.6, 6.6): light('bk', 'SPOT', (x, 25, 6.8), 500, (.75, .85, 1.), tgt
 light('fill', 'AREA', (0, 3, 6.5), 420, (.7, .8, 1.), 6., grp='h', tgt=(0, 17, 3.5))
 for x in (-7.6, 7.6):                                       # cahaya cucian sisi pada menara dan pembesar suara
     for y in (8.2, 16.): light('wash', 'AREA', (x, y, .25), 60, (.55, .7, 1.), .6, grp='h', tgt=(x*.93, y+2.5, 6))
+# pancaran lampu konsert (SINAR=1): kipas simetri dari rangka belakang, setiap pasang satu kumpulan cahaya
+BEAM = [(5.3, 9.6, .45, 8.6, 11.5, 7.6), (5.9, 13.2, .45, 6.6, 14., 7.6), (4.9, 9.8, 6.9, 5.4, 9.2, 0), (6.4, 17., .45, 10.6, 19., 8.)] if os.environ.get('SINAR') else []
+for i, (x, y, z, tx, ty, tz) in enumerate(BEAM):
+    for sx in (-1, 1):
+        light(f'sinar{i}', 'SPOT', (sx*x, y, z), 9e4, (1, 1, 1), grp=f's{i}', tgt=(sx*tx, ty, tz)); q = (Vector((sx*tx, ty, tz))-Vector((sx*x, y, z))).normalized(); c = Vector((sx*x, y, z))-q*.16
+        rod('kepala', c-q*.17, c+q*.12, .13, BLK, 20)
+for l in bpy.data.lights:
+    if l.name.startswith('sinar'): l.spot_size = math.radians(5.5); l.spot_blend = .35; l.shadow_soft_size = .05
 bulb = rod('bulb', (0, 28.45, 1.36), (0, 28.44, 1.36), .05, mat('bulb', emit=((1, .97, .92), 260.)), 16); bulb.lightgroup = 'b'
 # --- papan nama: huruf LED tergantung di belakang orang. NAMA=... FON=....ttf
 import os
@@ -147,7 +155,7 @@ if NAME:
     truss((-5.2, YN+.1, 7.4), (5.2, YN+.1, 7.4), STEEL)
 # --- kamera 27.7 mm, ketinggian dada, anjakan ufuk
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); S.collection.objects.link(co); S.camera = co
-co.location = (0, 0, 1.3); co.rotation_euler = (math.pi/2, 0, 0); cam.sensor_width = 36; cam.lens = 27.7/1.06; cam.shift_y = (.55-.5)*1080/1920/1.06
+co.location = (0, 0, 1.3); co.rotation_euler = (math.pi/2, 0, 0); cam.sensor_width = 36; cam.lens = float(os.environ.get('LENSA', 27.7))/1.06; cam.shift_y = (float(os.environ.get('UFUK', .55))-.5)*1080/1920/1.06
 cam.dof.use_dof = True; cam.dof.focus_distance = 3.6; cam.dof.aperture_fstop = 2.0; cam.dof.aperture_blades = 9; cam.clip_end = 100
 
 S.render.engine = 'CYCLES'; C = S.cycles; C.device = 'CPU'; C.samples = SPP; C.use_adaptive_sampling = False; C.max_bounces = 5; C.diffuse_bounces = 2; C.glossy_bounces = 3; C.volume_bounces = 0; C.transparent_max_bounces = 8
@@ -166,6 +174,7 @@ if MODE == 'base':
     for a in range(8):
         for sd in 'LR': VL.lightgroups.add(name=f'g{a}{sd}')
     for i in range(len(NAME)): VL.lightgroups.add(name=f'n{i}')
+    for i in range(len(BEAM)): VL.lightgroups.add(name=f's{i}')
     VL.lightgroups.add(name='w'); VL.lightgroups.add(name='h'); VL.lightgroups.add(name='b'); VL.use_pass_z = True; VL.cycles.denoising_store_passes = True
     im.media_type = 'MULTI_LAYER_IMAGE' if hasattr(im, 'media_type') else None; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '16'; S.render.filepath = OUT; bpy.ops.render.render(write_still=True)
 else:
@@ -173,8 +182,10 @@ else:
     D = np.load(A[4]); FR = [int(x) for x in A[5].split(',')]
     for ob in S.objects:
         if ob.type == 'MESH': ob.is_holdout = True
+        if ob.name.startswith('sinar'): ob.hide_render = True
         if ob.name.startswith('wash'): ob.visible_volume_scatter = False      # elak tompok putih dalam kabus
-    o, t = volume('fog', (-10.5, 5.2, .012), (10.5, 29, 1.7)); N = t.nodes; K = t.links.new; o.is_holdout = False
+    DEPAN = bool(os.environ.get('DEPAN'))                                     # DEPAN=1: kabus di hadapan orang
+    o, t = volume('fog', (-4, 1.5, .012), (4, 4.2, 1.1)) if DEPAN else volume('fog', (-10.5, 5.2, .012), (10.5, 29, 1.7)); N = t.nodes; K = t.links.new; o.is_holdout = False
     g = nd('ShaderNodeNewGeometry'); mp = nd('ShaderNodeMapping'); K(g.outputs['Position'], mp.inputs['Vector'])
     wp = nd('ShaderNodeTexNoise', noise_dimensions='4D', _Scale=.55, _Detail=2.); K(mp.outputs[0], wp.inputs['Vector'])
     ad = nd('ShaderNodeVectorMath', operation='MULTIPLY_ADD'); ad.inputs[1].default_value = (1.3, 1.3, .7); K(wp.outputs['Color'], ad.inputs[0]); K(mp.outputs[0], ad.inputs[2])
@@ -187,9 +198,9 @@ else:
             if isinstance(x, (int, float)): n.inputs[i].default_value = x
             else: K(x, n.inputs[i])
         return n.outputs[0]
-    thr = M('MULTIPLY_ADD', sp.outputs['Z'], .30, .40)                      # makin tinggi makin jarang
+    thr = M('MULTIPLY_ADD', sp.outputs['Z'], .42, .33) if DEPAN else M('MULTIPLY_ADD', sp.outputs['Z'], .30, .40)                      # makin tinggi makin jarang
     den = M('MULTIPLY', M('MAXIMUM', M('SUBTRACT', ns.outputs[0], thr), 0.), 9.0)
-    front = nd('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); front.inputs[1].default_value = 5.4; front.inputs[2].default_value = 9.; K(sp.outputs['Y'], front.inputs[0]); den = M('MULTIPLY', den, front.outputs[0])
+    front = nd('ShaderNodeMapRange', interpolation_type='SMOOTHSTEP'); front.inputs[1].default_value, front.inputs[2].default_value = (1.5, 2.3) if DEPAN else (5.4, 9.); K(sp.outputs['Y'], front.inputs[0]); den = M('MULTIPLY', den, front.outputs[0])
     v = nd('ShaderNodeVolumePrincipled', _Anisotropy=.25); v.inputs['Color'].default_value = (.93, .95, 1, 1); K(den, v.inputs['Density']); q = nd('ShaderNodeOutputMaterial'); K(v.outputs[0], q.inputs['Volume'])
     S.render.film_transparent = True; C.use_denoising = True; C.denoiser = 'OPENIMAGEDENOISE'; C.denoising_prefilter = 'FAST'; cam.dof.use_dof = False; C.max_bounces = 1; C.volume_biased = True if hasattr(C, 'volume_biased') else None
     if hasattr(C, 'volume_step_rate'): C.volume_step_rate = 2.
