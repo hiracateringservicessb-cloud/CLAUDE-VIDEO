@@ -121,6 +121,30 @@ light('fill', 'AREA', (0, 3, 6.5), 420, (.7, .8, 1.), 6., grp='h', tgt=(0, 17, 3
 for x in (-7.6, 7.6):                                       # cahaya cucian sisi pada menara dan pembesar suara
     for y in (8.2, 16.): light('wash', 'AREA', (x, y, .25), 60, (.55, .7, 1.), .6, grp='h', tgt=(x*.93, y+2.5, 6))
 bulb = rod('bulb', (0, 28.45, 1.36), (0, 28.44, 1.36), .05, mat('bulb', emit=((1, .97, .92), 260.)), 16); bulb.lightgroup = 'b'
+# --- papan nama: huruf LED tergantung di belakang orang. NAMA=... FON=....ttf
+import os
+NAME, FONT = os.environ.get('NAMA', ''), os.environ.get('FON', '')
+if NAME:
+    fnt = bpy.data.fonts.load(FONT); YN, ZB, CAP, LW, PITCH, GAP = 7.15, 2.16, 1.42, .80, .90, .62; h2 = len(NAME)//2
+    BODY = mat('body', (.05, .048, .05), .32, .9); LIP = mat('lip', (.42, .33, .2), .25, 1.)
+    def letter(ch, **k):
+        c = bpy.data.curves.new('h', 'FONT'); c.body = ch; c.font = fnt; c.resolution_u = 8
+        for a_, v_ in k.items(): setattr(c, a_, v_)
+        o = bpy.data.objects.new('h', c); S.collection.objects.link(o); return o
+    for i, ch in enumerate(NAME):
+        x0 = GAP+PITCH*(i-h2) if i >= h2 else -GAP-PITCH*(h2-i)+(PITCH-LW)
+        p0 = letter(ch); bpy.context.view_layer.update(); bb = [Vector(v) for v in p0.bound_box]; lx, hx = min(v.x for v in bb), max(v.x for v in bb); ly, hy = min(v.y for v in bb), max(v.y for v in bb); bpy.data.objects.remove(p0)
+        sy = CAP/(hy-ly); sx = LW/(hx-lx); e = 1/sy
+        face = mat(f'nf{i}', (.055, .05, .05), .28, emit=((1, 1, 1), .22)); tube = mat(f'nt{i}', (.8, .8, .8), .4, emit=((1, 1, 1), 16.))
+        parts = [(letter(ch, extrude=.10*e, bevel_depth=.012*e, bevel_resolution=2), BODY, .10, None), (letter(ch, extrude=.012*e, offset=-.030*e), face, -.022, f'n{i}'),
+                 (letter(ch, fill_mode='NONE', bevel_depth=.0135*e, bevel_resolution=4, offset=-.052*e), tube, -.052, f'n{i}'), (letter(ch, fill_mode='NONE', bevel_depth=.012*e, bevel_resolution=2, offset=.004*e), LIP, -.012, None)]
+        for o, m, dy, g in parts:
+            o.data.materials.append(m); o.scale = (sx, sy, sy); o.rotation_euler = (math.pi/2, 0, 0); o.location = (x0-lx*sx, YN+dy, ZB-ly*sy)
+            if g: o.lightgroup = g
+        for q in (.2, .8): rod('gantung', (x0+LW*q, YN+.1, ZB+CAP-.12), (x0+LW*q, YN+.1, 7.3), .006, STEEL, 6)
+    for z in (ZB+CAP*.30, ZB+CAP*.74):                                  # rel penyokong di belakang huruf
+        for sx_ in (-1, 1): rod('rel', (sx_*(GAP-.05), YN+.24, z), (sx_*(GAP+PITCH*h2), YN+.24, z), .022, STEEL, 10)
+    truss((-5.2, YN+.1, 7.4), (5.2, YN+.1, 7.4), STEEL)
 # --- kamera 27.7 mm, ketinggian dada, anjakan ufuk
 cam = bpy.data.cameras.new('c'); co = bpy.data.objects.new('c', cam); S.collection.objects.link(co); S.camera = co
 co.location = (0, 0, 1.3); co.rotation_euler = (math.pi/2, 0, 0); cam.sensor_width = 36; cam.lens = 27.7/1.06; cam.shift_y = (.55-.5)*1080/1920/1.06
@@ -141,6 +165,7 @@ if MODE == 'base':
     VL = S.view_layers[0]
     for a in range(8):
         for sd in 'LR': VL.lightgroups.add(name=f'g{a}{sd}')
+    for i in range(len(NAME)): VL.lightgroups.add(name=f'n{i}')
     VL.lightgroups.add(name='w'); VL.lightgroups.add(name='h'); VL.lightgroups.add(name='b'); VL.use_pass_z = True; VL.cycles.denoising_store_passes = True
     im.media_type = 'MULTI_LAYER_IMAGE' if hasattr(im, 'media_type') else None; im.file_format = 'OPEN_EXR_MULTILAYER'; im.color_depth = '16'; S.render.filepath = OUT; bpy.ops.render.render(write_still=True)
 else:

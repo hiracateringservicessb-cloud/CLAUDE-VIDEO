@@ -6,6 +6,15 @@ cv2.setNumThreads(1); WK, BASE, FOG, DRV, OUT = sys.argv[1:6]; FR = [int(x) for 
 W, H = int(1920*SC), int(1080*SC); os.makedirs(OUT, exist_ok=True)
 b = np.load(BASE); D = np.load(DRV); dx = np.load(f'{WK}/cutm/dx.npy'); GR = [f'g{a}{s}' for a in range(8) for s in 'LR']
 B = np.stack([b[k].astype(np.float32) for k in GR]); BW = b['w'].astype(np.float32)*.5+b['h'].astype(np.float32)*.55+b['b'].astype(np.float32); bh, bw = BW.shape[:2]
+NK = sorted(k for k in b.files if k[0] == 'n'); BN = np.stack([b[k].astype(np.float32) for k in NK]) if NK else None; GOLD = np.array([1., .34, .055], np.float32)
+def name_env(f):
+    """Kecerahan setiap huruf: berkelip hidup satu demi satu, hentakan serentak pada f50, kilauan menyapu f82-104."""
+    e = []
+    for i in range(len(NK)):
+        a = f-(9+3.6*i); fl = [.55, .05, .02, .9, .12, .75, 1.35, 1.2, 1.1]
+        v = 0. if a < 0 else (fl[int(a)] if a < len(fl) else 1.)
+        v *= 1+.75*np.exp(-max(f-50, 0)/6.)*(f >= 50)+.9*np.exp(-((f-(83+2.6*i))/2.6)**2)+.03*np.sin(f*2.1+i*1.7); e.append(v)
+    return np.array(e, np.float32)
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s)
 lin = lambda x: np.where(x <= .04045, x/12.92, ((x+.055)/1.055)**2.4).astype(np.float32)
 unit = lambda v: v/np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-5)
@@ -33,6 +42,7 @@ def person(f, z, ox, oy):
     lit = key[..., None]*np.array([1.0, .945, .90], np.float32)*.95 + (.085+.06*np.clip(-N[..., 1:2], 0, 1)*1.5)*(al*.75+.25)
     side = lambda s: np.clip((L3((s*.86, .18, -.42))+.36)/1.05, 0, 1)**2.0               # gerbang di sisi dan belakang
     rl, rr = side(-1), side(1); top = np.clip((L3((0, .88, -.45))+.30)/1.1, 0, 1)**2.2
+    if NK: gl = GOLD*float(name_env(f).mean())*.30; cl = cl+gl; cr = cr+gl; al = al+gl*.25                                  # cahaya papan nama dari belakang
     y = c.mean(-1, keepdims=True); c = np.maximum(y+(c-y)*np.array([1.10, 1.10, 1.10], np.float32), 0); sheen = c*1.05+y*.12+.018
     rim = rl[..., None]*cl*2.5+rr[..., None]*cr*2.5+top[..., None]*(dv[7].mean(0)*.6+dv[0].mean(0)*.4)*1.3
     rim = rim*np.clip((1-inf)*2.4+.16, 0, 1)[..., None]; loc = np.clip(y/np.maximum(G(y[..., 0], 26)[..., None], .02), .5, 1.6)**.35    # rim hanya dekat tepi; kontras tempatan kain
@@ -45,6 +55,7 @@ for f in FR:
     t = (f-1)/118; e = t+.06*np.sin(2*np.pi*t)*0; z = 1+.050*e; tm = (f-1)/24
     hx = SC*(1.5*np.sin(1.9*tm+.4)+.9*np.sin(4.3*tm+1.)+.35*np.sin(9.1*tm)); hy = SC*(1.2*np.sin(2.3*tm+2.)+.7*np.sin(5.1*tm))   # getaran kamera halus
     x = np.tensordot(D[f-1].reshape(16, 3)[:, None, None, :]*0+1, np.zeros(1), 0) if False else np.einsum('ghwc,gc->hwc', B, D[f-1].reshape(16, 3).astype(np.float32), optimize=True)+BW
+    if NK: x = x+np.einsum('ghwc,g->hwc', BN, name_env(f))*GOLD
     q = fogf(f)
     if q is not None: x = x*(1-np.clip(q[..., 3:], 0, 1)*.92)+np.maximum(q[..., :3], 0)*2.1
     k = SC*1920/(bw/1.06)*z; cx, cy = bw/2, bh/2+(.05*1080/1.06)*(bh/1146)*0

@@ -138,3 +138,5 @@ Pentas 3D dalam Blender Cycles (1920×1080). Setiap separuh gerbang ialah laluan
 pentas diwarnakan semula bagi 119 frame ikut data LED rujukan. Turutan: `colors.py` → `stage.py base` → `denoise.py`
 → `stage.py fog` → `scripts/cutout.py` dengan latar `-` → `notch.py` → `normals.py` → `smooth.py` → `comp.py` → ffmpeg.
 Rakaman orang dan video akhir tidak disimpan dalam repo.
+Papan nama (pilihan): `NAMA=... FON=Anton-Regular.ttf` pada `stage.py base` membina huruf LED tergantung, satu laluan
+cahaya setiap huruf; `comp.py` menghidupkannya satu demi satu (`name_env`).
