@@ -3,7 +3,7 @@ intro_pentas.py <base.npz> <fog> <fogd> <drive.npy> <keluar> <f0,f1,..> <L|P> <c
 import sys, os, numpy as np, cv2, OpenEXR
 from comp_common import tone
 cv2.setNumThreads(1); BASE, FOG, FGD, DRV, O = sys.argv[1:6]; FR = [int(v) for v in sys.argv[6].split(',')]; POT = sys.argv[7] == 'P'; P = [a.split(':') for a in sys.argv[8:10]]; os.makedirs(O, exist_ok=True)
-W, H = (1080, 1920) if POT else (1920, 1080); HIT = 32; SC, YB = (.60, 1690) if POT else (.735, 1090)
+W, H = (1080, 1920) if POT else (1920, 1080); HIT = 32; SC, YB = (.585, 1930) if POT else (.735, 1090)
 b = np.load(BASE); D = np.load(DRV).astype(np.float32); GR = [f'g{a}{s}' for a in range(8) for s in 'LR']; B = np.stack([b[k] for k in GR]).astype(np.float32); BS = np.stack([b[f's{i}'] for i in range(4)]).astype(np.float32); BW = b['w'].astype(np.float32)*.5+b['h'].astype(np.float32)*.55+b['b'].astype(np.float32); bh, bw = BW.shape[:2]
 G = lambda x, s: cv2.GaussianBlur(x, (0, 0), s); C = lambda v, a=0., b=1.: np.clip(v, a, b); eo = lambda t: 1-(1-C(t))**4
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); CY, RD = np.array([.10, .78, 1.], np.float32), np.array([1., .10, .26], np.float32)
@@ -44,15 +44,15 @@ for f in FR:
     z = 1+.055*e+.018*hit; k = W/(bw/1.06)*z; hx, hy = 1.6*np.sin(1.9*t+.4)+.9*np.sin(4.3*t+1.)+7*hit*np.sin(f*2.6), 1.3*np.sin(2.3*t+2.)+.7*np.sin(5.1*t)+7*hit*np.cos(f*3.1); M = np.float32([[k, 0, W/2-bw/2*k+hx], [0, k, H/2-bh/2*k+hy]])
     x = np.maximum(cv2.warpAffine(x, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), 0); x = x+spark(f, z, hx, hy); h = sm(np.minimum(x, 14.)); an = cv2.GaussianBlur(np.maximum(h-3.2, 0), (0, 0), 70, sigmaY=1.1); x = x+up(an)*np.array([.10, .22, .34], np.float32)*.13; x = x*.92+up(G(h, 2))*.05+up(G(h, 7.5))*.024+up(G(h, 27))*.012
     x = np.maximum(tone(x*vg*1.02).astype(np.float32), 0)**2.2; x = x*C(x.mean(-1, keepdims=True)/.035)**.35          # hitam pekat;  ruang paparan linear untuk grafik
-    qd = np.maximum(cv2.warpAffine(fogf(f, FGD), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0); r0, r1 = (.735, .15) if POT else (.80, .20); ramp = C((yy/H-r0)/r1)[..., None]
+    qd = np.maximum(cv2.warpAffine(fogf(f, FGD), M, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), 0); r0, r1 = (.86, .14) if POT else (.80, .20); ramp = C((yy/H-r0)/r1)[..., None]
     for i, (d, X, ctr) in enumerate(P):
         p = cv2.imread(f'{d}/{f:03d}.png', -1).astype(np.float32)/255; p[..., :3] = p[..., 2::-1]**2.2*p[..., 3:]; s = SC*(1+.035*e)*(1+.04*hit); sl = (1-eo((f-4-3*i)/18.))*(-1 if i == 0 else 1)*W*.55
-        q = cv2.warpAffine(G(p, .5) if s < .7 else p, np.float32([[s, 0, float(X)-float(ctr)*s+sl], [0, s, YB-1912*s]]), (W, H), flags=cv2.INTER_LINEAR); col = (CY, RD)[i]; cut = C((YB-20-yy)/(260 if POT else 150))[..., None]**.8 if POT else np.ones((H, W, 1), np.float32)
+        q = cv2.warpAffine(G(p, .5) if s < .7 else p, np.float32([[s, 0, float(X)-float(ctr)*s+sl], [0, s, YB-1912*s]]), (W, H), flags=cv2.INTER_LINEAR); col = (CY, RD)[i]; cut = 1.
         c, al = q[..., :3]*cut, q[..., 3:]*cut; hd = (q[..., 3] > .5).astype(np.uint8); dist = cv2.distanceTransform(1-hd, cv2.DIST_L2, 5); o2, o1, pre = C(14.5-dist)[..., None]*cut, C(8.-dist)[..., None]*cut, 1-on
         shd = cv2.warpAffine(dist, np.float32([[1, 0, 13 if i == 0 else -13], [0, 1, 13]]), (W, H), borderMode=cv2.BORDER_CONSTANT, borderValue=999.); x = x*(1-.6*C(1-shd/24.)[..., None]*cut); x = x+up(G(sm(o2), 8))[..., None]*(1-o2)*col*(.34+.35*hit+.12*h2)
         x = x*(1-o2)+o2*col*(on+.9*pre); x = x*(1-o1)+o1*(.95*on+.012*pre); y0 = c.mean(-1, keepdims=True); live = np.maximum(y0+(c-y0)*1.12, 0)*1.04; swp = C(1-np.abs((xx-yy*.35)-(-700+(f-HIT-5*i)*130))/60.)[..., None]*al*.35*(f > HIT)
         x = x*(1-al)+(al*.009+c*.012)*pre+live*on+swp
-    x = x*(1-(.55 if POT else .42)*ramp); a = C(qd[..., 3:]*ramp*(.95 if POT else .62), 0, .93); x = x*(1-a)+np.maximum(tone(qd[..., :3]*2.1*pw).astype(np.float32), 0)**2.2*ramp*(.8 if POT else .5)                                   # asap menutup hujung potongan
+    x = x*(1-.42*ramp); a = C(qd[..., 3:]*ramp*.62, 0, .93); x = x*(1-a)+np.maximum(tone(qd[..., :3]*2.1*pw).astype(np.float32), 0)**2.2*ramp*.5                                   # asap menutup hujung potongan
     x = x+np.array([.55, .85, 1.], np.float32)*hit**1.6*.13*np.exp(-((xx/W-.5)**2*5+(yy/H-.42)**2*5))[..., None]; x = x*eo(f/4.); x = np.where(x > .85, .85+.15*(1-np.exp(-(x-.85)/.15)), x)
     r = np.random.default_rng(f); y = C(x)**(1/2.2); y = y+G(r.standard_normal((H, W)).astype(np.float32), .62)[..., None]*.010; cv2.imwrite(f'{O}/{f:03d}.png', (y[..., ::-1]*255+r.random((H, W, 1))-.5).clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
 print('siap')
