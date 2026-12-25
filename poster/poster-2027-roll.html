@@ -40,7 +40,7 @@ svg,canvas{position:absolute;inset:0;width:1080px;height:1350px}
 <g class="s" fill="#fff"><text x="133" y="920">Tahun baru, rezeki baru.</text><text x="133" y="956">Hidangan lebih istimewa,</text><text x="133" y="992">kenangan lebih bermakna.</text></g>
 <image href="../hyperframes-hira/assets/hira-logo.png" x="127" y="1090" width="270" height="181"/>
 </svg>
-<canvas id="c"></canvas><canvas id="f"></canvas>
+<canvas id="f"></canvas>
 <script>
 // justify the three headline lines to one width, stacked on top of the numerals
 document.fonts.load('900 50px Archivo').then(()=>{const w=270;let y=478;for(const t of [...document.querySelectorAll('#h text')].reverse()){t.style.fontSize='100px';const s=100*w/t.getComputedTextLength();t.style.fontSize=s+'px';t.setAttribute('x',131);t.setAttribute('y',y);y-=s*.7+13}})
