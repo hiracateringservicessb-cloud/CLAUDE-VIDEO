@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2);font-weight:100 900}
+@font-face{font-family:Termes;src:url(fonts/termes-italic.otf);font-style:italic}
+body{margin:0;width:100vw;height:100vh;position:relative;overflow:hidden;font-family:Outfit;background:linear-gradient(90deg,rgba(0,12,5,.72),transparent 24%),radial-gradient(900px 700px at 100% 0,rgba(0,12,5,.8),transparent 72%),radial-gradient(620px 420px at 100% 100%,rgba(0,12,5,.65),transparent 75%),linear-gradient(35deg,transparent 40%,rgba(40,160,80,.16) 52%,transparent 66%),#07492a}
+#glow{position:absolute;inset:0;background:radial-gradient(520px 520px at 74% 60%,rgba(255,226,90,.5),transparent 70%)}
+#beam{position:absolute;top:-30%;height:160%;width:340px;left:0;background:linear-gradient(90deg,transparent,rgba(130,255,170,.12),transparent)}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1350px;transform-origin:540px 675px}
+svg{position:absolute;inset:0;overflow:visible}
+.logo{position:absolute;left:455px;top:1104px;width:170px;filter:drop-shadow(0 6px 12px rgba(0,0,0,.35))}
+</style></head><body><div id="beam"></div><div id="glow"></div><div id="stage"><svg width="1080" height="1350" viewBox="0 0 1080 1350"><defs>
+<linearGradient id="y" gradientUnits="userSpaceOnUse" x1="130" y1="0" x2="950" y2="0"><stop offset="0" stop-color="#c79a00"/><stop offset=".24" stop-color="#ffd200"/><stop offset="1" stop-color="#ffd81f"/></linearGradient>
+<linearGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="-700" width="1080" height="2800"><rect x="403" y="-700" width="268" height="2800" fill="#fff"/><g fill="#000"><g id="zero"><path transform="matrix(0.4342 0 0 -0.4781 391.39 570.50)" d="M336.5208333333333 -11.5Q247.75 -11.5 177.7461139896373 35.24462750716332Q107.74222797927462 81.98925501432664 67.24611398963731 164.9140401146132Q26.75 247.8388252148997 26.75 355.5Q26.75 463.25 66.73520710059171 545.6015625Q106.72041420118343 627.953125 176.2130177514793 674.2265625Q245.70562130177515 720.5 334.4674556213018 720.5Q424.25 720.5 494.13154450261777 674.2505506607929Q564.0130890052355 628.0011013215859 604.0065445026178 545.5638766519824Q644 463.12665198237886 644 354.43392070484583Q644 246 604.0104166666667 163.4762396694215Q564.0208333333334 80.95247933884298 494.65625 34.72623966942149Q425.2916666666667 -11.5 336.5208333333333 -11.5ZM335.2767175572519 143Q376 143 405.0 167.25Q434 191.5 449.5 238.875Q465 286.25 465 354.73223350253807Q465 423 449.5 470.0Q434 517 404.875 541.5Q375.75 566 334.4026717557252 566Q294.75 566 265.625 541.875Q236.5 517.75 221.125 470.875Q205.75 424 205.75 355.6078680203046Q205.75 287 221.125 239.625Q236.5 192.25 265.625 167.625Q294.75 143 335.2767175572519 143Z"/></g><g id="mid"><path transform="translate(403 576) scale(0.8993 0.9021)" d="M0,143C0,58 60,0 145,0C240,0 298,50 298,122C298,160 279,192 249,225L175,306H299V388H0L172,184C191,161 204,142 204,122C204,96 185,77 157,77C112,77 94,98 94,143Z"/></g></g></mask>
+<clipPath id="c"><rect id="blk" x="403.6" width="267.4"/><rect id="ctr" x="463" width="148"/></clipPath>
+<clipPath id="c2"><rect x="0" y="220" width="426" height="356"/></clipPath>
+<clipPath id="c7"><rect x="676" y="591" width="290" height="354"/></clipPath>
+<mask id="all" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1350"><g fill="#fff"><g clip-path="url(#c2)"><g id="two"><path transform="translate(144 226) scale(0.8993 0.9021)" d="M12,143C12,58 72,0 157,0C240,0 298,50 298,122C298,160 279,192 249,225L175,306H280V388H0L172,184C191,161 204,142 204,122C204,96 185,77 157,77C124,77 106,98 106,143Z"/></g></g>
+<g clip-path="url(#c7)"><g id="six"><path transform="matrix(0.4947 0 0 -0.4858 667.86 937.41)" d="M289.25 -11.5Q213.25 -11.5 152.375 21.375Q91.5 54.25 56.0 110.375Q20.5 166.5 20.5 236.5Q20.5 323.5 80.75 411.75L283.75 709H483.5L253.25 389.75L186.5 395.5Q201.75 420 217.25 437.625Q232.75 455.25 256.0 465.0Q279.25 474.75 316.5 474.75Q384.25 474.75 438.625 443.25Q493 411.75 525.625 358.25Q558.25 304.75 558.25 237.5Q558.25 167.25 522.625 110.875Q487 54.5 426.375 21.5Q365.75 -11.5 289.25 -11.5ZM289.25 140Q317.5 140 339.625 153.125Q361.75 166.25 374.375 189.5Q387 212.75 387 242Q387 271.25 374.375 294.375Q361.75 317.5 339.625 330.5Q317.5 343.5 289.25 343.5Q261 343.5 238.875 330.375Q216.75 317.25 204.25 294.25Q191.75 271.25 191.75 242Q191.75 212.75 204.25 189.5Q216.75 166.25 238.875 153.125Q261 140 289.25 140Z"/></g><g id="seven"><path transform="matrix(0.5355 0 0 -0.4937 669.30 943.00)" d="M108 0 339.75 611.25H513L291 0ZM16.25 560.25V709H513V611.25L458.75 560.25Z"/></g></g>
+<g clip-path="url(#c)"><rect x="403" y="226" width="268" height="700" mask="url(#m)"/></g></g></mask></defs>
+<g mask="url(#all)"><rect width="1080" height="1350" fill="url(#y)"/><rect id="shine" y="-200" width="240" height="1750" fill="url(#s)"/></g>
+<g id="ga"><text id="a" font-family="Termes" font-style="italic" font-size="71" letter-spacing="-2" fill="#ffd200">SELAMAT</text></g>
+<g id="gb"><text id="b" font-weight="800" font-size="65" letter-spacing="-1.5" fill="#fff">TAHUN</text></g>
+<g id="gd"><text id="d" font-family="Termes" font-style="italic" font-size="71" letter-spacing="-2" fill="#ffd200">BARU</text></g>
+<g id="l1" font-size="31" fill="#fff"></g>
+<clipPath id="cl"><rect id="lw" x="180" y="1015" height="70"/></clipPath>
+<g clip-path="url(#cl)"><text x="540" y="1062" text-anchor="middle" font-family="Termes" font-style="italic" font-size="42" fill="#ffd200">Terus maju dan terus berjaya bersama!</text></g>
+<rect id="pill" x="348" y="1244" width="384" height="42" rx="21" fill="none" stroke="#ffd200" stroke-width="2.5" pathLength="1" stroke-dasharray="1 1"/>
+<text id="co" x="542.5" y="1274" text-anchor="middle" font-size="25" font-weight="600" letter-spacing="5" fill="#ffd200">HIRANIAGA SDN BHD</text>
+</svg><img id="logo" class="logo" src="../hyperframes-hira/assets/hira-logo.png" alt="Hira"></div>
+<script>
+const $=i=>document.getElementById(i),cl=x=>Math.max(0,Math.min(1,x)),P=(t,a,d)=>cl((t-a)/d);
+const out=x=>1-Math.pow(1-x,4),io=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,back=x=>x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2);
+const L=403,R=671,T=226,H=350,tr=(i,s)=>$(i).setAttribute('transform',s);
+const vert=innerHeight>1500;let X;
+window.ready=document.fonts.ready.then(async()=>{await Promise.all(['71px Termes','800 65px Outfit','400 31px Outfit','600 25px Outfit'].map(f=>document.fonts.load((f.includes('Termes')?'italic ':'')+f)));await $('logo').decode();
+ const w=i=>$(i).getComputedTextLength(),wa=w('a')*.7,wb=w('b')*.9,wd=w('d')*.7;let x=540-(wa+wb+wd+4)/2;
+ X={a:x,b:x+wa+2,d:x+wa+wb+4,wb};
+ tr('a',`translate(${X.a} 142) scale(.7 1)`);tr('b',`translate(${X.b} 142) skewX(-12) scale(.9 1)`);tr('d',`translate(${X.d} 142) scale(.7 1)`);
+ const W='Semoga 2027 lebih gemilang, penuh kejayaan dan rezeki.'.split(' '),g=$('l1');let xs=0,sp=0;
+ const mk=s=>{const e=document.createElementNS('http://www.w3.org/2000/svg','text');e.setAttribute('y',1011);e.textContent=s;g.appendChild(e);return e};
+ const m=mk('n n');sp=m.getComputedTextLength();m.textContent='nn';sp-=m.getComputedTextLength();m.remove();
+ const es=W.map(mk),ws=es.map(e=>e.getComputedTextLength());xs=540-(ws.reduce((p,c)=>p+c,0)+sp*(W.length-1))/2;
+ es.forEach((e,i)=>{e.setAttribute('x',xs);xs+=ws[i]+sp});seek(0)});
+window.seek=t=>{
+ // camera: slow push, small kick when the year turns
+ const kick=t>2.95?Math.exp(-(t-2.95)*7)*Math.sin((t-2.95)*38)*7:0;
+ $('stage').style.transform=`translate(0,${(innerHeight-1350)/2+kick}px) scale(${(vert?1.12:1)*(1.035-.035*out(P(t,0,6)))})`;
+ $('beam').style.transform=`translateX(${-500+((t*230)%2300)}px) rotate(18deg)`;
+ $('glow').style.opacity=t<2.95?0:Math.exp(-(t-2.95)*2.2);
+ tr('two',`translate(0 ${(1-out(P(t,.25,.8)))*(H+20)})`);
+ // solid block drops in, then 0 and 2 slide through and carve it
+ const g=io(P(t,.7,.7)),c=out(P(t,1.25,.85)),top=T+H/2*io(P(t,1.35,.6));
+ $('blk').setAttribute('y',top);$('blk').setAttribute('height',Math.max(0,T+2*H*g-top));
+ $('ctr').setAttribute('y',T+30);$('ctr').setAttribute('height',Math.max(0,Math.min(H/2,2*H*g-30)));
+ tr('zero',`translate(0 ${-(1-c)*(H+60)})`);tr('mid',`translate(0 ${(1-c)*(H+60)})`);
+ // 6 arrives, then rolls over to 7
+ const r=io(P(t,2.55,.5));tr('six',`translate(0 ${(1-out(P(t,1.55,.7)))*(H+20)-r*(H+24)})`);tr('seven',`translate(0 ${(1-r)*(H+24)})`);
+ tr('shine',`translate(${-300+1500*io(P(t,6.7,1.3))} 0) skewX(-18)`);
+ const A=out(P(t,3.25,.7)),D=out(P(t,3.25,.7)),B=back(P(t,3.1,.55));
+ $('ga').style.opacity=P(t,3.25,.35);tr('ga',`translate(${-(1-A)*130} 0)`);$('gd').style.opacity=P(t,3.25,.35);tr('gd',`translate(${(1-D)*130} 0)`);
+ const s=.4+.6*B,bx=X.b+X.wb/2;$('gb').style.opacity=P(t,3.1,.15);tr('gb',`translate(${bx} 118) scale(${s}) translate(${-bx} -118)`);
+ [...$('l1').children].forEach((e,i)=>{const p=out(P(t,4.05+i*.09,.6));e.style.opacity=p;e.setAttribute('transform',`translate(0 ${(1-p)*26})`)});
+ $('lw').setAttribute('width',720*io(P(t,4.95,.9)));
+ const l=back(P(t,5.6,.6));$('logo').style.opacity=P(t,5.6,.2);$('logo').style.transform=`scale(${.5+.5*l})`;
+ $('pill').setAttribute('stroke-dashoffset',1-io(P(t,5.85,.8)));$('pill').style.opacity=t>5.85?1:0;$('co').style.opacity=out(P(t,6.2,.5));
+}</script></body></html>
