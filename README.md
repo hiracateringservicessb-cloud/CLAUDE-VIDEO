@@ -149,3 +149,4 @@ Pentas lebar: `LENSA=22.6 UFUK=.57 SINAR=1 stage.py base ...` (gerbang depan pen
 `gabung.py <dirA> <dirB> <keluar>` menyambung dua babak dengan peralihan lampu + zum kabur.
 `dua_skrin.py <dirKiri> <dirKanan> <keluar> <frame>` memaparkan dua babak berasingan pada dua skrin LED berbingkai neon.
 `belah.py <dirKiri> <dirKanan> <keluar> <frame>` ialah skrin belah penuh dengan garis neon menyerong.
+`intro.py` membuat player intro grafik: siluet, hentakan, potongan pelekat dan plat nama (cara guna di kepala fail).
