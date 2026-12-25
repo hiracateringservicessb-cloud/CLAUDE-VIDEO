@@ -147,3 +147,4 @@ Klip lain: `cutgen.py <kerja> <frame> <frame tangan diangkat>` menggantikan `cut
 Pentas lebar: `LENSA=22.6 UFUK=.57 SINAR=1 stage.py base ...` (gerbang depan penuh + pancaran konsert), `DEPAN=1 stage.py fog ...` (kabus di hadapan orang).
 `retime.py` menukar masa klip dengan aliran optik. Pilihan `comp.py`: `DEPAN` (folder kabus depan), `TEBAL`, `TERANG`, `BALUT` (cahaya balutan tepi), `JATUH` (lampu pudar ke bawah), `SINAR` (kekuatan pancaran), `PUKUL` (frame hentakan).
 `gabung.py <dirA> <dirB> <keluar>` menyambung dua babak dengan peralihan lampu + zum kabur.
+`dua_skrin.py <dirKiri> <dirKanan> <keluar> <frame>` memaparkan dua babak berasingan pada dua skrin LED berbingkai neon.
