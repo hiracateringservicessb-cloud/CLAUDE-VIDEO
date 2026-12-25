@@ -1,8 +1,10 @@
-// node poster/render.cjs  -> renders both posters to PNG (2160x2700)
+// node poster/render.cjs  -> renders all posters to PNG (2160x2700)
 const {chromium}=require('playwright'),path=require('path');
-require('esbuild').buildSync({entryPoints:[path.join(__dirname,'gempak.js')],bundle:true,minify:true,outfile:path.join(__dirname,'gempak.bundle.js')});
+for(const n of ['gempak','roll'])require('esbuild').buildSync({entryPoints:[path.join(__dirname,n+'.js')],bundle:true,minify:true,outfile:path.join(__dirname,n+'.bundle.js')});
+const only=process.argv[2]; // optional: part of an output name
 (async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-for(const [src,out] of [['poster-2027.html','poster-tahun-baru-2027.png'],['poster-2027-gempak.html','poster-tahun-baru-2027-gempak.png']]){
+for(const [src,out] of [['poster-2027.html','poster-tahun-baru-2027.png'],['poster-2027-gempak.html','poster-tahun-baru-2027-gempak.png'],['poster-2027-roll.html','poster-tahun-baru-2027-roll.png']]){
+if(only&&!out.includes(only))continue;
 const p=await b.newPage({viewport:{width:1080,height:1350},deviceScaleFactor:2});
 p.on('pageerror',e=>{console.error(e);process.exitCode=1});
 await p.goto('file://'+path.join(__dirname,src),{timeout:300000});
