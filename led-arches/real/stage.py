@@ -160,7 +160,9 @@ cam.dof.use_dof = True; cam.dof.focus_distance = 3.6; cam.dof.aperture_fstop = 2
 
 S.render.engine = 'CYCLES'; C = S.cycles; C.device = 'CPU'; C.samples = SPP; C.use_adaptive_sampling = False; C.max_bounces = 5; C.diffuse_bounces = 2; C.glossy_bounces = 3; C.volume_bounces = 0; C.transparent_max_bounces = 8
 C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 8.; C.use_denoising = False; C.use_light_tree = True
-S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = 2036, 1146, PCT; S.render.use_persistent_data = True; S.render.threads_mode = 'AUTO'
+TEGAK = bool(os.environ.get('TEGAK'))                                         # TEGAK=1: bingkai menegak 9:16
+if TEGAK: cam.shift_y = (float(os.environ.get('UFUK', .52))-.5)/1.06
+S.render.resolution_x, S.render.resolution_y, S.render.resolution_percentage = *((1146, 2036) if TEGAK else (2036, 1146)), PCT; S.render.use_persistent_data = True; S.render.threads_mode = 'AUTO'
 w = bpy.data.worlds.new('w'); S.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (0, 0, 0, 1)
 S.view_settings.view_transform = 'Raw' if 'Raw' in [v.name for v in bpy.types.ColorManagedViewSettings.bl_rna.properties['view_transform'].enum_items] else S.view_settings.view_transform
 

@@ -151,3 +151,4 @@ Pentas lebar: `LENSA=22.6 UFUK=.57 SINAR=1 stage.py base ...` (gerbang depan pen
 `belah.py <dirKiri> <dirKanan> <keluar> <frame>` ialah skrin belah penuh dengan garis neon menyerong.
 `intro.py` membuat player intro grafik: siluet, hentakan, potongan pelekat dan plat nama (cara guna di kepala fail).
 `intro_klip.py` ialah versi menegak yang menggunakan video latar sedia ada.
+`intro_pentas.py` ialah intro tanpa nama di atas pentas Cycles (L atau P); `stage.py` menerima `TEGAK=1` untuk bingkai menegak.
