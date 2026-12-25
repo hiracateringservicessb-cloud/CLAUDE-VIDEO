@@ -1,5 +1,5 @@
 """Put a real photo behind the 2027 openings of assets/window-2027.jpg.
-usage: python3 compose-photo.py PHOTO OUT.jpg [TOP]   TOP = first photo row to show, 0..1 of the height"""
+usage: python3 compose-photo.py PHOTO OUT.jpg [TOP] [asis]   TOP = first photo row to show, 0..1 of the height; add asis to skip the grading"""
 import sys
 from PIL import Image,ImageDraw,ImageFilter,ImageEnhance,ImageChops
 photo,out=sys.argv[1:3];top=float(sys.argv[3]) if len(sys.argv)>3 else .2
@@ -32,11 +32,13 @@ people=mask([A(father),A(mother),C(chef),C(ell(697,838,979,1100)),C(ell(816,804,
 m=ImageChops.multiply(opening,ImageChops.invert(people))
 x0,y0,w,h=140,536,1885,912
 p=Image.open(photo).convert('RGB');s=w/p.width;ch=h/s;t=min(p.height*top,p.height-ch)
-p=p.resize((w,h),Image.LANCZOS,box=(0,t,p.width,t+ch)).filter(ImageFilter.UnsharpMask(2.6,55,2))
-p=ImageEnhance.Contrast(ImageEnhance.Color(p).enhance(1.14)).enhance(1.08)
-r,g,bl=p.split();p=Image.merge('RGB',(r.point(lambda v:min(255,int(v*1.17+4))),g.point(lambda v:min(255,int(v*1.05+1))),bl.point(lambda v:int(v*.76)))) # evening warmth
-glow=Image.new('L',(w//8,h//8));ImageDraw.Draw(glow).ellipse((-40,-70,150,75),fill=120)
-p=ImageChops.screen(p,Image.composite(Image.new('RGB',p.size,(255,176,70)),Image.new('RGB',p.size),glow.filter(ImageFilter.GaussianBlur(22)).resize(p.size,Image.BICUBIC)))
+p=p.resize((w,h),Image.LANCZOS,box=(0,t,p.width,t+ch))
+if 'asis' not in sys.argv: # grade a cool indoor photo to the evening light
+    p=p.filter(ImageFilter.UnsharpMask(2.6,55,2))
+    p=ImageEnhance.Contrast(ImageEnhance.Color(p).enhance(1.14)).enhance(1.08)
+    r,g,bl=p.split();p=Image.merge('RGB',(r.point(lambda v:min(255,int(v*1.17+4))),g.point(lambda v:min(255,int(v*1.05+1))),bl.point(lambda v:int(v*.76)))) # evening warmth
+    glow=Image.new('L',(w//8,h//8));ImageDraw.Draw(glow).ellipse((-40,-70,150,75),fill=120)
+    p=ImageChops.screen(p,Image.composite(Image.new('RGB',p.size,(255,176,70)),Image.new('RGB',p.size),glow.filter(ImageFilter.GaussianBlur(22)).resize(p.size,Image.BICUBIC)))
 L=Image.new('RGB',b.size);L.paste(p,(x0,y0))
 o=Image.composite(L,b,m)
 # light from the hall blooms softly onto the wall and people
