@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="utf-8"><title>Selamat Tahun Baru 2027</title>
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2)}
+body{margin:0;background:#053d1c}
+svg{display:block;width:1080px;height:1350px}
+text{font-family:Shrikhand;text-anchor:middle}
+</style></head><body>
+<svg id="s" viewBox="0 0 1080 1350" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="540" cy="575" r="820">
+ <stop offset="0" stop-color="#12813a"/><stop offset=".55" stop-color="#086029"/><stop offset="1" stop-color="#033216"/></radialGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#01200d" flood-opacity=".55"/></filter>
+<!-- every item points up (-y) with its base at 0,0 -->
+<g id="fork" fill="#ffd200"><path d="M-7 0Q-8-70-4-118Q-22-126-24-150L-24-206Q-21-213-18-206L-16-160L-10-160L-9-208Q-6-215-3-208L-2.500-160L2.500-160L3-208Q6-215 9-208L10-160L16-160L18-206Q21-213 24-206L24-150Q22-126 4-118Q8-70 7 0Q0 8-7 0Z"/></g>
+<g id="spoon" fill="#ffd200"><path d="M-7 0Q-8-70-4-120Q-27-134-27-170Q-24-214 0-216Q24-214 27-170Q27-134 4-120Q8-70 7 0Q0 8-7 0Z"/><path d="M-16-172Q-14-202 0-204Q-8-190-8-150Q-16-156-16-172Z" fill="#fff3a8"/></g>
+<g id="satay"><path d="M-2.500 0L-2.500-232L0-242L2.500-232L2.500 0Z" fill="#f3dfae"/>
+ <g fill="#a8480f"><rect x="-17" y="-98" width="34" height="38" rx="13"/><rect x="-19" y="-138" width="37" height="38" rx="14"/><rect x="-17" y="-178" width="35" height="38" rx="13"/><rect x="-15" y="-215" width="30" height="35" rx="13"/></g>
+ <g stroke="#5c2106" stroke-width="5" stroke-linecap="round"><path d="M-9-74L8-84M-10-114L9-125M-9-154L9-165M-7-192L7-201"/></g>
+ <g fill="#f08a2c"><circle cx="-8" cy="-89" r="3.500"/><circle cx="-10" cy="-129" r="3.500"/><circle cx="-8" cy="-170" r="3.500"/><circle cx="-6" cy="-207" r="3"/></g></g>
+<g id="chilli"><path d="M-14-30Q-24-92 10-142Q8-88 15-32Q0-18-14-30Z" fill="#e5281e"/><path d="M-7-42Q-12-82 1-112" stroke="#ff8d75" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-16-30Q-10-42 0-34Q10-42 17-31Q12-18 3-18Q5-8-2 0L-7-3Q-2-10-3-18Q-12-19-16-30Z" fill="#8fd14f"/></g>
+<g id="leaf"><path d="M0 0Q-4-20-5-28Q-40-70 4-140Q38-72 4-28Q3-14 4-1Z" fill="#8fd14f"/><path d="M0-26Q-2-76 4-116M0-52L-13-68M0-52L13-68M0-76L-11-91M1-76L13-91" stroke="#2f8f38" stroke-width="3.500" fill="none" stroke-linecap="round"/></g>
+<g id="lime"><circle r="37" fill="#4fae32"/><circle r="31" fill="#f4fbd0"/><g id="seg" fill="#b5e04e"></g></g>
+<g id="anise" fill="#b5651d"></g>
+</defs>
+<rect width="1080" height="1350" fill="url(#bg)"/>
+<g id="burst" transform="translate(540 575)"></g>
+<g transform="translate(540 575)">
+ <g filter="url(#sh)"><circle r="322" fill="#fffaea"/></g>
+ <circle r="309" fill="none" stroke="#ffd200" stroke-width="9"/>
+ <circle r="280" fill="#fffdf5" stroke="#eadfbd" stroke-width="3"/>
+ <text y="-92" font-size="74" fill="#0b6b2e">Selamat</text>
+ <text y="-14" font-size="74" fill="#0b6b2e">Tahun Baru</text>
+ <text id="yr" y="142" font-size="166" fill="#e5281e">2027</text>
+</g>
+<image href="../hyperframes-hira/assets/hira-logo.png" x="396" y="1136" width="276" height="185"/>
+</svg>
+<script>
+const N='http://www.w3.org/2000/svg',$=i=>document.getElementById(i);
+const el=(p,t,a)=>{const e=document.createElementNS(N,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e)};
+for(let i=0;i<8;i++){el($('seg'),'path',{d:'M0-4L-9-25Q0-31 9-25Z',transform:`rotate(${i*45})`});
+ el($('anise'),'path',{d:'M0 0Q-15-22 0-38Q15-22 0 0Z',transform:`rotate(${i*45})`});
+ el($('anise'),'ellipse',{cx:0,cy:-20,rx:3.5,ry:7,fill:'#ffd9a0',transform:`rotate(${i*45})`})}
+const b=$('burst');
+const put=(id,deg,r,s=1)=>el(b,'use',{href:'#'+id,transform:`rotate(${deg}) translate(0 ${-r}) scale(${s})`});
+const dot=(deg,r,q,f)=>el(b,'circle',{cx:0,cy:-r,r:q,fill:f,transform:`rotate(${deg})`});
+const big=['spoon','satay','fork','satay'];
+for(let i=0;i<24;i++){const a=i*15;
+ if(i%2==0){put(big[(i/2)%4],a,340);if(i!=12)[0,1,2].forEach(k=>dot(a,592+k*30,8-k*2,'#ffd200'))}
+ else{put(i%4==1?'chilli':'leaf',a,344);if(i==11||i==13)continue; // keep the logo area clear
+  put(i%4==1?'lime':'anise',a,548);
+  // spark trail
+  el(b,'path',{d:'M0-604L-6-690Q0-700 6-690Z',fill:i%4==1?'#8fd14f':'#ff6a3d',transform:`rotate(${a})`});dot(a,718,7,'#fffaea')}
+}
+</script></body></html>
